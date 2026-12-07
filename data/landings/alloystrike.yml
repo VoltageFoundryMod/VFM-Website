@@ -1,0 +1,61 @@
+# ── Alloy Strike's landing page ─────────────────────────────────────────────
+# Alloy Strike has no manual yet (`manual: ~` in modules.yml), so this is its
+# whole page. Rendered by layouts/partials/landing.html. The screens are the
+# firmware's own pages, rendered on a host by AlloyPlatform's `make strike-ui`.
+
+sections:
+  - kind: screens
+    eyebrow: Its own screen
+    title: Six drums, one glance
+    intro: >-
+      A 1.69" colour screen and three push encoders: one to find your way, two
+      to edit what the screen shows. Each part keeps its colour everywhere, on
+      the screen and in the Alloy Controller.
+    display: lcd
+    items:
+      - { src: products/alloy/strike/kit.webp, title: Kit, caption: "The six parts and the engine each one plays." }
+      - { src: products/alloy/strike/kit-hit.webp, title: Hits, caption: "Every hit lights its part, whatever triggered it." }
+      - { src: products/alloy/strike/part.webp, title: Part, caption: "A part's engine and its five controls." }
+      - { src: products/alloy/strike/mix.webp, title: Mix, caption: "Level, pan and output bus for every part." }
+
+  - kind: features
+    title: A drum voice for the rack
+    intro: >-
+      Six synthesized drum parts in 12 HP, no samples. Classic 808-style
+      engines, modelled after the circuits, with its own screen and the Alloy
+      Controller to set it up.
+    items:
+      - title: Six parts, seven engines
+        body: >-
+          Kick, snare, hat, tom, rim, clap and cowbell, picked per part, each
+          with tune, decay and three controls of its own.
+      - title: Triggers with velocity
+        body: >-
+          Six trigger inputs read the voltage of each hit: fixed, variable or
+          accent, part by part.
+      - title: Four outputs
+        body: >-
+          24-bit at 48 kHz. Every part has a bus, pan and level: four mono,
+          two stereo, or a stereo pair and two singles.
+      - title: Four CVs, sixteen routes
+        body: >-
+          Any CV to any part's sound, all parts or the whole kit, bipolar, and
+          continuous or sampled on the hit.
+      - title: MIDI, Bluetooth and ii
+        body: >-
+          TRS and USB MIDI, Bluetooth LE MIDI, and ii from Teletype or crow.
+          Jacks win while they play; MIDI takes over when they stop.
+      - title: An envelope out
+        body: >-
+          ENV OUT follows a part's audio or its trigger, and inverts for
+          ducking the rest of the rack.
+
+  - kind: cta
+    title: In development
+    body: >-
+      The firmware runs on the bench board and in VCV Rack, and the module's
+      PCB is in layout. Its manual comes with the hardware. The Alloy
+      Controller already edits it, from the browser.
+    buttons:
+      - { label: Alloy Controller, url: "https://alloy.vfmod.com/", primary: true }
+      - { label: The Alloy Series, url: "/#alloy-series" }

@@ -1,0 +1,202 @@
+# ── achene's landing page ────────────────────────────────────────────────────
+# The sections shown on /achene/ between the header and the manual. Rendered by
+# layouts/partials/landing.html; the section kinds are documented there.
+# Pictures live in static/products/achene/ (committed: the repo is private).
+
+sections:
+  - kind: device
+    eyebrow: trellis, running
+    title: Everything inside.
+    body: >-
+      Achene is a fully programmable performance MIDI controller. A blank slate for your needs. Use one of our provided scripts like the fully-featured trellis, one of the generic scripts or create your own. Once running, achene runs and shows its scripts right on the device and controls
+      your synths, drums, norns or Eurorack—no computer or drivers needed. Load all your scripts for different setups and performances and load them as needed with no computer.
+    # The stylized panel the card uses; its screen shows generic.lua, which the
+    # trellis screens below are laid over.
+    image: products/achene.webp
+    alt: achene's panel, its keys lit
+    width: 720
+    height: 449
+    # Where the screen's glass sits on the picture, in % of its width and
+    # height (68,164 to 283,301 px on the 720×449 picture), and its colour.
+    screen: { left: 9.44, top: 36.53, width: 29.86, height: 30.51, bg: "#040608" }
+    display: oled
+    interval: 2600
+    screens:
+      - {
+          src: products/achene/screens/splash.svg,
+          caption: "A little trellis grows up the screen as it starts",
+        }
+      - {
+          src: products/achene/screens/play.svg,
+          caption: "Play: the bank's eight slots, side by side",
+        }
+      - {
+          src: products/achene/screens/perf.svg,
+          caption: "Perform: mute, level and mod for all eight banks",
+        }
+      - {
+          src: products/achene/screens/seq.svg,
+          caption: "A melodic track: a note, velocity, gate and chance per step",
+        }
+      - {
+          src: products/achene/screens/drums.svg,
+          caption: "Eight lanes of drums, up to 128 steps",
+        }
+      - {
+          src: products/achene/screens/lfo.svg,
+          caption: "An LFO on any encoder, free or synced to the clock",
+        }
+      - {
+          src: products/achene/screens/motion.svg,
+          caption: "Motions: record a gesture, play it back",
+        }
+      - {
+          src: products/achene/screens/perf-scenes.svg,
+          caption: "Scenes: every track's pattern and mutes, on the keys",
+        }
+
+  - kind: features
+    title: A controller you can make your own
+    intro: >-
+      Twelve encoders, sixteen RGB-lit keys and a big OLED screen on a Eurorack-sized board which can be mounted in the rack or used on your desk with a desktop case.
+      What every control does is decided by a small Lua script stored on
+      achene itself. Load another and carry on playing.
+    items:
+      - title: 12 encoders, 16 keys
+        body: >-
+          All encoders and mechanical keys are configurable and placed in a way you can define their function. Use left side for navigation and right side for performance if you will. Your creativity is the limit.
+      - title: A screen you can read
+        body: >-
+          The 2.42" 128×64 OLED puts the useful details right in front of you:
+          values, steps, waves and pages, all chosen by the script.
+      - title: MIDI and clock
+        body: >-
+          Plug in over class-compliant USB MIDI or TRS MIDI input and output, send or receive clock through MIDI or the sync jacks (±12 V tolerant) for full studio integration.
+      - title: Scripts on the device
+        body: >-
+          achene runs on monome's iii framework and runs Lua right on the device. Keep your scripts in the memory, choose one from the launcher, or set a favourite to start automatically when you power up.
+      - title: Desk or rack
+        body: >-
+          Use it on your desk in its desktop case or mount it in a 40 HP rack
+          panel. Power it over USB, with a phone charger, or from your rack's
+          12 V supply.
+      - title: greenhouse and graft
+        body: >-
+          Write, upload and organise scripts in your browser with greenhouse,
+          or connect blocks in graft to make a script without writing code.
+
+  - kind: split
+    eyebrow: The script it ships with
+    title: "trellis: the centre of your music setup"
+    body: >-
+      With trellis, achene becomes a hands-on controller and sequencer you can
+      set up right on the device. Each of its **eight banks** has eight
+      encoder-and-key slots you can assign to send CCs, notes or program changes.
+      Add **LFOs**, recorded **motions**, a **clock**, an **arpeggiator** and
+      **16 presets** to shape your setup and make it your own.
+
+
+      Turn any bank into a **step sequencer**: write a melodic line in your
+      chosen scale, or build a drum pattern across eight lanes, up to 128 steps
+      long. Add swing, chance, Euclidean rhythms or a little randomness. Then
+      arrange patterns into scenes and a song, and play your set without a
+      computer.
+    image: products/achene/trellis-panel.svg
+    alt: trellis on achene, with each control named
+    width: 827
+    height: 642
+    frame: light
+
+  - kind: screens
+    title: Every page, on the device
+    intro: >-
+      The left block finds your way around; the right one plays. These are
+      trellis's own screens, as achene draws them.
+    display: oled
+    items:
+      - {
+          src: products/achene/screens/play.svg,
+          title: Play,
+          caption: "The eight slots of the bank you're on, with their values.",
+        }
+      - {
+          src: products/achene/screens/edit-enc.svg,
+          title: Edit an encoder,
+          caption: "CC, pitch bend or pressure; channel, range, speed and glide.",
+        }
+      - {
+          src: products/achene/screens/edit-key-chord.svg,
+          title: Keys,
+          caption: "A note or a chord, a CC, a program change, a tempo, or the arp.",
+        }
+      - {
+          src: products/achene/screens/lfo.svg,
+          title: LFO,
+          caption: "Seven waves, free or synced, on any encoder.",
+        }
+      - {
+          src: products/achene/screens/seq-prob.svg,
+          title: Chance,
+          caption: "Every step has its own odds of playing.",
+        }
+      - {
+          src: products/achene/screens/bank-euclid.svg,
+          title: Euclidean,
+          caption: "Hits and rotation, spread across a lane for you.",
+        }
+      - {
+          src: products/achene/screens/perf.svg,
+          title: Perform,
+          caption: "All eight banks as tiles: mute, level and mod.",
+        }
+      - {
+          src: products/achene/screens/setup-arp.svg,
+          title: Arpeggiator,
+          caption: "Five modes, one to four octaves, and latch.",
+        }
+      - {
+          src: products/achene/screens/freeze.svg,
+          title: Freeze,
+          caption: "Turn several encoders silently, then send them all at once.",
+        }
+      - {
+          src: products/achene/screens/presets.svg,
+          title: Presets,
+          caption: "Sixteen of them; the last one comes back at power-up.",
+        }
+      - {
+          src: products/achene/screens/setup-sync.svg,
+          title: Sync,
+          caption: "Follow MIDI clock or the sync jacks, or lead them.",
+        }
+      - {
+          src: products/achene/screens/perf-scenes.svg,
+          title: Scenes,
+          caption: "Sixteen snapshots of every track, chained into a song.",
+        }
+
+  - kind: gallery
+    title: On the desk
+    intro: Prototype renders of the desktop case. Real pictures coming soon.
+    items:
+      - {
+          src: products/achene/light-front.webp,
+          alt: "achene in a light case",
+          width: 1400,
+          height: 875,
+          frame: light,
+        }
+      - {
+          src: products/achene/dark-front.webp,
+          alt: "achene in a dark case",
+          width: 1400,
+          height: 875,
+          frame: light,
+        }
+      - {
+          src: products/achene/light-back.webp,
+          alt: "achene's back edge: MIDI and sync jacks and USB-C",
+          width: 1400,
+          height: 875,
+          frame: light,
+        }

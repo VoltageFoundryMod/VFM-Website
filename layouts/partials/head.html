@@ -4,4 +4,4 @@
 </title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
 <link rel="icon" href="{{ `img/vfm-mark.svg` | relURL }}" type="image/svg+xml">
-<link rel="stylesheet" href="{{ `css/style.css` | relURL }}">
+<link rel="stylesheet" href="{{ partial `asset-url.html` `css/style.css` }}">

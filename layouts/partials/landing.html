@@ -1,0 +1,165 @@
+{{/*
+A product's landing sections, between its page header and its manual.
+Context (.) is hugo.Data.landings.<slug> (data/landings/<slug>.yml), a map
+with a `sections` list. Each section has a `kind`, and optional `eyebrow`,
+`title` and `intro` (markdown) shown above it. Picture paths (`src`, `image`)
+are relative to static/. The kinds:
+
+  device    A product picture with a live screen laid over it, cycling through
+            `screens` ({src, caption}) every `interval` ms. `screen` places the
+            screen on the picture, in % ({left, top, width, height}), and
+            `bg` is its glass colour (it covers whatever the picture's own
+            screen shows); `display` is oled or lcd. `body` (markdown) sits
+            beside it.
+  features  `items` ({title, body}) as a grid of cards.
+  split     `body` (markdown) beside `image` (alt, width, height). `frame:
+            light` puts the picture on a light card; `reverse` swaps sides.
+  screens   `items` ({src, title, caption}) as a grid of screens in a bezel;
+            `display` is oled (2:1) or lcd (portrait, pixel art).
+  gallery   `items` ({src, alt, caption, width, height, frame}) as pictures.
+  table     `head` (list) and `rows` (lists of markdown cells).
+  grid      A live 16×8 grid (cols × rows) playing parterre's start-up
+            animations; `modes` ({id, label}) are the buttons: waves,
+            particles, play. `body` (markdown) beside it.
+  cta       `body` (markdown) and `buttons` ({label, url, primary}).
+
+js/landing.js drives device, grid and nothing else; every section reads fine
+without it.
+*/}}
+<div class="landing">
+  {{ range $i, $s := .sections }}
+  <section class="landing-section landing-kind-{{ $s.kind }}{{ if $s.reverse }} is-reverse{{ end }}">
+
+    {{ if in (slice "features" "screens" "gallery" "table" "cta") $s.kind }}
+    <header class="landing-head">
+      {{ with $s.eyebrow }}<p class="landing-eyebrow">{{ . }}</p>{{ end }}
+      {{ with $s.title }}<h2>{{ . }}</h2>{{ end }}
+      {{ with $s.intro }}<p class="landing-intro">{{ . | markdownify }}</p>{{ end }}
+      {{ if eq $s.kind "cta" }}{{ with $s.body }}<div class="landing-body">{{ . | markdownify }}</div>{{ end }}{{ end }}
+    </header>
+    {{ end }}
+
+    {{ if eq $s.kind "device" }}
+    <div class="landing-split">
+      <figure class="device" data-device data-interval="{{ $s.interval | default 2600 }}">
+        {{/* the frame is just the picture, so the screen's % are of it alone */}}
+        <div class="device-frame">
+        <img class="device-picture" src="{{ $s.image | relURL }}" alt="{{ $s.alt }}" width="{{ $s.width }}"
+          height="{{ $s.height }}">
+        {{ with $s.screen }}
+        <div class="device-screen screen-{{ $s.display | default `oled` }}"
+          style="left: {{ .left }}%; top: {{ .top }}%; width: {{ .width }}%; height: {{ .height }}%;{{ with .bg }} background: {{ . | safeCSS }};{{ end }}">
+          {{ range $j, $sc := $s.screens }}
+          <img src="{{ $sc.src | relURL }}" alt="{{ $sc.caption }}" data-caption="{{ $sc.caption }}"
+            {{ if $j }}class="is-hidden" loading="lazy"{{ else }}class="is-on"{{ end }}>
+          {{ end }}
+        </div>
+        {{ end }}
+        </div>
+        <figcaption class="device-caption" aria-live="polite">{{ (index $s.screens 0).caption }}</figcaption>
+      </figure>
+      <div class="landing-copy">
+        {{ with $s.eyebrow }}<p class="landing-eyebrow">{{ . }}</p>{{ end }}
+        {{ with $s.title }}<h2>{{ . }}</h2>{{ end }}
+        {{ with $s.body }}<div class="landing-body">{{ . | markdownify }}</div>{{ end }}
+        <div class="device-dots" role="group" aria-label="Screens">
+          {{ range $j, $sc := $s.screens }}
+          <button type="button" class="slider-dot{{ if not $j }} is-active{{ end }}" data-screen="{{ $j }}"
+            aria-label="{{ $sc.caption }}"></button>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+
+    {{ else if eq $s.kind "grid" }}
+    <div class="landing-split">
+      <div class="grid-demo" data-grid data-cols="{{ $s.cols | default 16 }}" data-rows="{{ $s.rows | default 8 }}">
+        <div class="grid-case">
+          <div class="grid-keys" style="--cols: {{ $s.cols | default 16 }}; --rows: {{ $s.rows | default 8 }};"
+            role="img" aria-label="A 16 by 8 grid of lit keys"></div>
+          <span class="grid-led" aria-hidden="true"></span>
+        </div>
+        <div class="grid-modes" role="group" aria-label="What the grid shows">
+          {{ range $j, $m := $s.modes }}
+          <button type="button" class="slider-tab{{ if not $j }} is-active{{ end }}" data-mode="{{ $m.id }}">{{ $m.label }}</button>
+          {{ end }}
+        </div>
+      </div>
+      <div class="landing-copy">
+        {{ with $s.eyebrow }}<p class="landing-eyebrow">{{ . }}</p>{{ end }}
+        {{ with $s.title }}<h2>{{ . }}</h2>{{ end }}
+        {{ with $s.body }}<div class="landing-body">{{ . | markdownify }}</div>{{ end }}
+      </div>
+    </div>
+
+    {{ else if eq $s.kind "features" }}
+    <div class="feature-grid">
+      {{ range $s.items }}
+      <div class="feature">
+        <h3>{{ .title }}</h3>
+        <p>{{ .body | markdownify }}</p>
+      </div>
+      {{ end }}
+    </div>
+
+    {{ else if eq $s.kind "split" }}
+    <div class="landing-split">
+      <figure class="split-picture{{ if eq $s.frame `light` }} frame-light{{ end }}">
+        <img src="{{ $s.image | relURL }}" alt="{{ $s.alt }}" width="{{ $s.width }}" height="{{ $s.height }}"
+          loading="lazy">
+      </figure>
+      <div class="landing-copy">
+        {{ with $s.eyebrow }}<p class="landing-eyebrow">{{ . }}</p>{{ end }}
+        {{ with $s.title }}<h2>{{ . }}</h2>{{ end }}
+        {{ with $s.body }}<div class="landing-body">{{ . | markdownify }}</div>{{ end }}
+      </div>
+    </div>
+
+    {{ else if eq $s.kind "screens" }}
+    <div class="screen-grid screens-{{ $s.display | default `oled` }}">
+      {{ range $s.items }}
+      <figure class="screen-card">
+        <div class="bezel screen-{{ $s.display | default `oled` }}">
+          <img src="{{ .src | relURL }}" alt="{{ .title }}: {{ .caption }}" loading="lazy">
+        </div>
+        <figcaption><strong>{{ .title }}</strong> {{ .caption }}</figcaption>
+      </figure>
+      {{ end }}
+    </div>
+
+    {{ else if eq $s.kind "gallery" }}
+    <div class="gallery">
+      {{ range $s.items }}
+      <figure class="gallery-item{{ if eq .frame `light` }} frame-light{{ end }}">
+        <img src="{{ .src | relURL }}" alt="{{ .alt }}" {{ with .width }}width="{{ . }}"{{ end }}
+          {{ with .height }}height="{{ . }}"{{ end }} loading="lazy">
+        {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+      </figure>
+      {{ end }}
+    </div>
+
+    {{ else if eq $s.kind "table" }}
+    <div class="landing-table">
+      <table>
+        <thead><tr>{{ range $s.head }}<th>{{ . }}</th>{{ end }}</tr></thead>
+        <tbody>
+          {{ range $s.rows }}
+          <tr>{{ range . }}<td>{{ . | markdownify }}</td>{{ end }}</tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+
+    {{ else if eq $s.kind "cta" }}
+    <div class="hero-actions landing-actions">
+      {{ range $s.buttons }}
+      {{ $ext := hasPrefix .url "http" }}
+      <a class="btn {{ if .primary }}btn-primary{{ else }}btn-ghost{{ end }}"
+        href="{{ if $ext }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}" {{ if $ext }}target="_blank"
+        rel="noopener" {{ end }}>{{ .label }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </section>
+  {{ end }}
+</div>

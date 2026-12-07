@@ -1,32 +1,55 @@
 # ── Company information ──────────────────────────────────────────────────────
 # Edit this file to update the landing-page copy. No code changes needed.
+#
+# Wording note: not every product is open source (the Alloy Series and achene
+# may not be at launch), so the site-wide copy says what's open product by
+# product instead of promising it for the whole line.
 
 name: Voltage Foundry Modular
 short_name: VFM
 lead: >-
-  Voltage Foundry Modular designs and builds open-source music hardware:
-  Eurorack modules and the controllers that play alongside them. Try any of
-  them before you buy or build — the modules in VCV Rack, running their own
-  firmware, and the controllers in greenhouse, right in the browser.
+  At Voltage Foundry Modular, we make music hardware for the way you like to
+  play, from Eurorack modules to MIDI controllers that work along them and your entire setup.
+  Want to try some of the modules first? Explore them in VCV Rack, which runs the same
+  firmware as the hardware, or play the controllers in greenhouse — right in your browser.
 
 # The pitch shown as three feature blurbs on the home page.
 pillars:
   - title: Hardware you can build
     icon: "&#9874;" # hammer & pick
     body: >-
-      Every module and controller is fully open hardware — schematics, panels
-      and firmware are published so you can build, mod and calibrate your own.
-  - title: Try it before you build it
+      Many modules, like the Forge Series, IRONMix and parterre are open source — schematics,
+      panels and firmware are published so you can build, mod and play
+      your own.
+  - title: Try it before you buy it
     icon: "&#9835;" # beamed note
     body: >-
-      The modules run their actual firmware in VCV Rack, the OLED emulated
-      pixel for pixel. The controllers play in greenhouse, right in the
+      The modules run their actual firmware in VCV Rack, with screens, encoders and jacks emulated. The controllers play in greenhouse, right in the
       browser, with nothing to install.
   - title: Software that keeps up
     icon: "&#9881;" # gear
     body: >-
-      Every module with a Rack version is bundled into a single VCV plugin
-      (soon on VCV Library!), and the controllers are scripted, patched and
-      updated from greenhouse.
+      The Forge Series can all be used in VCV Rack as one plugin (soon on the VCV
+      Library!), the Alloy modules are edited and updated from the Alloy
+      Controller with complete control, and the controllers managed and programmed from greenhouse.
+
+# Product lines, in the order the catalog shows them. `name` matches a
+# module's `series` in modules.yml; modules with no series come last, under
+# `other`. `id` is the anchor (vfmod.com/#<id>).
+series:
+  - name: Forge Series
+    id: forge-series
+    blurb: >-
+      Compact digital modules on one shared platform: clocks, generative
+      sequencers, chaos, a quantizer visualization, all with OLED screen and easy to use controls and navigation. Open source, with matching VCV Rack modules.
+  - name: Alloy Series
+    id: alloy-series
+    blurb: >-
+      Stereo voices and drums with MIDI input, highly configurable via USB and Bluetooth MIDI and assignable controls.
+      Load and save presets, control effects and parameters, all edited from the Alloy Controller in the browser, on a phone or in your DAW with a companion app or VST3 plugin.
+other:
+  name: Utility Modules
+  id: more-modules
+  blurb: Utilities and analog circuits that provide essential functions and complement the rest of your Eurorack setup.
 
 author: Carlos Eduardo de Paula

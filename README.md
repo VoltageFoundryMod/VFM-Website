@@ -12,21 +12,26 @@ just the Hugo binary and Python 3.
 ├── data/
 │   ├── company.yml       Landing-page copy — edit this for company info
 │   ├── modules.yml       Module catalog — the single source of truth
-│   ├── controllers.yml   Controllers (achene, Open Grid): the home page's second line
-│   └── tools.yml         Workbench tools (greenhouse and the others)
+│   ├── controllers.yml   Controllers (achene, parterre): the home page's second line
+│   ├── tools.yml         Workbench tools (greenhouse and the others)
+│   └── landings/<slug>.yml  a product's landing sections (achene, parterre, Alloy Strike…)
 ├── layouts/
 │   ├── _default/         baseof + section list templates
 │   ├── modules/single.html   the per-module manual page
-│   ├── partials/         head, header, footer, module card
-│   └── index.html        the landing page
+│   ├── controllers/      a controller's page, and doc.html for its extra manuals
+│   ├── partials/         head, header, footer, cards, landing.html (the sections)
+│   └── index.html        the landing page (catalog grouped by series)
 ├── static/              css, js, logos (panels + manual images are generated)
-│   └── js/panel-zoom.js  hover magnifier for the module-page panel image
+│   ├── products/         committed pictures: controllers, alloy/ panels, achene/ screens
+│   ├── js/panel-zoom.js  hover magnifier for the module-page panel image
+│   └── js/landing.js     the live parts of landing sections (device screen, grid)
+├── snapshots/<slug>/    committed manuals of private products (see below)
 ├── content/_index.md    home page stub
 ├── sync_manuals.py      fetches each module's manual + images at build time
 └── Makefile             sync + serve/build helpers
 ```
 
-Nothing about the manuals is committed. They live in the module repos: the Forge
+Nothing about the public manuals is committed. They live in the module repos: the Forge
 Series modules share the **ForgeSeries** monorepo (one app per `apps/<key>`
 directory), and older modules are each their own repo. On every deploy CI just
 runs `sync_manuals.py`, which reads `modules.yml`, fetches what it names and
@@ -61,10 +66,59 @@ metadata (tags, tagline, series, …). It needs only stock Python 3 and git.
 each names a `src` and gets its manual synced, but into a page at the site
 root (`content/<slug>/`, published at `/<slug>/`) with its images beside it in
 the page bundle; the card's picture and icon are committed in
-`static/products/`. Two extra fields: `org`, for a repo outside the
-VoltageFoundryMod org, and `private: true`, for one that isn't public yet,
-synced only from a local checkout. Without one (CI), its page shows the
-overview and a note that the manual is coming.
+`static/products/`. Extra fields: `org`, for a repo outside the
+VoltageFoundryMod org; `private: true` (below); `omit:`, manual sections left
+off the page by heading (achene's "Building one" points into its private
+repo); and `pages:`, more manuals beside the main one, each published under
+the controller's (`Trellis.md` → `/achene/trellis/`, links to it rewritten).
+
+### Private products (Alloy Series, achene)
+
+A repo that isn't public yet gets `private: true`. CI can't clone it, so its
+manual and images are published from a **snapshot committed here**,
+`snapshots/<slug>/`. Every sync that finds the local checkout (`../<repo>`)
+refreshes that snapshot from it, so:
+
+- `make serve` always shows the live manual from your checkout;
+- `git diff snapshots/` shows exactly what would change on the site;
+- committing the snapshot is what publishes it. Don't commit it when the
+  manual has changes you don't want public yet.
+
+A private module also has no synced panel and no "Source" link: its picture is
+committed (`image: alloy/alloyflux.webp`, under `static/products/`). The Alloy
+pictures are VCV Rack's own screenshots of the modules, at the Forge panels'
+1273 px height. To refresh them, install the Alloy plugin (`make vcv-install`
+in AlloyPlatform) and run Rack's screenshot mode against a user folder holding
+only that plugin:
+
+```sh
+Rack -u <folder with plugins-win-x64/AlloyPlatform> -t 3.35
+# then convert <folder>/screenshots/AlloyPlatform/*.png to WebP
+# into static/products/alloy/ (Pillow: quality 90)
+```
+
+Alloy Strike's screen pictures (`static/products/alloy/strike/`) come from
+AlloyPlatform's `make strike-ui` (`.build/strike_ui/*-font1.ppm`, the font the
+module uses), with the hidden corners (radius 39 px) made transparent.
+
+`manual: ~` means a product has no manual yet (Alloy Strike, Alloy Expander):
+its page is its landing sections alone.
+
+### Landing sections
+
+A module or controller with a `data/landings/<slug>.yml` gets a landing page:
+sections between its header and its manual, rendered by
+[`layouts/partials/landing.html`](layouts/partials/landing.html), which documents
+each kind: `device` (a product picture with its screen cycling live), `features`,
+`split`, `screens` (OLED or LCD screens in a bezel), `gallery`, `table`, `grid`
+(parterre's live 16×8 grid) and `cta`. The copy lives in the YAML; the
+pictures under `static/products/`.
+
+### Wording
+
+Not every product is open source (the Alloy Series and achene may not be at
+launch), so site-wide copy says what's open product by product. Don't write
+"every module is open hardware" anywhere shared.
 
 ### How the sources are fetched
 
@@ -117,8 +171,10 @@ convention above needs nothing else:
 That single block feeds the card, the generated manual page, the GitHub source
 link and what the sync fetches. No other file, template or code change.
 
-A module whose repo is still private gets `draft: true`: the site hides it and
-the sync skips it entirely, so CI never tries to clone it.
+A module whose repo is still private gets `private: true` and a committed
+`image:` (see [Private products](#private-products-alloy-series-achene)). One
+that shouldn't be on the site at all gets `draft: true`: the site hides it and
+the sync skips it entirely.
 
 Keep `modules.yml` in its documented `key: value` form so the sync script keeps
 parsing it.

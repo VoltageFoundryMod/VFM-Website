@@ -1,0 +1,30 @@
+# ── Alloy Expander's landing page ───────────────────────────────────────────
+# The expander has no manual of its own: each Alloy module's manual has a
+# chapter on what it does with it, linked below. Rendered by
+# layouts/partials/landing.html.
+
+sections:
+  - kind: table
+    title: Six more jacks for an Alloy voice
+    intro: >-
+      An optional 4 HP companion for Alloy Flux, Alloy Coil and Alloy Fathom,
+      connected with a 20-pin ribbon cable. There's nothing to set up: the
+      module notices it as soon as it's connected.
+    head: [Jack, What it does]
+    rows:
+      - ["**CV OUT 1 / 2**", "0–5 V, following what the voice is doing"]
+      - ["**CV IN 1 / 2**", "±5 V sources for the modulation matrix"]
+      - ["**MIDI OUT**", "TRS MIDI, Type A"]
+      - ["**USB**", "USB-C on the front panel: MIDI, the Alloy Controller and firmware updates without reaching behind the rack"]
+      - ["**CLOCK IN**", "a clock from the rack, at 1, 2, 4 or 24 pulses a beat"]
+      - ["**CLOCK OUT**", "the module's tempo, any division from 4 bars to 1/32"]
+
+  - kind: cta
+    title: What each module does with it
+    body: >-
+      Two Alloys chain out of the box: CLOCK OUT of one into CLOCK IN of the
+      next. Each module's manual covers what its CV jacks follow by default.
+    buttons:
+      - { label: Alloy Flux, url: "/modules/alloyflux/#the-expander" }
+      - { label: Alloy Coil, url: "/modules/alloycoil/#the-expander" }
+      - { label: Alloy Fathom, url: "/modules/alloyfathom/#the-expander" }

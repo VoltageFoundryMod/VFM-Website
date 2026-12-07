@@ -3,12 +3,13 @@ Renders one catalog card. Context (.) is a module record from
 hugo.Data.modules.
 
 `vcv: false` marks a hardware-only module (no VCV Rack version); absent means
-yes, so only an explicit false flips the chip.
+yes, so only an explicit false flips the chip. The series is not repeated as a
+chip: the home page groups the cards under their series.
 */}}
 {{ $panel := partial "module-panel.html" . }}
 {{ $panelCfg := partial "module-panel-config.html" . }}
 {{ $url := printf "modules/%s/" .slug | relURL }}
-<a class="card" href="{{ $url }}">
+<a class="card" id="{{ .slug }}" href="{{ $url }}">
   <div class="card-panel">
     <img loading="lazy" src="{{ $panel }}" alt="{{ .name }} panel"
       width="{{ $panelCfg.Width }}" height="{{ $panelCfg.Height }}">
@@ -18,7 +19,7 @@ yes, so only an explicit false flips the chip.
       <h3>{{ .name }}</h3>
       <div class="card-chips">
         {{ with .hp }}<span class="chip chip-hp">{{ . }}</span>{{ end }}
-        {{ with .series }}<span class="chip chip-series">{{ . }}</span>{{ end }}
+        {{ with .status }}<span class="chip chip-soon">{{ . }}</span>{{ end }}
         {{ if eq .vcv false }}<span class="chip chip-hw">Hardware only</span>{{ end }}
       </div>
     </div>
@@ -26,6 +27,8 @@ yes, so only an explicit false flips the chip.
     <div class="card-tags">
       {{ range first 8 .tags }}<span class="tag">{{ . }}</span>{{ end }}
     </div>
-    <span class="card-cta">Read the manual &rarr;</span>
+    {{/* `manual: ~` (none yet) reads as nil here, as does an absent key; a
+         module with no manual of its own has a landing page instead. */}}
+    <span class="card-cta">{{ if and (not .manual) (index (hugo.Data.landings | default dict) .slug) }}Take a look{{ else }}Read the manual{{ end }} &rarr;</span>
   </div>
 </a>

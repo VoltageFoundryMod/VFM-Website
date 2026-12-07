@@ -2,9 +2,13 @@
 {{ $m := index (where hugo.Data.modules "slug" .Params.slug) 0 }}
 {{ $panel := partial "module-panel.html" $m }}
 {{ $panelCfg := partial "module-panel-config.html" $m }}
+{{ $landing := index (hugo.Data.landings | default dict) $m.slug }}
+{{ $series := "" }}
+{{ range hugo.Data.company.series }}{{ if eq .name $m.series }}{{ $series = . }}{{ end }}{{ end }}
 <article class="module">
   <div class="wrap">
-    <p class="crumbs"><a href="{{ site.Home.RelPermalink }}#modules">&larr; All modules</a></p>
+    <p class="crumbs"><a href="{{ site.Home.RelPermalink }}#{{ with $series }}{{ .id }}{{ else }}modules{{ end }}">&larr; All
+        {{ with $series }}{{ .name }}{{ else }}modules{{ end }}</a></p>
 
     <header class="module-header">
       <div class="module-panel-wrap">
@@ -18,6 +22,7 @@
         <div class="module-title">
           <h1>{{ $m.name }}</h1>
           {{ with $m.series }}<span class="chip chip-series">{{ . }}</span>{{ end }}
+          {{ with $m.status }}<span class="chip chip-soon">{{ . }}</span>{{ end }}
           {{ if eq $m.vcv false }}<span class="chip chip-hw">Hardware only</span>{{ end }}
         </div>
         <p class="module-tagline">{{ $m.tagline }}</p>
@@ -27,20 +32,36 @@
         </div>
         {{ if eq $m.vcv false }}
         <p class="module-note">This one is fully analog — there is no firmware to
-          emulate, so it ships as open hardware only and is not part of the VCV
+          emulate, so it ships as hardware only and is not part of the VCV
           Rack plugin.</p>
         {{ end }}
         <div class="module-links">
-          <a class="btn btn-primary" href="{{ partial "module-source-url.html" $m.src }}">Source &amp; hardware</a>
+          {{ with $m.editor }}<a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener">Open the Alloy Controller</a>{{ end }}
+          {{ if not $m.private }}
+          <a class="btn {{ if $m.editor }}btn-ghost{{ else }}btn-primary{{ end }}" href="{{ partial "module-source-url.html" $m.src }}">Source &amp; hardware</a>
+          {{ end }}
           {{ with $m.modulargrid }}<a class="btn btn-ghost" href="{{ . }}">ModularGrid</a>{{ end }}
+          {{ if and $landing (strings.TrimSpace .RawContent) }}<a class="btn btn-ghost" href="#manual">The manual</a>{{ end }}
         </div>
       </div>
     </header>
 
+    {{ with $landing }}{{ partial "landing.html" . }}{{ end }}
+
+    {{ with strings.TrimSpace .RawContent }}
+    {{ if $landing }}<p class="manual-eyebrow" id="manual">The manual</p>{{ end }}
     <div class="module-manual">
-      {{ .Content }}
+      {{ $.Content }}
     </div>
+    {{ else }}
+    {{ if not $landing }}
+    <div class="module-manual">
+      <p class="controller-pending">The manual for {{ $m.name }} is on its way.</p>
+    </div>
+    {{ end }}
+    {{ end }}
   </div>
 </article>
-<script src="{{ `js/panel-zoom.js` | relURL }}" defer></script>
+<script src="{{ partial `asset-url.html` `js/panel-zoom.js` }}" defer></script>
+{{ with $landing }}<script src="{{ partial `asset-url.html` `js/landing.js` }}" defer></script>{{ end }}
 {{ end }}

@@ -22,12 +22,21 @@
 #   tags      Short facts, shown as tags.
 #   src       "<repo>/<path>" of its manual folder, as in modules.yml.
 #   org       GitHub owner of the repo. Optional, defaults to VoltageFoundryMod.
-#   private   Optional. true = the repo isn't public yet: the manual is synced
-#             from a local checkout (../<repo>) only, and the page shows the
-#             overview alone where there is none (CI).
-#   source    Link for "Source & hardware". Optional.
+#   private   Optional. true = the repo isn't public yet: the manual is
+#             published from the committed snapshot in snapshots/<slug>/,
+#             which every sync that finds ../<repo> refreshes.
+#   omit      Optional. Manual sections left off the page, by heading,
+#             `;`-separated.
+#   pages     Optional. More manuals beside the main one, `;`-separated; each
+#             becomes a page under the controller's (Trellis.md ->
+#             /<slug>/trellis/), and links to it are pointed there.
+#   source    Link for "Source & hardware". Optional; leave it out while the
+#             repo is private.
 #   cta       Link label, and `url` where it goes.
 #   draft     Optional. true = hide from the site.
+#
+# A controller with a data/landings/<slug>.yml gets those sections on its
+# page, above the manual (layouts/partials/landing.html).
 
 - slug: achene
   name: achene
@@ -38,16 +47,19 @@
   status: Coming soon
   size: 40HP · desk or rack
   tagline: >-
-    A performance MIDI controller you program: 12 encoders, 16 RGB keys and a
-    2.42" OLED, running its scripts on the device, with clock sync for the rack.
+    A fully programmable performance MIDI controller: 12 encoders, 16 RGB-lit mechanical keys and a big OLED screen, running your scripts on the device, with USB MIDI, MIDI In/Out and clock sync to integrate with your whole setup.
   tags:
     - MIDI controller
     - Lua scripts (iii)
+    - Sequencer
     - Clock sync
-    - Open hardware
   src: achene/docs/manual
   private: true
-  source: https://github.com/VoltageFoundryMod/achene
+  # The repo is private for now, so the manual's build section (which points
+  # into it) stays off the page.
+  omit: Building one
+  # trellis has a manual of its own, beside achene's: /achene/trellis/.
+  pages: Trellis.md
   cta: Patch it in greenhouse
   url: https://greenhouse.vfmod.com/
 
@@ -57,11 +69,10 @@
   image: parterre.svg
   width: 704
   height: 396
-  status: Coming soon
+  status: Out now
   size: 16×8 · DIY
   tagline: >-
-    A grid of 128 lit keys that runs Lua scripts on the device, or plays norns as
-    a monome-compatible grid. Built on FREEPOET's Open Grid kit today.
+    A firmware for grid controllers based on iii framework that runs Lua scripts on the device, or plays norns as a monome-compatible grid. Built on FREEPOET's Open Grid kit or compatible with monome hardware.
   tags:
     - Grid controller
     - Lua scripts (iii)

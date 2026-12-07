@@ -1,0 +1,8 @@
+{{/*
+URL of a file under static/, with ?v=<its modification time> so browsers
+fetch it again whenever it changes instead of keeping a stale copy (a stale
+style.css once misplaced achene's live screen). Context (.) is the path
+under static/, e.g. "css/style.css".
+*/ -}}
+{{- $v := (os.Stat (printf "static/%s" .)).ModTime.Unix -}}
+{{- printf "%s?v=%d" (. | relURL) $v -}}

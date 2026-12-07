@@ -36,6 +36,21 @@ Everything generated here is gitignored — CI reruns it on every deploy:
     static/modules/<slug>/<Images>/…  the manual's images (served verbatim)
     static/panels/<slug>.<ext>        the catalog-card panel image
 
+Private products. A repo that isn't public (`private: true`) can't be cloned
+by CI, so its manual and images are published from a snapshot committed here,
+`snapshots/<slug>/`. Every sync that finds the local checkout (../<repo>)
+refreshes that snapshot from it, so `make serve` shows the live manual and the
+snapshot's git diff is exactly what would change on the site: committing it is
+what publishes it. With neither a checkout nor a snapshot the page goes out
+with its landing sections alone.
+
+Three more per-entry fields shape a page:
+
+    image: <file>       a committed card picture under static/products/, used
+                        in place of a synced panel (private modules)
+    manual: ~           no manual yet: the page is its landing sections alone
+    omit: A; B          manual sections (by heading text) left off the page
+
 No third-party dependencies: it extracts only the handful of scalar fields it
 needs from modules.yml, so CI needs nothing but a stock Python 3 and git. All
 the display metadata (tags, tagline, series, …) is read straight from the same
@@ -57,6 +72,8 @@ DATA_FILE = os.path.join(SITE, "data", "modules.yml")
 # Controllers (achene, parterre): the same sync, a page at the site root.
 CONTROLLERS_FILE = os.path.join(SITE, "data", "controllers.yml")
 CLONE_DIR = os.path.join(SITE, "modules")  # gitignored; see .gitignore
+# Committed copies of private products' manuals (see the docstring).
+SNAPSHOT_DIR = os.path.join(SITE, "snapshots")
 SIBLING_DIR = os.path.dirname(SITE)  # ../  — where local checkouts live
 GITHUB_ORG = "VoltageFoundryMod"
 
@@ -66,7 +83,10 @@ DEFAULT_IMAGES = "images"
 DEFAULT_PANEL = "images/Front.png"
 
 # Scalar fields the sync needs from each module block in modules.yml.
-FIELDS = ("slug", "name", "src", "manual", "images", "panel", "draft", "org", "private")
+FIELDS = (
+    "slug", "name", "src", "manual", "images", "panel",
+    "draft", "org", "private", "image", "omit", "pages",
+)
 
 
 def parse_modules(path: str) -> list[dict[str, str | None]]:
@@ -77,8 +97,8 @@ def parse_modules(path: str) -> list[dict[str, str | None]]:
     in its documented `key: value` form and this stays reliable.
 
     An absent key is left out of the dict; a key written as `~` maps to None.
-    The difference is load-bearing for `images`, where `~` means "this module has
-    no image folder" and absence means "use the default one".
+    The difference is load-bearing for `images` and `manual`, where `~` means
+    "this module has none" and absence means "use the default one".
     """
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
@@ -135,7 +155,7 @@ class Module:
         self.controller = controller
         # Repos outside the VoltageFoundryMod org name their owner.
         self.org = entry.get("org") or GITHUB_ORG
-        # Not public yet: a local checkout or nothing (the page goes without).
+        # Not public yet: a local checkout or the committed snapshot.
         self.private = (entry.get("private") or "").lower() == "true"
 
         src = entry.get("src")
@@ -147,14 +167,26 @@ class Module:
         self.repo, _, self.sub = src.partition("/")
 
         # Paths below are relative to the module's own directory, not the repo.
-        self.manual = entry.get("manual") or DEFAULT_MANUAL
+        # Absent -> the convention; explicit `~` -> there is none.
+        self.manual = entry.get("manual", DEFAULT_MANUAL)
         self.panel = entry.get("panel") or DEFAULT_PANEL
-        # Absent -> the conventional folder; explicit `~` -> no images at all.
         self.images = entry.get("images", DEFAULT_IMAGES)
+        # A committed card picture (static/products/) in place of the panel.
+        self.image = entry.get("image")
+        # Manual sections to leave off the page, by heading text.
+        self.omit = [s.strip() for s in (entry.get("omit") or "").split(";") if s.strip()]
+        # More manuals beside the main one (controllers): each becomes a page
+        # under the controller's, e.g. Trellis.md -> /achene/trellis/.
+        self.pages = [s.strip() for s in (entry.get("pages") or "").split(";") if s.strip()]
 
     def rel(self, path: str) -> str:
         """A module-relative path, made relative to the repo root."""
         return posixpath.join(self.sub, path) if self.sub else path
+
+    @property
+    def needs_panel(self) -> bool:
+        """Whether the sync copies a catalog panel out of the repo."""
+        return not self.controller and not self.image
 
     def sparse_dirs(self) -> list[str]:
         """Cone-mode sparse dirs that cover this module's files.
@@ -168,12 +200,12 @@ class Module:
         isn't already an ancestor of one of them — naming it unconditionally
         would ask for `apps/clk`, i.e. the entire module.
         """
-        dirs = set() if self.controller else {posixpath.dirname(self.rel(self.panel))}
+        dirs = {posixpath.dirname(self.rel(self.panel))} if self.needs_panel else set()
         if self.images:
             dirs.add(self.rel(self.images).rstrip("/"))
         dirs.discard("")
 
-        manual_dir = posixpath.dirname(self.rel(self.manual))
+        manual_dir = posixpath.dirname(self.rel(self.manual)) if self.manual else ""
         if manual_dir and not any(is_ancestor(manual_dir, d) for d in dirs):
             dirs.add(manual_dir)
         return sorted(dirs)
@@ -190,7 +222,7 @@ def repo_root(repo: str, mods: list[Module]) -> str | None:
     """Return a checkout of `repo`, cloning or updating one if needed.
 
     None for a private repo with no local checkout: it can't be cloned (CI),
-    so its pages go out without a manual.
+    so its pages come from their committed snapshots.
     """
     sibling = os.path.join(SIBLING_DIR, repo)
     if os.path.isdir(os.path.join(sibling, ".git")):
@@ -198,7 +230,7 @@ def repo_root(repo: str, mods: list[Module]) -> str | None:
         return sibling
 
     if any(m.private for m in mods):
-        print(f"== {repo}: private and no checkout at ../{repo}, so no manual")
+        print(f"== {repo}: private and no checkout at ../{repo}, so from snapshots/")
         return None
 
     dest = os.path.join(CLONE_DIR, repo)
@@ -225,7 +257,104 @@ def repo_root(repo: str, mods: list[Module]) -> str | None:
     return dest
 
 
+def sources(m: Module, root: str | None) -> tuple[str | None, str | None, dict[str, str]]:
+    """(manual file, images dir, {extra page: file}) to build the page from.
+    Any of them may be missing.
+
+    A public module reads straight from its checkout. A private one reads from
+    its committed snapshot, which is first refreshed from the checkout when
+    there is one. Extra pages (`pages:`) sit beside the manual.
+    """
+    if not m.private:
+        if not root:
+            return None, None, {}
+        manual = os.path.join(root, m.rel(m.manual).replace("/", os.sep)) if m.manual else None
+        images = os.path.join(root, m.rel(m.images).replace("/", os.sep)) if m.images else None
+        base = os.path.dirname(manual) if manual else os.path.join(root, m.sub)
+        return manual, images, {p: os.path.join(base, p) for p in m.pages}
+
+    snap = os.path.join(SNAPSHOT_DIR, m.slug)
+    snap_manual = os.path.join(snap, "Manual.md")
+    snap_images = os.path.join(snap, m.images.rstrip("/")) if m.images else None
+    if root:
+        # Refresh the snapshot so it holds exactly what the checkout has.
+        shutil.rmtree(snap, ignore_errors=True)
+        if m.manual:
+            src = os.path.join(root, m.rel(m.manual).replace("/", os.sep))
+            if not os.path.isfile(src):
+                die(f"{m.slug}: manual not found: {src}")
+            os.makedirs(snap, exist_ok=True)
+            shutil.copy(src, snap_manual)
+            for p in m.pages:
+                extra = os.path.join(os.path.dirname(src), p)
+                if not os.path.isfile(extra):
+                    die(f"{m.slug}: page not found: {extra}")
+                shutil.copy(extra, os.path.join(snap, p))
+            if m.images:
+                img = os.path.join(root, m.rel(m.images).replace("/", os.sep))
+                if not os.path.isdir(img):
+                    die(f"{m.slug}: images dir not found: {img}")
+                shutil.copytree(img, snap_images)
+            print(f"   snapshot refreshed: snapshots/{m.slug}/")
+    manual = snap_manual if os.path.isfile(snap_manual) else None
+    images = snap_images if snap_images and os.path.isdir(snap_images) else None
+    pages = {p: os.path.join(snap, p) for p in m.pages if os.path.isfile(os.path.join(snap, p))}
+    return manual, images, pages
+
+
+def page_slug(name: str) -> str:
+    """Trellis.md -> trellis: the extra page's URL segment."""
+    return re.sub(r"[^a-z0-9]+", "-", os.path.splitext(name)[0].lower()).strip("-")
+
+
+def link_pages(body: str, pages: list[str], prefix: str) -> str:
+    """Point links at an extra page's markdown file (`](Trellis.md#x)`) to its
+    published URL (`](<prefix>trellis/#x)`)."""
+    for p in pages:
+        body = re.sub(rf"\]\({re.escape(p)}(#[^)]*)?\)",
+                      lambda mm: f"]({prefix}{page_slug(p)}/{mm.group(1) or ''})", body)
+    return body
+
+
 # ── syncing into the site ────────────────────────────────────────────────────
+
+
+def read_manual(m: Module, path: str | None) -> str:
+    """The manual's markdown, minus any `omit:` sections; "" when there's none."""
+    if not path:
+        return ""
+    if not os.path.isfile(path):
+        die(f"{m.slug}: manual not found: {path}")
+    with open(path, encoding="utf-8") as fh:
+        body = fh.read()
+    for title in m.omit:
+        body = omit_section(body, title)
+    return body
+
+
+def omit_section(body: str, title: str) -> str:
+    """Drop the section headed `title`, up to the next heading of its level or
+    higher. Headings inside fenced code blocks are not headings."""
+    lines = body.split("\n")
+    out: list[str] = []
+    skipping = 0  # level of the heading being dropped, 0 when keeping
+    fence = False
+    for line in lines:
+        if line.lstrip().startswith("```"):
+            fence = not fence
+        hm = None if fence else re.match(r"^(#{1,6})\s+(.*?)\s*#*\s*$", line)
+        if hm:
+            level = len(hm.group(1))
+            if skipping and level <= skipping:
+                skipping = 0
+            if not skipping and hm.group(2) == title:
+                skipping = level
+                continue
+        if not skipping:
+            out.append(line)
+    if len(out) == len(lines):
+        print(f"   ? omit: no section headed '{title}'")
+    return "\n".join(out)
 
 
 def sync_controller(m: Module, root: str | None) -> None:
@@ -234,35 +363,49 @@ def sync_controller(m: Module, root: str | None) -> None:
     publishes at /<slug>/<images>/, where the manual's relative links point."""
     out_dir = os.path.join(SITE, "content", m.slug)
     os.makedirs(out_dir, exist_ok=True)
-    body = ""
-    if root:
-        manual_path = os.path.join(root, m.rel(m.manual).replace("/", os.sep))
-        if not os.path.isfile(manual_path):
-            die(f"{m.slug}: manual not found: {manual_path}")
-        with open(manual_path, encoding="utf-8") as fh:
-            body = fh.read()
-        if m.images:
-            img_src = os.path.join(root, m.rel(m.images).replace("/", os.sep))
-            if not os.path.isdir(img_src):
-                die(f"{m.slug}: images dir not found: {img_src}")
-            shutil.copytree(img_src, os.path.join(out_dir, m.images.rstrip("/")))
+    manual, images, pages = sources(m, root)
+    body = link_pages(read_manual(m, manual), list(pages), "")
+    if images:
+        shutil.copytree(images, os.path.join(out_dir, m.images.rstrip("/")))
+    elif body and m.images and not m.private:
+        die(f"{m.slug}: images dir not found under {root}")
     title = m.name.replace('"', "'")
     front = f'---\ntitle: "{title}"\nslug: {m.slug}\ntype: controllers\nurl: /{m.slug}/\n---\n\n'
     with open(os.path.join(out_dir, "index.md"), "w", encoding="utf-8") as fh:
         fh.write(front + body)
 
+    # Extra pages: /<slug>/<page>/, each its own bundle content/<slug>.<page>/
+    # (a leaf bundle's other .md files would be resources, not pages). They
+    # use the controller's images, one level up: `images/…` becomes `../images/…`.
+    for name, path in pages.items():
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        if m.images:
+            img = re.escape(m.images.rstrip("/"))
+            text = re.sub(rf'(\]\(|src=["\'])(\./)?{img}/', rf"\g<1>../{m.images.rstrip('/')}/", text)
+        text = link_pages(text, list(pages), "../")
+        h1 = re.search(r"(?m)^#\s+(.+)$", text)
+        ptitle = (h1.group(1).strip() if h1 else page_slug(name)).replace('"', "'")
+        sub = page_slug(name)
+        front = (f'---\ntitle: "{ptitle}"\nslug: {m.slug}\ntype: controllers\nlayout: doc\n'
+                 f'url: /{m.slug}/{sub}/\n---\n\n')
+        page_dir = os.path.join(SITE, "content", f"{m.slug}.{sub}")
+        os.makedirs(page_dir, exist_ok=True)
+        with open(os.path.join(page_dir, "index.md"), "w", encoding="utf-8") as fh:
+            fh.write(front + text)
+        print(f"   + page /{m.slug}/{sub}/ from {name}")
 
-def sync(m: Module, root: str) -> None:
+
+def sync(m: Module, root: str | None) -> None:
     out_dir = os.path.join(SITE, "content", "modules", m.slug)
     os.makedirs(out_dir, exist_ok=True)
 
     # 1. Manual body -> Hugo page. Hugo does not interpret {{ }} in content
     #    (only explicit shortcodes), so no escaping dance is needed.
-    manual_path = os.path.join(root, m.rel(m.manual).replace("/", os.sep))
-    if not os.path.isfile(manual_path):
-        die(f"{m.slug}: manual not found: {manual_path}")
-    with open(manual_path, encoding="utf-8") as fh:
-        body = fh.read()
+    manual, images, _ = sources(m, root)
+    if m.manual and not m.private and not manual:
+        die(f"{m.slug}: no source for the manual")
+    body = read_manual(m, manual)
 
     title = m.name.replace('"', "'")
     front = f'---\ntitle: "{title}"\nslug: {m.slug}\n---\n\n'
@@ -273,19 +416,21 @@ def sync(m: Module, root: str) -> None:
     #    relative refs like ./images/Front.png resolve. The source folder name
     #    is kept verbatim — modules spell it differently (images/, Images/) and
     #    Pages serves case-sensitive URLs.
-    if m.images:
-        img_src = os.path.join(root, m.rel(m.images).replace("/", os.sep))
-        if not os.path.isdir(img_src):
-            die(f"{m.slug}: images dir not found: {img_src}")
+    if images:
+        if not os.path.isdir(images):
+            die(f"{m.slug}: images dir not found: {images}")
         dest = os.path.join(SITE, "static", "modules", m.slug, m.images.rstrip("/"))
-        shutil.copytree(img_src, dest)
+        shutil.copytree(images, dest)
 
-    # 3. Catalog-card panel.
-    panel_src = os.path.join(root, m.rel(m.panel).replace("/", os.sep))
-    if not os.path.isfile(panel_src):
-        die(f"{m.slug}: panel image not found: {panel_src}")
-    ext = os.path.splitext(panel_src)[1]
-    shutil.copy(panel_src, os.path.join(SITE, "static", "panels", f"{m.slug}{ext}"))
+    # 3. Catalog-card panel (a module with a committed `image:` has none).
+    if m.needs_panel:
+        if not root:
+            die(f"{m.slug}: no checkout to take the panel from; give it an `image:`")
+        panel_src = os.path.join(root, m.rel(m.panel).replace("/", os.sep))
+        if not os.path.isfile(panel_src):
+            die(f"{m.slug}: panel image not found: {panel_src}")
+        ext = os.path.splitext(panel_src)[1]
+        shutil.copy(panel_src, os.path.join(SITE, "static", "panels", f"{m.slug}{ext}"))
 
 
 def main() -> None:
@@ -312,6 +457,11 @@ def main() -> None:
     for m in modules:
         if m.controller:
             shutil.rmtree(os.path.join(SITE, "content", m.slug), ignore_errors=True)
+            # and its extra pages' bundles, content/<slug>.<page>/
+            content = os.path.join(SITE, "content")
+            for d in os.listdir(content) if os.path.isdir(content) else []:
+                if d.startswith(m.slug + "."):
+                    shutil.rmtree(os.path.join(content, d), ignore_errors=True)
     os.makedirs(os.path.join(SITE, "static", "panels"), exist_ok=True)
 
     for m in live:
