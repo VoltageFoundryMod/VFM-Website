@@ -47,8 +47,7 @@
   status: Coming soon
   size: 40HP · desk or rack
   tagline: >-
-    A performance MIDI controller you program: 12 encoders, 16 RGB keys and a
-    2.42" OLED, running its scripts on the device, with clock sync for the rack.
+    A fully programmable performance MIDI controller: 12 encoders, 16 RGB-lit mechanical keys and a big OLED screen, running your scripts on the device, with USB MIDI, MIDI In/Out and clock sync to integrate with your whole setup.
   tags:
     - MIDI controller
     - Lua scripts (iii)
@@ -73,8 +72,7 @@
   status: Out now
   size: 16×8 · DIY
   tagline: >-
-    A grid of 128 lit keys that runs Lua scripts on the device, or plays norns as
-    a monome-compatible grid. Built on FREEPOET's Open Grid kit today.
+    A firmware for grid controllers based on iii framework that runs Lua scripts on the device, or plays norns as a monome-compatible grid. Built on FREEPOET's Open Grid kit or compatible with monome hardware.
   tags:
     - Grid controller
     - Lua scripts (iii)

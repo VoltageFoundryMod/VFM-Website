@@ -46,5 +46,5 @@
     {{ end }}
   </div>
 </article>
-{{ with $landing }}<script src="{{ `js/landing.js` | relURL }}" defer></script>{{ end }}
+{{ with $landing }}<script src="{{ partial `asset-url.html` `js/landing.js` }}" defer></script>{{ end }}
 {{ end }}

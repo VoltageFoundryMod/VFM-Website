@@ -5,13 +5,13 @@
 sections:
   - kind: grid
     eyebrow: iii · monome serial · USB MIDI
-    title: A grid that plays on its own
+    title: Make music right from your grid
     body: >-
-      parterre is firmware for grid controllers. It runs monome's **iii**, so Lua
-      scripts live on the grid and play your DAW or synths with no computer, and
-      it switches to a **monome-compatible grid** for norns and serialosc. The
-      grid announces its mode as it starts: **waves** for iii, **particles** for
-      monome serial. Try both here, or press the keys.
+      parterre is a firmware that lets your grid run monome's **iii** with many additions. Your Lua scripts live on the
+      grid and can play your DAW or synths without a computer. Need norns or
+      serialosc? Switch to **monome-compatible grid** mode. At startup, the grid
+      shows which mode it's in: **waves** for iii or **particles** for monome
+      serial. Try them here, or press the keys yourself.
     cols: 16
     rows: 8
     modes:
@@ -20,49 +20,46 @@ sections:
       - { id: play, label: "play the keys" }
 
   - kind: features
-    title: What parterre adds to the kit
+    title: More ways to make the kit your own
     intro: >-
-      It runs on FREEPOET's Open Grid kit today: two 8×8 keypad boards, an
-      RP2040-Zero and a printed case. It also builds for monome's own grids.
+      Use it with FREEPOET's Open Grid kit or build parterre for stock monome grids.
     items:
       - title: Lua scripts on the grid
         body: >-
-          monome's iii on the device: scripts play on their own, from a power
-          bank, and scripts for monome's iii grids run unchanged.
+          Run monome's iii right on the grid. Grid can play from a power
+          bank and with TRS MIDI out mod, play your gear standalone. Scripts written for monome iii grids work as they are.
       - title: Two modes in one firmware
         body: >-
-          iii, and monome serial for norns, Max, Pure Data, SuperCollider or VCV
-          Rack, switched from the grid itself and kept across power-ups.
+          Choose iii or monome serial for norns, Max, Pure Data, SuperCollider or
+          VCV Rack. Switch modes on the grid, and it remembers your choice.
       - title: greenhouse in the browser
         body: >-
-          A console, an editor, a live view of the grid that mirrors its lights
-          and plays its keys, backups and firmware updates.
-      - title: graft, without code
+          Powerful management for your grid right in the browser. Write and run scripts in the console and editor, handle a virtual view of the grid's lights, press its keys onscreen, and manage files, backups and firmware updates.
+      - title: graft, control without code
         body: >-
-          Wire grid widgets (buttons, faders, a step sequencer, a keyboard,
-          ripples) into a script and play it.
+          Connect buttons, faders, a step sequencer, a keyboard or ripples into each other to send MIDI notes, CCs or clock, then play. All without writing code.
       - title: Faster Lua
         body: >-
-          The interpreter runs from RAM: pure Lua about 1.8× faster, MIDI-heavy
-          scripts about 40% cheaper, and big scripts load from cached bytecode.
+          Lua runs from RAM, making scripts about 1.8× faster and MIDI-heavy
+          scripts about 40% cheaper. Larger scripts can load from cached bytecode allowing for more complex setups.
       - title: A watchdog
         body: >-
-          A hung script restarts after 8 seconds; a crash loop skips the
-          start-up script so you can fix it from greenhouse.
+          Protection for your grid. If a script hangs, it restarts after 8 seconds. If it keeps crashing,
+          parterre skips the start-up script so you can fix things in greenhouse.
 
   - kind: split
     eyebrow: greenhouse
-    title: See the grid from the browser
+    title: Your grid, right in the browser
     body: >-
       Open [greenhouse](https://greenhouse.vfmod.com/) in Chrome, Edge or Opera
-      and connect over USB. The grid view mirrors every LED and plays the keys
-      from the screen, next to a live Lua console, an editor that knows iii's
-      functions and a MIDI monitor. When a new firmware is out, greenhouse
-      offers it.
+      and connect your grid over USB. See its LEDs light up on screen and press
+      its keys from your browser. You also get a live Lua console, an editor
+      with iii's functions and a MIDI monitor. Greenhouse also helps you manage files, backups and firmware updates, and lets you know when there's new firmware.
 
 
-      Every MIDI message a script sends also goes out a pin, so with a TRS jack
-      and two resistors the grid plays hardware synths from a power bank.
+      Want to play a hardware synth without a computer? MIDI from your script
+      also comes out on a pin. Add a TRS jack and two resistors, and your grid
+      can play synths from a power bank.
     image: products/parterre.svg
     alt: the grid as greenhouse shows it, its keys lit
     width: 704
@@ -70,34 +67,51 @@ sections:
     reverse: true
 
   - kind: table
-    title: Two modes, one firmware
+    title: Switch modes without changing firmware
     intro: >-
-      Hold the top-left key while plugging in to switch, or switch from
-      greenhouse. The grid stays in the last mode you chose.
+      Hold the top-left key as you plug in, or switch modes in greenhouse. Your
+      grid remembers the mode you used last.
     head: [Mode, Status LED, Shows up as, Use it with]
     rows:
-      - ["**iii** (default)", green, USB MIDI and a serial console, "greenhouse to write and upload Lua scripts; they then play any DAW or synth over USB MIDI"]
-      - ["**monome serial**", blue, a monome grid, "norns directly; Max/MSP, Pure Data, SuperCollider, VCV Rack or TouchDesigner through serialosc"]
+      - [
+          "**iii** (default)",
+          green,
+          USB MIDI and a serial console,
+          "greenhouse to write and upload Lua scripts; they then play any DAW or synth over USB MIDI",
+        ]
+      - [
+          "**monome serial**",
+          blue,
+          a monome grid,
+          "norns directly; Max/MSP, Pure Data, SuperCollider, VCV Rack or TouchDesigner through serialosc",
+        ]
 
   - kind: table
-    title: Which grids
+    title: Supported grids
     intro: >-
-      parterre is unofficial firmware: it is not made, tested or supported by
-      monome. On a monome grid, back up the grid's scripts first.
+      parterre is unofficial firmware, not made, tested or supported by monome.
+      Before installing it on a monome grid, make a backup of your scripts.
     head: [Grid, Status]
     rows:
       - ["FREEPOET Open Grid kit (RP2040-Zero)", "released, tested"]
-      - ["monome grid 2022", "tried on a grid: works"]
+      - ["monome grid 2022", "tested on a grid: works"]
       - ["monome grid one", "builds; waiting for a tester"]
       - ["monome grid zero (16×16)", "builds; waiting for a tester"]
 
   - kind: cta
-    title: Get parterre
+    title: Ready to try parterre?
     body: >-
-      Hold BOOT while plugging the grid in and drag the `.uf2` for your board
-      onto the drive that appears. Your scripts are kept. parterre is open
-      source (GPL-3.0), built on monome's iii.
+      Hold BOOT as you plug in your grid, then drag the `.uf2` for your board
+      onto the drive that appears. Your scripts stay in place. parterre is open
+      source (GPL-3.0) and built on monome's iii.
     buttons:
-      - { label: Firmware releases, url: "https://github.com/VoltageFoundryMod/parterre/releases", primary: true }
+      - {
+          label: Firmware releases,
+          url: "https://github.com/VoltageFoundryMod/parterre/releases",
+          primary: true,
+        }
       - { label: Open greenhouse, url: "https://greenhouse.vfmod.com/" }
-      - { label: Source on GitHub, url: "https://github.com/VoltageFoundryMod/parterre" }
+      - {
+          label: Source on GitHub,
+          url: "https://github.com/VoltageFoundryMod/parterre",
+        }

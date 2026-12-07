@@ -14,6 +14,25 @@
 #   cta       Button label. Optional, defaults to "Open <name>".
 #   draft     Optional. true = hide from the site.
 
+- name: greenhouse
+  function: iii Controller Editor
+  url: https://greenhouse.vfmod.com/
+  tagline: Write code, build patches and manage your iii devices right in your browser.
+  body: >-
+    Type some Lua programs and see your device respond right away. Edit scripts with useful
+    API tips close at hand, or connect blocks in graft and play your patch live.
+    You can also work with monome's grid and arc, achene and the Open Grid — all
+    in your browser, with nothing to install.
+  card: What it handles
+  features:
+    - Handles any iii-compatible device, including monome's grid and arc
+    - Try Lua in a live REPL, or write scripts with API help close at hand
+    - Build a script by connecting blocks in graft — no coding needed
+    - Play achene and the Open Grid right from your screen
+    - Manage device scripts, backups and firmware updates
+    - Runs in Chrome, Edge or Opera, and can be installed as an app
+  cta: Open greenhouse
+
 - name: Gingerbread
   function: SVG to PCB
   url: https://gingerbread.vfmod.com/
@@ -58,21 +77,3 @@
     - Adjustable parameters to explore different behaviors
     - Export attractor images for use in your own projects
     - Create and simulate your own chaotic systems with custom equations
-
-- name: greenhouse
-  function: iii Device Editor
-  url: https://greenhouse.vfmod.com/
-  tagline: Live-code, patch and play iii devices from the browser.
-  body: >-
-    Type Lua and the device answers at once, keep its scripts in an editor that
-    knows its functions, or wire blocks into a script with graft, the patch
-    editor, and play it live. For monome's grid and arc, achene and the Open
-    Grid; nothing to install.
-  card: What it handles
-  features:
-    - A live REPL and a Lua editor with the device's API and help
-    - graft, a patch editor that wires blocks into a script without code
-    - Live views of achene and the Open Grid you can play from the screen
-    - The scripts on the device, backups and firmware updates
-    - Works in Chrome, Edge or Opera, and installs as an app
-  cta: Open greenhouse

@@ -7,8 +7,10 @@ are relative to static/. The kinds:
 
   device    A product picture with a live screen laid over it, cycling through
             `screens` ({src, caption}) every `interval` ms. `screen` places the
-            screen on the picture, in % ({left, top, width, height});
-            `display` is oled or lcd. `body` (markdown) sits beside it.
+            screen on the picture, in % ({left, top, width, height}), and
+            `bg` is its glass colour (it covers whatever the picture's own
+            screen shows); `display` is oled or lcd. `body` (markdown) sits
+            beside it.
   features  `items` ({title, body}) as a grid of cards.
   split     `body` (markdown) beside `image` (alt, width, height). `frame:
             light` puts the picture on a light card; `reverse` swaps sides.
@@ -40,17 +42,20 @@ without it.
     {{ if eq $s.kind "device" }}
     <div class="landing-split">
       <figure class="device" data-device data-interval="{{ $s.interval | default 2600 }}">
+        {{/* the frame is just the picture, so the screen's % are of it alone */}}
+        <div class="device-frame">
         <img class="device-picture" src="{{ $s.image | relURL }}" alt="{{ $s.alt }}" width="{{ $s.width }}"
           height="{{ $s.height }}">
         {{ with $s.screen }}
         <div class="device-screen screen-{{ $s.display | default `oled` }}"
-          style="left: {{ .left }}%; top: {{ .top }}%; width: {{ .width }}%; height: {{ .height }}%;">
+          style="left: {{ .left }}%; top: {{ .top }}%; width: {{ .width }}%; height: {{ .height }}%;{{ with .bg }} background: {{ . | safeCSS }};{{ end }}">
           {{ range $j, $sc := $s.screens }}
           <img src="{{ $sc.src | relURL }}" alt="{{ $sc.caption }}" data-caption="{{ $sc.caption }}"
             {{ if $j }}class="is-hidden" loading="lazy"{{ else }}class="is-on"{{ end }}>
           {{ end }}
         </div>
         {{ end }}
+        </div>
         <figcaption class="device-caption" aria-live="polite">{{ (index $s.screens 0).caption }}</figcaption>
       </figure>
       <div class="landing-copy">

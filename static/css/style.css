@@ -914,6 +914,14 @@ section > .wrap {
   /* border: 1px solid var(--line); */
   /* background: #0a0c0f; */
 }
+/* Photos (achene's terrarium) sit at a modest size inside the text; panel
+   drawings and diagrams (SVG, PNG) keep the full column width. */
+.module-manual img[src$=".webp"],
+.module-manual img[src$=".jpg"],
+.module-manual img[src$=".jpeg"] {
+  width: min(100%, 360px);
+  border-radius: var(--radius-sm);
+}
 .module-manual code {
   font-family: var(--mono);
   font-size: 0.88em;
@@ -1397,15 +1405,16 @@ section > .wrap {
 
 /* device: a picture with a live screen over it (js/landing.js) */
 .device {
-  position: relative;
   margin: 0;
+}
+.device-frame {
+  position: relative;
 }
 .device-picture {
   display: block;
   width: 100%;
   height: auto;
   border-radius: var(--radius);
-  background: #fff;
 }
 .device-screen {
   position: absolute;

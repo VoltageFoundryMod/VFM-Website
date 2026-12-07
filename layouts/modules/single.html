@@ -62,6 +62,6 @@
     {{ end }}
   </div>
 </article>
-<script src="{{ `js/panel-zoom.js` | relURL }}" defer></script>
-{{ with $landing }}<script src="{{ `js/landing.js` | relURL }}" defer></script>{{ end }}
+<script src="{{ partial `asset-url.html` `js/panel-zoom.js` }}" defer></script>
+{{ with $landing }}<script src="{{ partial `asset-url.html` `js/landing.js` }}" defer></script>{{ end }}
 {{ end }}

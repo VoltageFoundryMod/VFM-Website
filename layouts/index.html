@@ -9,7 +9,7 @@
       <div class="hero-actions">
         <a class="btn btn-ghost" href="#modules">Browse the modules</a>
         <a class="btn btn-primary" href="{{ site.Params.online_shop }}">Online Shop (soon!)</a>
-        <a class="btn btn-ghost" href="#get">Get the plugin</a>
+        <a class="btn btn-ghost" href="#get">VCV Rack Plugins</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -36,7 +36,7 @@
 </section>
 
 {{/* The catalog, one block per series in data/company.yml's order, then
-     the modules with no series. */}}
+the modules with no series. */}}
 {{ $modules := where hugo.Data.modules "draft" "ne" true }}
 {{ $groups := slice }}
 {{ range $info := $co.series }}
@@ -51,8 +51,8 @@
   <div class="wrap">
     <header class="section-head">
       <h2>Module catalog</h2>
-      <p>Eurorack modules, and the digital ones run their own firmware in VCV Rack too. Click any card for the
-        full manual.</p>
+      <p>Explore the Eurorack modules and their VCV Rack versions. Click a card to check more details or read its
+        manual.</p>
     </header>
     <nav class="series-nav" aria-label="Product lines">
       {{ range $groups }}<a href="#{{ .info.id }}">{{ .info.name }}</a>{{ end }}
@@ -79,9 +79,10 @@
   <div class="wrap">
     <header class="section-head">
       <h2>Controllers</h2>
-      <p>Controllers that play the rack and beyond, on the desk or in it. Run their scripts on the device,
-        so they play on their own, and use <a href="https://greenhouse.vfmod.com/" target="_blank"
-          rel="noopener">greenhouse</a> to write, patch and update them from the browser.</p>
+      <p>Make music with these controllers on your desk or in your rack. Their scripts, based on monome's iii framework,
+        run right on the device, so they
+        can play on their own. Use <a href="https://greenhouse.vfmod.com/" target="_blank" rel="noopener">greenhouse</a>
+        to write scripts, build patches, and update your controller right from your browser.</p>
     </header>
     <div class="card-grid">
       {{ range . }}
@@ -149,7 +150,7 @@ make vcv-install
               </p>
               <div class="hero-actions">
                 <a class="btn btn-primary" href="{{ site.Params.hardware_repo }}" target="_blank"
-                  rel="noopener">Hardware repository</a>
+                  rel="noopener">Hardware</a>
                 <a class="btn btn-ghost" href="{{ site.Params.module_repo }}" target="_blank" rel="noopener">Module
                   sources</a>
                 <a class="btn btn-ghost" href="{{ site.Params.module_release }}" target="_blank" rel="noopener">Latest
@@ -232,6 +233,6 @@ make upload
   </div>
 </section>
 
-<script src="{{ `js/rotate-panels.js` | relURL }}" defer></script>
+<script src="{{ partial `asset-url.html` `js/rotate-panels.js` }}" defer></script>
 
 {{ end }}

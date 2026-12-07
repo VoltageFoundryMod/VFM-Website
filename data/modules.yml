@@ -207,7 +207,7 @@
 
 - slug: alloyfathom
   name: Alloy Fathom
-  tagline: A 21-voice tidal choir — just-tuned oscillators steered by X, Y and Z.
+  tagline: A 21-voice tidal choir — just-tuned oscillators steered by X, Y and Z coordinates.
   series: Alloy Series
   hp: 14HP
   status: Coming soon
@@ -226,33 +226,11 @@
     - MIDI
     - Digital
 
-- slug: alloystrike
-  name: Alloy Strike
-  tagline: Six-part drum voice — synthesized 808-style engines, four outputs and its own screen.
-  series: Alloy Series
-  hp: 12HP
-  status: In development
-  private: true
-  src: AlloyPlatform/modules/alloystrike
-  # No manual until the hardware is out: the page is its landing
-  # (data/landings/alloystrike.yml).
-  manual: ~
-  images: ~
-  image: alloy/alloystrike.webp
-  editor: https://alloy.vfmod.com/
-  modulargrid: ~
-  tags:
-    - Drum
-    - Percussion
-    - Multiple
-    - MIDI
-    - Digital
-
 - slug: alloyexpander
   name: Alloy Expander
   # No firmware or manual of its own: each voice module's manual has a chapter
   # on it, linked from its landing (data/landings/alloyexpander.yml).
-  tagline: 4HP expander — CV in and out, MIDI out, clock and front-panel USB for an Alloy voice.
+  tagline: 4HP expander — Add extra CV ins and outs, MIDI out, clock and front-panel USB for an Alloy voice modules.
   series: Alloy Series
   hp: 4HP
   status: Coming soon
@@ -268,13 +246,32 @@
     - MIDI
     - Utility
 
+- slug: alloystrike
+  name: Alloy Strike
+  tagline: Six-part drum voice — synthesized classic drum engines, assignable CV ins with matrix routing and 4 outputs with mix control.
+  series: Alloy Series
+  hp: 12HP
+  status: In development
+  private: true
+  src: AlloyPlatform/modules/alloystrike
+  # No manual until the hardware is out: the page is its landing
+  # (data/landings/alloystrike.yml).
+  manual: ~
+  images: ~
+  image: alloy/alloystrike.webp
+  editor: https://alloy.vfmod.com/
+  modulargrid: ~
+  tags:
+    - Drum
+    - Percussion
+    - MIDI
+    - Digital
+
 - slug: ironmix
   name: IRONMix
-  tagline: Line-in mixer and headphone output stage in 4HP.
+  tagline: Two stereo line-level inputs with mixer and headphone output stage in 4HP.
   series: ~
   hp: 4HP
-  # Fully analog — there is no firmware to emulate, so this one is hardware
-  # only and is not part of the VCV Rack plugin.
   vcv: false
   src: IRONMix
   # This repo predates the convention: capitalised folder, prefixed panel name.
