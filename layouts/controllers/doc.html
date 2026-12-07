@@ -1,0 +1,13 @@
+{{/* An extra manual beside a controller's (`pages:` in data/controllers.yml),
+     e.g. /achene/trellis/. .Params.slug is the controller's. */}}
+{{ define "main" }}
+{{ $c := index (where hugo.Data.controllers "slug" .Params.slug) 0 }}
+<article class="module controller">
+  <div class="wrap">
+    <p class="crumbs"><a href="{{ printf `%s/` $c.slug | relURL }}">&larr; {{ $c.name }}</a></p>
+    <div class="module-manual">
+      {{ .Content }}
+    </div>
+  </div>
+</article>
+{{ end }}

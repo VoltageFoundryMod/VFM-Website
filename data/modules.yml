@@ -22,17 +22,31 @@
 #
 #               Override any of those three with `manual` / `images` / `panel`
 #               (paths relative to <src>) when a repo differs. `images: ~` means
-#               the module has no image folder.
+#               the module has no image folder; `manual: ~` that it has no
+#               manual yet (its page is its landing sections alone).
 #
 #   tagline     One-line pitch shown on the card and page header.
-#   series      Product line label (e.g. "Forge Series"), or ~ for none.
+#   series      Product line label (e.g. "Forge Series"), or ~ for none. The
+#               home page groups the catalog by it, in order of first
+#               appearance; data/company.yml has each series' blurb.
 #   hp          Panel width, shown as a spec chip. Optional.
 #   tags        VCV Rack tags.
 #   modulargrid ModularGrid page, or ~ if not listed yet.
 #   vcv         Optional, defaults to true. false = hardware only, no VCV Rack
 #               version (analog module with nothing to emulate).
-#   draft       Optional. true = hide from the site and skip in the sync/CI
-#               (e.g. while the module's repo is still private).
+#   status      Optional chip such as "Coming soon".
+#   private     Optional. true = the repo isn't public: no "Source" link, and
+#               the manual is published from the committed snapshot in
+#               snapshots/<slug>/, refreshed by every sync that finds ../<repo>.
+#   image       Optional. A card/page picture committed under static/products/,
+#               used instead of a synced panel (needed when `private`).
+#               Render one from the Rack plugin with `Rack -t 3.35` (see README).
+#   editor      Optional. Link to the module's editor (the Alloy Controller).
+#   omit        Optional. Manual sections left off the page, by heading, `;`-separated.
+#   draft       Optional. true = hide from the site and skip in the sync/CI.
+#
+# A module with a data/landings/<slug>.yml gets those sections on its page,
+# above the manual (layouts/partials/landing.html).
 #
 # Note on image folder names: the source folder name is preserved verbatim, so
 # the manual's relative links keep working (./images/x.png and ./Images/x.png
@@ -143,27 +157,116 @@
     - Utility
     - Digital
 
+# ── Alloy Series ─────────────────────────────────────────────────────────────
+# The AlloyPlatform repo is private, so these publish from snapshots/<slug>/
+# (see `private` above) and their pictures are committed Rack screenshots in
+# static/products/alloy/. Flux, Coil and Fathom share one board and panel
+# outline; Strike has its own.
+
 - slug: alloyflux
   name: Alloy Flux
-  # draft: hidden from the site and skipped by the sync/CI until the repo is
-  # public. Set to false (or delete this line) to publish it.
-  draft: true
-  tagline: Dual relation oscillator — a full stereo voice from one module.
-  series: ~
+  tagline: Dual relation oscillator — a full stereo voice, envelope and effects in one module.
+  series: Alloy Series
   hp: 14HP
-  src: AlloyFlux
-  # No manual image folder yet, and the panel comes from the Rack plugin's SVG.
-  images: ~
-  panel: vcv-plugin/res/AlloyFlux.svg
+  status: Coming soon
+  private: true
+  src: AlloyPlatform/modules/alloyflux
+  manual: MANUAL.md
+  image: alloy/alloyflux.webp
+  editor: https://alloy.vfmod.com/
   modulargrid: ~
   tags:
     - Oscillator
-    - Polyphonic
     - Synth voice
-    - Complex
+    - Polyphonic
+    - Stereo
     - Effects
+    - MIDI
     - Digital
-    - Hardware clone
+
+- slug: alloycoil
+  name: Alloy Coil
+  tagline: Feedback resonator — a plucked string in a saturating loop, with echo and reverb.
+  series: Alloy Series
+  hp: 14HP
+  status: Coming soon
+  private: true
+  src: AlloyPlatform/modules/alloycoil
+  manual: MANUAL.md
+  images: ~
+  image: alloy/alloycoil.webp
+  editor: https://alloy.vfmod.com/
+  modulargrid: ~
+  tags:
+    - Physical modeling
+    - Synth voice
+    - Stereo
+    - Effects
+    - MIDI
+    - Digital
+
+- slug: alloyfathom
+  name: Alloy Fathom
+  tagline: A 21-voice tidal choir — just-tuned oscillators steered by X, Y and Z.
+  series: Alloy Series
+  hp: 14HP
+  status: Coming soon
+  private: true
+  src: AlloyPlatform/modules/alloyfathom
+  manual: MANUAL.md
+  images: ~
+  image: alloy/alloyfathom.webp
+  editor: https://alloy.vfmod.com/
+  modulargrid: ~
+  tags:
+    - Oscillator
+    - Drone
+    - Additive
+    - Stereo
+    - MIDI
+    - Digital
+
+- slug: alloystrike
+  name: Alloy Strike
+  tagline: Six-part drum voice — synthesized 808-style engines, four outputs and its own screen.
+  series: Alloy Series
+  hp: 12HP
+  status: In development
+  private: true
+  src: AlloyPlatform/modules/alloystrike
+  # No manual until the hardware is out: the page is its landing
+  # (data/landings/alloystrike.yml).
+  manual: ~
+  images: ~
+  image: alloy/alloystrike.webp
+  editor: https://alloy.vfmod.com/
+  modulargrid: ~
+  tags:
+    - Drum
+    - Percussion
+    - Multiple
+    - MIDI
+    - Digital
+
+- slug: alloyexpander
+  name: Alloy Expander
+  # No firmware or manual of its own: each voice module's manual has a chapter
+  # on it, linked from its landing (data/landings/alloyexpander.yml).
+  tagline: 4HP expander — CV in and out, MIDI out, clock and front-panel USB for an Alloy voice.
+  series: Alloy Series
+  hp: 4HP
+  status: Coming soon
+  private: true
+  src: AlloyPlatform
+  manual: ~
+  images: ~
+  image: alloy/alloyexpander.webp
+  modulargrid: ~
+  tags:
+    - Expander
+    - Clock generator
+    - MIDI
+    - Utility
 
 - slug: ironmix
   name: IRONMix

@@ -35,18 +35,41 @@
   </div>
 </section>
 
+{{/* The catalog, one block per series in data/company.yml's order, then
+     the modules with no series. */}}
+{{ $modules := where hugo.Data.modules "draft" "ne" true }}
+{{ $groups := slice }}
+{{ range $info := $co.series }}
+{{ with where $modules "series" $info.name }}{{ $groups = $groups | append (dict "info" $info "mods" .) }}{{ end }}
+{{ end }}
+{{ $named := apply $co.series "index" "." "name" }}
+{{ $rest := slice }}
+{{ range $modules }}{{ if not (in $named .series) }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
+{{ with $rest }}{{ $groups = $groups | append (dict "info" $co.other "mods" .) }}{{ end }}
+
 <section id="modules" class="catalog">
   <div class="wrap">
     <header class="section-head">
       <h2>Module catalog</h2>
-      <p>Every module ships as open hardware, and the digital ones as a VCV Rack plugin too. Click any card for the
+      <p>Eurorack modules, and the digital ones run their own firmware in VCV Rack too. Click any card for the
         full manual.</p>
     </header>
-    <div class="card-grid">
-      {{ range where hugo.Data.modules "draft" "ne" true }}
-      {{ partial "module-card.html" . }}
-      {{ end }}
+    <nav class="series-nav" aria-label="Product lines">
+      {{ range $groups }}<a href="#{{ .info.id }}">{{ .info.name }}</a>{{ end }}
+    </nav>
+    {{ range $groups }}
+    <div class="series" id="{{ .info.id }}">
+      <header class="series-head">
+        <h3>{{ .info.name }}</h3>
+        {{ with .info.blurb }}<p>{{ . }}</p>{{ end }}
+      </header>
+      <div class="card-grid">
+        {{ range .mods }}
+        {{ partial "module-card.html" . }}
+        {{ end }}
+      </div>
     </div>
+    {{ end }}
   </div>
 </section>
 
@@ -56,7 +79,7 @@
   <div class="wrap">
     <header class="section-head">
       <h2>Controllers</h2>
-      <p>Open hardware that plays the rack and beyond, on the desk or in it. Run their scripts on the device,
+      <p>Controllers that play the rack and beyond, on the desk or in it. Run their scripts on the device,
         so they play on their own, and use <a href="https://greenhouse.vfmod.com/" target="_blank"
           rel="noopener">greenhouse</a> to write, patch and update them from the browser.</p>
     </header>
@@ -113,13 +136,13 @@ make vcv-install
           </div>
         </div>
 
-        <!-- Pane 2 — Open hardware -->
+        <!-- Pane 2 — Build the hardware (the Forge Series) -->
         <div class="slider-slide" role="tabpanel" id="get-pane-1" aria-labelledby="get-tab-1" aria-hidden="true" inert>
           <div class="get-inner">
             <div class="get-copy">
               <h2>Build the hardware</h2>
               <p>
-                Every module is fully open hardware — schematics, panels and
+                The Forge Series is open hardware — schematics, panels and
                 firmware are all published. Order the PCBs and panel, source the
                 parts, and flash the firmware to hold the real Eurorack module in
                 your rack.

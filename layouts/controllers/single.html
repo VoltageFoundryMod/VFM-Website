@@ -1,5 +1,6 @@
 {{ define "main" }}
 {{ $c := index (where hugo.Data.controllers "slug" .Params.slug) 0 }}
+{{ $landing := index (hugo.Data.landings | default dict) $c.slug }}
 <article class="module controller">
   <div class="wrap">
     <p class="crumbs"><a href="{{ site.Home.RelPermalink }}#controllers">&larr; All controllers</a></p>
@@ -25,17 +26,25 @@
         <div class="module-links">
           {{ with $c.url }}<a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener">{{ $c.cta | default "Open greenhouse" }}</a>{{ end }}
           {{ with $c.source }}<a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener">Source &amp; hardware</a>{{ end }}
+          {{ if and $landing (strings.TrimSpace .RawContent) }}<a class="btn btn-ghost" href="#manual">The manual</a>{{ end }}
         </div>
       </div>
     </header>
 
+    {{ with $landing }}{{ partial "landing.html" . }}{{ end }}
+
+    {{ with strings.TrimSpace .RawContent }}
+    {{ if $landing }}<p class="manual-eyebrow" id="manual">The manual</p>{{ end }}
     <div class="module-manual">
-      {{ with .Content }}{{ . }}{{ else }}
-      <p class="controller-pending">The full manual is on its way. Until then, {{ $c.name }} can be tried in
-        <a href="{{ $c.url }}" target="_blank" rel="noopener">greenhouse</a>, and its design lives in its
-        {{ with $c.source }}<a href="{{ . }}" target="_blank" rel="noopener">repository</a>{{ else }}repository{{ end }}.</p>
-      {{ end }}
+      {{ $.Content }}
     </div>
+    {{ else }}
+    <div class="module-manual">
+      <p class="controller-pending">The full manual is on its way. Until then, {{ $c.name }} can be tried in
+        <a href="{{ $c.url }}" target="_blank" rel="noopener">greenhouse</a>.</p>
+    </div>
+    {{ end }}
   </div>
 </article>
+{{ with $landing }}<script src="{{ `js/landing.js` | relURL }}" defer></script>{{ end }}
 {{ end }}
