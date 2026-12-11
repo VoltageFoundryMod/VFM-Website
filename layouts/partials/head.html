@@ -1,7 +1,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.tagline }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}
-</title>
+<title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.tagline }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="{{ `img/vfm-mark.svg` | relURL }}" type="image/svg+xml">
+{{/* Archivo (display and text) and IBM Plex Mono (labels), self-hosted:
+     static/fonts/, OFL. */}}
+<link rel="preload" href="{{ `fonts/archivo-latin-wdth-normal.woff2` | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ partial `asset-url.html` `css/style.css` }}">

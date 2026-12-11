@@ -1,0 +1,55 @@
+{{/*
+A document page (a manual, guide or reference): the text, with a sidebar
+that leads back to its product, switches between the product's documents,
+offers the PDFs and lists the sections. Context (.) is a dict: `page`, and
+`product`, the product's page (whose front matter `docs:` lists them all).
+*/}}
+{{ $p := .page }}
+{{ $prod := .product }}
+{{ $c := dict }}
+{{ with $prod }}
+{{ if eq $p.Type "modules" }}{{ $c = index (where hugo.Data.modules "slug" $p.Params.slug) 0 }}
+{{ else }}{{ $c = index (where (index hugo.Data ($p.Params.data | default "controllers")) "slug" $p.Params.slug) 0 }}{{ end }}
+{{ end }}
+<article class="doc">
+  <div class="wrap doc-layout">
+    <aside class="doc-side">
+      <div class="doc-side-inner">
+        {{ with $prod }}
+        <a class="doc-product" href="{{ .RelPermalink }}">
+          {{ if eq $p.Type "modules" }}<img class="doc-product-panel" src="{{ partial `module-panel.html` $c }}" alt="">
+          {{ else }}{{ with $c.logo }}<img src="{{ printf `products/%s` . | relURL }}" alt="" width="32" height="32">{{ end }}{{ end }}
+          <span><small class="mono">&larr; Back to</small>{{ .Title }}</span>
+        </a>
+        {{ with .Params.docs }}{{ if gt (len .) 1 }}
+        <nav class="doc-switch" aria-label="Documents">
+          {{ range . }}
+          <a href="{{ .url | relURL }}"{{ if eq (.url | relURL) $p.RelPermalink }} aria-current="page"{{ end }}>
+            <small class="mono">{{ .kind }}</small>{{ .title }}</a>
+          {{ end }}
+        </nav>
+        {{ end }}{{ end }}
+        {{ end }}
+        {{ with $p.Params.pdfs }}
+        <div class="doc-pdfs">
+          {{ range . }}<a href="{{ .file | relURL }}" download><span class="pdf-badge">PDF</span>{{ .kind }}</a>{{ end }}
+        </div>
+        {{ end }}
+        {{ if gt (len $p.Fragments.Headings) 0 }}
+        <details class="doc-toc" open>
+          <summary class="mono">On this page</summary>
+          {{ $p.TableOfContents }}
+        </details>
+        {{/* above the text on a narrow screen: folded, so the text comes first */}}
+        <script>if (matchMedia("(max-width: 960px)").matches) document.currentScript.previousElementSibling.open = false;</script>
+        {{ end }}
+      </div>
+    </aside>
+    <div class="doc-body">
+      <p class="crumbs mono"><a href="{{ `docs/` | relURL }}">Docs</a>{{ with $prod }} / <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }} / {{ $p.Params.label | default "Manual" }}</p>
+      <div class="manual">
+        {{ $p.Content }}
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,66 +1,67 @@
+{{/* A module's page, /modules/<slug>/: it shows the module off (its landing
+     sections, or the summary sync_manuals.py takes from its manual) and
+     links its manual, a page of its own (layouts/modules/doc.html). */}}
 {{ define "main" }}
 {{ $m := index (where hugo.Data.modules "slug" .Params.slug) 0 }}
 {{ $panel := partial "module-panel.html" $m }}
 {{ $panelCfg := partial "module-panel-config.html" $m }}
 {{ $landing := index (hugo.Data.landings | default dict) $m.slug }}
+{{ $docs := .Params.docs }}
 {{ $series := "" }}
 {{ range hugo.Data.company.series }}{{ if eq .name $m.series }}{{ $series = . }}{{ end }}{{ end }}
-<article class="module">
-  <div class="wrap">
-    <p class="crumbs"><a href="{{ site.Home.RelPermalink }}#{{ with $series }}{{ .id }}{{ else }}modules{{ end }}">&larr; All
-        {{ with $series }}{{ .name }}{{ else }}modules{{ end }}</a></p>
-
-    <header class="module-header">
-      <div class="module-panel-wrap">
-        <div class="module-panel" data-zoom>
-          <img src="{{ $panel }}" alt="{{ $m.name }} panel"
-            width="{{ $panelCfg.Width }}" height="{{ $panelCfg.Height }}">
-        </div>
-        <p class="panel-zoom-hint">Hover the panel to zoom</p>
-      </div>
-      <div class="module-intro">
-        <div class="module-title">
-          <h1>{{ $m.name }}</h1>
-          {{ with $m.series }}<span class="chip chip-series">{{ . }}</span>{{ end }}
-          {{ with $m.status }}<span class="chip chip-soon">{{ . }}</span>{{ end }}
-          {{ if eq $m.vcv false }}<span class="chip chip-hw">Hardware only</span>{{ end }}
-        </div>
-        <p class="module-tagline">{{ $m.tagline }}</p>
-        <div class="card-tags">
-          {{ range $m.tags }}<span class="tag">{{ . }}</span>{{ end }}
-          {{ with $m.hp }}<span class="tag tag-spec">{{ . }}</span>{{ end }}
-        </div>
-        {{ if eq $m.vcv false }}
-        <p class="module-note">This one is fully analog — there is no firmware to
-          emulate, so it ships as hardware only and is not part of the VCV
-          Rack plugin.</p>
-        {{ end }}
-        <div class="module-links">
+<article class="product product-module">
+  <header class="product-hero">
+    <div class="wrap product-hero-inner">
+      <div class="product-copy">
+        <p class="crumbs mono"><a href="{{ site.Home.RelPermalink }}#modules">Modules</a> /
+          {{ with $series }}<a href="{{ site.Home.RelPermalink }}#{{ .id }}">{{ .name }}</a> / {{ end }}{{ $m.name }}</p>
+        <h1 class="product-name">{{ $m.name }}</h1>
+        <p class="product-tagline">{{ $m.tagline }}</p>
+        <dl class="specs">
+          {{ with $m.status }}<div><dt>Status</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with $m.hp }}<div><dt>Width</dt><dd>{{ . }}</dd></div>{{ end }}
+          <div><dt>Plays in</dt><dd>{{ if eq $m.vcv false }}Your rack (fully analog: no VCV Rack version){{ else }}Your rack and VCV Rack{{ end }}</dd></div>
+          {{ with $m.tags }}<div><dt>Does</dt><dd>{{ delimit . " · " }}</dd></div>{{ end }}
+        </dl>
+        <div class="actions">
           {{ with $m.editor }}<a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener">Open the Alloy Controller</a>{{ end }}
-          {{ if not $m.private }}
-          <a class="btn {{ if $m.editor }}btn-ghost{{ else }}btn-primary{{ end }}" href="{{ partial "module-source-url.html" $m.src }}">Source &amp; hardware</a>
-          {{ end }}
+          {{ with $docs }}<a class="btn {{ if $m.editor }}btn-ghost{{ else }}btn-primary{{ end }}" href="{{ (index . 0).url | relURL }}">Read the manual</a>{{ end }}
+          {{ if not $m.private }}<a class="btn btn-ghost" href="{{ partial `module-source-url.html` $m.src }}">Source &amp; hardware</a>{{ end }}
           {{ with $m.modulargrid }}<a class="btn btn-ghost" href="{{ . }}">ModularGrid</a>{{ end }}
-          {{ if and $landing (strings.TrimSpace .RawContent) }}<a class="btn btn-ghost" href="#manual">The manual</a>{{ end }}
         </div>
       </div>
-    </header>
-
-    {{ with $landing }}{{ partial "landing.html" . }}{{ end }}
-
-    {{ with strings.TrimSpace .RawContent }}
-    {{ if $landing }}<p class="manual-eyebrow" id="manual">The manual</p>{{ end }}
-    <div class="module-manual">
-      {{ $.Content }}
+      <div class="product-visual product-panel">
+        <div class="module-panel" data-zoom>
+          <img src="{{ $panel }}" alt="{{ $m.name }} panel" width="{{ $panelCfg.Width }}" height="{{ $panelCfg.Height }}"
+            fetchpriority="high">
+        </div>
+        <p class="panel-zoom-hint mono">Hover the panel to zoom</p>
+      </div>
     </div>
-    {{ else }}
-    {{ if not $landing }}
-    <div class="module-manual">
-      <p class="controller-pending">The manual for {{ $m.name }} is on its way.</p>
+  </header>
+
+  {{ with $landing }}
+  <div class="wrap">{{ partial "landing.html" . }}</div>
+  {{ else }}
+  {{ if or .Params.intro .Params.highlights }}
+  <section class="summary">
+    <div class="wrap summary-inner">
+      {{ with .Params.intro }}<div class="summary-intro">{{ . | markdownify }}</div>{{ end }}
+      {{ with .Params.highlights }}
+      <div class="summary-points">
+        <p class="kicker">At a glance</p>
+        <ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+      </div>
+      {{ end }}
     </div>
-    {{ end }}
-    {{ end }}
-  </div>
+  </section>
+  {{ end }}
+  {{ end }}
+
+  {{ partial "product-docs.html" (dict "docs" $docs "name" $m.name) }}
+  {{ if and (not $docs) (not $landing) }}
+  <div class="wrap"><p class="controller-pending">The manual for {{ $m.name }} is on its way.</p></div>
+  {{ end }}
 </article>
 <script src="{{ partial `asset-url.html` `js/panel-zoom.js` }}" defer></script>
 {{ with $landing }}<script src="{{ partial `asset-url.html` `js/landing.js` }}" defer></script>{{ end }}

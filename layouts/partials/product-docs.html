@@ -1,0 +1,31 @@
+{{/*
+A product's documents, as cards: each one's kind, title, a link to read it
+online and its PDFs. Context (.) is a dict: `docs`, the product page's
+front matter list (sync_manuals.py: {url, title, kind, pdfs}), and `name`.
+*/}}
+{{ with .docs }}
+<section class="product-docs" id="docs">
+  <div class="wrap">
+    <header class="band-head">
+      <p class="kicker">Documentation</p>
+      <h2>Read the manual{{ if gt (len .) 1 }}s{{ end }}</h2>
+    </header>
+    <div class="doc-cards">
+      {{ range . }}
+      <article class="doc-card">
+        <a class="doc-card-main" href="{{ .url | relURL }}">
+          <span class="mono">{{ .kind }}</span>
+          <strong>{{ .title }}</strong>
+          <span class="doc-card-go">Read online &rarr;</span>
+        </a>
+        {{ with .pdfs }}
+        <div class="doc-card-pdfs">
+          {{ range . }}<a href="{{ .file | relURL }}" download><span class="pdf-badge">PDF</span>{{ .kind }}</a>{{ end }}
+        </div>
+        {{ end }}
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

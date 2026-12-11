@@ -14,6 +14,8 @@
 /content/*/
 # ...but the scripts showcase's page is written here (data/scripts.yml).
 !/content/scripts/
+# ...and the documentation hub's (/docs/: every page with `doc: true`).
+!/content/docs/
 /static/panels/
 /static/modules/
 

@@ -51,9 +51,14 @@ Three more per-entry fields shape a page:
     manual: ~           no manual yet: the page is its landing sections alone
     omit: A; B          manual sections (by heading text) left off the page
 
-Software (greenhouse) is synced like a controller, from data/software.yml:
-a page at the site root with its manual and extra pages, but no card in the
-controllers section.
+Every product gets a page that shows it off and a page per document: a
+module's manual is /modules/<slug>/manual/, a controller's /<slug>/manual/
+beside its extra pages (`pages:`, /<slug>/<page>/). The product page lists
+them (front matter `docs:`), and so does /docs/ (pages with `doc: true`). A
+module's page also takes its summary from the manual: the overview's first
+paragraphs (`intro:`) and the features list (`highlights:`).
+
+Software (greenhouse) is synced like a controller, from data/software.yml.
 
 PDFs. An entry with `pdf: true` keeps a books.mjs beside its manual, which
 says what each Markdown file becomes in print; tools/docs/pdf.mjs (the
@@ -365,15 +370,6 @@ def page_slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", os.path.splitext(name)[0].lower()).strip("-")
 
 
-def link_pages(body: str, pages: list[str], prefix: str) -> str:
-    """Point links at an extra page's markdown file (`](Trellis.md#x)`) to its
-    published URL (`](<prefix>trellis/#x)`)."""
-    for p in pages:
-        body = re.sub(rf"\]\({re.escape(p)}(#[^)]*)?\)",
-                      lambda mm: f"]({prefix}{page_slug(p)}/{mm.group(1) or ''})", body)
-    return body
-
-
 # ── syncing into the site ────────────────────────────────────────────────────
 
 
@@ -500,62 +496,175 @@ def page_title(path: str, name: str) -> str:
     return (h1.group(1).strip() if h1 else page_slug(name)).replace('"', "'")
 
 
-def docs_front(m: Module, pages: dict[str, str]) -> str:
-    """The front matter that lists a controller's extra pages, for links at
-    the top of its own."""
+def q(s: str) -> str:
+    """A YAML scalar: JSON's quoting is valid YAML."""
     import json
-    if not pages:
+    return json.dumps(s, ensure_ascii=False)
+
+
+def doc_front(docs: list[dict]) -> str:
+    """The front matter that lists a product's documents (its manual first,
+    then its other pages), for the Documentation block on its page."""
+    if not docs:
         return ""
-    return "docs:\n" + "".join(
-        f"  - {{url: {json.dumps(f'/{m.slug}/{page_slug(n)}/')}, title: {json.dumps(page_title(p, n))}}}\n"
-        for n, p in pages.items())
+    out = "docs:\n"
+    for d in docs:
+        out += f"  - url: {q(d['url'])}\n    title: {q(d['title'])}\n    kind: {q(d['kind'])}\n"
+        if d["pdfs"]:
+            out += "    pdfs:\n" + "".join(
+                f"      - {{file: {q(p['file'])}, kind: {q(p['kind'])}}}\n" for p in d["pdfs"])
+    return out
+
+
+def rebase_images(text: str, images: str | None) -> str:
+    """A manual moved one level down (/x/ -> /x/manual/) reaches its images
+    one level up: `images/…` and `./images/…` become `../images/…`."""
+    if not images:
+        return text
+    img = images.rstrip("/")
+    return re.sub(rf'(\]\(|src=["\'])(\./)?{re.escape(img)}/', rf"\g<1>../{img}/", text)
+
+
+# ── a product page's summary, from its manual ───────────────────────────────
+
+def manual_sections(body: str) -> list[tuple[str, str]]:
+    """[(## heading, its text)] of a manual, the part before the first `##`
+    under the heading "". Headings inside fenced code are not headings."""
+    out: list[tuple[str, list[str]]] = [("", [])]
+    fence = False
+    for line in body.split("\n"):
+        if line.lstrip().startswith("```"):
+            fence = not fence
+        hm = None if fence else re.match(r"^##\s+(.*?)\s*#*\s*$", line)
+        if hm:
+            out.append((hm.group(1), []))
+        else:
+            out[-1][1].append(line)
+    return [(h, "\n".join(t)) for h, t in out]
+
+
+def prose(text: str, paras: int) -> str:
+    """The first `paras` paragraphs of plain prose in a section: no pictures,
+    HTML, headings, tables, code or rules."""
+    out: list[str] = []
+    for block in re.split(r"\n\s*\n", text):
+        b = block.strip()
+        if not b or b[0] in "<!#|`>" or re.match(r"^([-*+]\s|---|\d+\.)", b):
+            continue
+        out.append(re.sub(r"\s*\n\s*", " ", b))
+        if len(out) == paras:
+            break
+    return "\n\n".join(out)
+
+
+def bullets(text: str, limit: int = 8) -> list[str]:
+    """A section's top-level bullet points (their first line each)."""
+    items: list[str] = []
+    for block in re.split(r"\n\s*\n", text):
+        found = [mm.group(1) for mm in re.finditer(r"(?m)^[-*]\s+(.*\S)", block)]
+        found = [f for f in found if "](#" not in f]  # a table of contents
+        if found:
+            items += found
+        elif items:
+            break  # the first list only
+    return items[:limit]
+
+
+def summary_front(body: str, name: str) -> str:
+    """`intro:` (the overview's first paragraphs) and `highlights:` (its
+    features list) for a product page with no landing of its own."""
+    secs = manual_sections(body)
+    intro = ""
+    for h, t in secs[1:]:
+        if re.match(r"(?i)(overview|introduction|what is)", h):
+            intro = prose(t, 2)
+            break
+    if not intro:
+        intro = prose(secs[0][1], 2)
+    points: list[str] = []
+    for h, t in secs[1:]:
+        if re.match(r"(?i)features", h):
+            points = bullets(t)
+            break
+    out = f"intro: {q(intro)}\n" if intro else ""
+    if points:
+        out += "highlights:\n" + "".join(f"  - {q(p)}\n" for p in points)
+    return out
+
+
+def write_page(path: str, front: str, body: str = "") -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(f"---\n{front}---\n\n{body}")
 
 
 def sync_controller(m: Module, root: str | None) -> None:
-    """A controller's page bundle: content/<slug>/index.md (the manual, or
-    nothing when there is none to sync) and its images beside it, which Hugo
-    publishes at /<slug>/<images>/, where the manual's relative links point."""
+    """A controller's (or software's) pages. content/<slug>/ is the product
+    page, /<slug>/, which shows it off and lists its documents; its bundle
+    holds the manual's images and the PDFs. The manual is /<slug>/manual/
+    and each extra page /<slug>/<page>/, bundles of their own
+    (content/<slug>.<page>/: a leaf bundle's other .md files would be
+    resources, not pages) that reach the images one level up."""
     out_dir = os.path.join(SITE, "content", m.slug)
     os.makedirs(out_dir, exist_ok=True)
     manual, images, pages = sources(m, root)
-    body = link_pages(read_manual(m, manual), list(pages), "")
     printed = pdfs(m, root, out_dir)
     data = "software" if m.software else "controllers"
     if images:
         shutil.copytree(images, os.path.join(out_dir, m.images.rstrip("/")))
-    elif body and m.images and not m.private:
+    elif manual and m.images and not m.private:
         die(f"{m.slug}: images dir not found under {root}")
-    title = m.name.replace('"', "'")
-    front = (f'---\ntitle: "{title}"\nslug: {m.slug}\ntype: controllers\ndata: {data}\n'
-             f'url: /{m.slug}/\n{pdf_front(printed.get(m.manual, []))}{docs_front(m, pages)}---\n\n')
-    with open(os.path.join(out_dir, "index.md"), "w", encoding="utf-8") as fh:
-        fh.write(front + body)
 
-    # Extra pages: /<slug>/<page>/, each its own bundle content/<slug>.<page>/
-    # (a leaf bundle's other .md files would be resources, not pages). They
-    # use the controller's images, one level up: `images/…` becomes `../images/…`.
-    for name, path in pages.items():
-        with open(path, encoding="utf-8") as fh:
-            text = fh.read()
-        if m.images:
-            img = re.escape(m.images.rstrip("/"))
-            text = re.sub(rf'(\]\(|src=["\'])(\./)?{img}/', rf"\g<1>../{m.images.rstrip('/')}/", text)
-        text = link_pages(text, list(pages), "../")
-        h1 = re.search(r"(?m)^#\s+(.+)$", text)
-        ptitle = (h1.group(1).strip() if h1 else page_slug(name)).replace('"', "'")
-        sub = page_slug(name)
-        front = (f'---\ntitle: "{ptitle}"\nslug: {m.slug}\ntype: controllers\nlayout: doc\n'
-                 f'data: {data}\nurl: /{m.slug}/{sub}/\n{pdf_front(printed.get(name, []))}---\n\n')
-        page_dir = os.path.join(SITE, "content", f"{m.slug}.{sub}")
-        os.makedirs(page_dir, exist_ok=True)
-        with open(os.path.join(page_dir, "index.md"), "w", encoding="utf-8") as fh:
-            fh.write(front + text)
-        print(f"   + page /{m.slug}/{sub}/ from {name}")
+    # The documents, the manual first: {file name: (source path, url segment)}.
+    manual_name = posixpath.basename(m.manual) if m.manual else None
+    docs: dict[str, str] = {}
+    if manual:
+        docs[manual_name] = manual
+    docs.update(pages)
+    seg = {n: ("manual" if n == manual_name else page_slug(n)) for n in docs}
+
+    # the PDFs sit in the product's bundle, one level up from a document
+    outs = {posixpath.basename(l["file"]) for ls in printed.values() for l in ls}
+
+    def relink(text: str) -> str:
+        for n in docs:
+            text = re.sub(rf"\]\({re.escape(n)}(#[^)]*)?\)",
+                          lambda mm, n=n: f"](../{seg[n]}/{mm.group(1) or ''})", text)
+        for o in outs:
+            text = re.sub(rf"(\]\(|href=[\"'])(\./)?{re.escape(o)}", rf"\g<1>../{o}", text)
+        return text
+
+    listed: list[dict] = []
+    for i, (name, path) in enumerate(docs.items()):
+        if name == manual_name:
+            text = read_manual(m, path)
+            title = f"{m.name} manual"
+        else:
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            title = page_title(path, name)
+        text = relink(rebase_images(text, m.images))
+        links = printed.get(m.manual if name == manual_name else name, [])
+        kind = links[0]["kind"] if links else ("Manual" if name == manual_name else "Guide")
+        url = f"/{m.slug}/{seg[name]}/"
+        front = (f"title: {q(title)}\nslug: {m.slug}\ntype: controllers\nlayout: doc\n"
+                 f"data: {data}\nurl: {url}\ndoc: true\nlabel: {q(kind)}\nweight: {i + 1}\n"
+                 f"{pdf_front(links)}")
+        write_page(os.path.join(SITE, "content", f"{m.slug}.{seg[name]}", "index.md"), front, text)
+        listed.append({"url": url, "title": title, "kind": kind, "pdfs": links})
+        print(f"   + page {url} from {name}")
+
+    front = (f"title: {q(m.name)}\nslug: {m.slug}\ntype: controllers\ndata: {data}\n"
+             f"url: /{m.slug}/\n{doc_front(listed)}")
+    write_page(os.path.join(out_dir, "index.md"), front)
 
 
 def sync(m: Module, root: str | None) -> None:
+    """A module's product page, /modules/<slug>/ (content/modules/<slug>/:
+    a summary taken from its manual), and the manual, /modules/<slug>/manual/
+    (content/modules/<slug>.manual/). The images go to static/, beside the
+    product page, where the manual reaches them one level up."""
     out_dir = os.path.join(SITE, "content", "modules", m.slug)
-    os.makedirs(out_dir, exist_ok=True)
 
     # 1. Manual body -> Hugo page. Hugo does not interpret {{ }} in content
     #    (only explicit shortcodes), so no escaping dance is needed.
@@ -564,10 +673,16 @@ def sync(m: Module, root: str | None) -> None:
         die(f"{m.slug}: no source for the manual")
     body = read_manual(m, manual)
 
-    title = m.name.replace('"', "'")
-    front = f'---\ntitle: "{title}"\nslug: {m.slug}\n---\n\n'
-    with open(os.path.join(out_dir, "index.md"), "w", encoding="utf-8") as fh:
-        fh.write(front + body)
+    front = f"title: {q(m.name)}\nslug: {m.slug}\n"
+    if body.strip():
+        url = f"/modules/{m.slug}/manual/"
+        front += summary_front(body, m.name)
+        front += doc_front([{"url": url, "title": f"{m.name} manual", "kind": "Manual", "pdfs": []}])
+        write_page(os.path.join(SITE, "content", "modules", f"{m.slug}.manual", "index.md"),
+                   f"title: {q(m.name + ' manual')}\nslug: {m.slug}\ntype: modules\nlayout: doc\n"
+                   f"url: {url}\ndoc: true\nlabel: \"Manual\"\nweight: 1\n",
+                   rebase_images(body, m.images))
+    write_page(os.path.join(out_dir, "index.md"), front)
 
     # 2. Manual images. Served from static/ at the same URL the page uses, so
     #    relative refs like ./images/Front.png resolve. The source folder name

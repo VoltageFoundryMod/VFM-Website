@@ -55,7 +55,7 @@
     Relative or absolute CC encoders (norns PMAP, Ableton, Bitwig and the others), with notes and CC
     toggles on the keys. Map your gear and play.
   image: /achene/images/generic.svg
-  manual: /achene/#generic-a-midi-controller
+  manual: /achene/manual/#generic-a-midi-controller
   included: true
   tags: [MIDI controller, norns PMAP, DAW]
 
@@ -64,7 +64,7 @@
   author: Voltage Foundry Modular
   tagline: The menu of the scripts and graft patches on the device, built into the firmware.
   image: /achene/images/launcher.svg
-  manual: /achene/#the-launcher
+  manual: /achene/manual/#the-launcher
   included: true
   tags: [Built in]
 

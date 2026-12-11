@@ -1,0 +1,28 @@
+{{/*
+One controller (or greenhouse) on the home page: its picture large beside
+its name, what it is and where to go next. Context (.) is a dict: `c`, the
+record from data/controllers.yml or data/software.yml, and `i`, its place
+(odd ones put the picture on the right).
+*/}}
+{{ $c := .c }}
+{{ $page := site.GetPage (printf "/%s" $c.slug) }}
+{{ $manual := "" }}
+{{ with $page }}{{ with .Params.docs }}{{ $manual = (index . 0).url }}{{ end }}{{ end }}
+<article class="feature-row{{ if modBool .i 2 | not }} is-flipped{{ end }}" id="{{ $c.slug }}">
+  <a class="feature-visual" href="{{ printf `%s/` $c.slug | relURL }}" tabindex="-1" aria-hidden="true">
+    <img loading="lazy" src="{{ printf `products/%s` $c.image | relURL }}" alt="" width="{{ $c.width }}" height="{{ $c.height }}">
+  </a>
+  <div class="feature-copy">
+    <p class="kicker">{{ with $c.size }}{{ . }}{{ end }}{{ with $c.status }}<span class="status">{{ . }}</span>{{ end }}</p>
+    <h3 class="feature-name">
+      <img src="{{ printf `products/%s` $c.logo | relURL }}" alt="" width="44" height="44">
+      <a href="{{ printf `%s/` $c.slug | relURL }}">{{ $c.name }}</a>
+    </h3>
+    <p class="feature-tagline">{{ $c.tagline }}</p>
+    <p class="spec-line">{{ delimit $c.tags " · " }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ printf `%s/` $c.slug | relURL }}">Discover {{ $c.name }}</a>
+      {{ with $manual }}<a class="btn btn-ghost" href="{{ . | relURL }}">Read the manual</a>{{ end }}
+    </div>
+  </div>
+</article>

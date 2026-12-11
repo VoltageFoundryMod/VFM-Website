@@ -3,10 +3,10 @@
 {{ $all := where hugo.Data.scripts "draft" "ne" true }}
 <section class="catalog scripts">
   <div class="wrap">
-    <p class="crumbs"><a href="{{ site.Home.RelPermalink }}">&larr; Home</a></p>
-    <header class="section-head">
-      <h2>Scripts</h2>
-      <p>Lua scripts that run on the device itself, written with monome's iii. Upload them with
+    <header class="page-head">
+      <p class="kicker">Scripts</p>
+      <h1 class="display">What runs on the device.</h1>
+      <p class="lead">Lua scripts that run on the device itself, written with monome's iii. Upload them with
         <a href="{{ `greenhouse/` | relURL }}">greenhouse</a>, in the browser, and they play your gear with no
         computer attached.</p>
     </header>

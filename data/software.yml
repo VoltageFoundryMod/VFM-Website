@@ -1,8 +1,8 @@
 # ── Software ─────────────────────────────────────────────────────────────────
 # The programs the controllers live in, with their manuals: each gets a page at
 # the site root (vfmod.com/<slug>/) like a controller's, synced the same way
-# (sync_manuals.py; the fields are controllers.yml's), but no card in the
-# controllers section. The home page's workbench slide (tools.yml) links to it.
+# (sync_manuals.py; the fields are controllers.yml's). The home page shows it
+# after the controllers, and leaves its tools.yml entry out of the workbench.
 
 - slug: greenhouse
   name: greenhouse

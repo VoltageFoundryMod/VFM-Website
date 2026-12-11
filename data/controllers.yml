@@ -39,7 +39,7 @@
 #   draft     Optional. true = hide from the site.
 #
 # A controller with a data/landings/<slug>.yml gets those sections on its
-# page, above the manual (layouts/partials/landing.html).
+# page, above its documents (layouts/partials/landing.html).
 
 - slug: achene
   name: achene

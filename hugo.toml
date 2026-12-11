@@ -36,3 +36,10 @@ ignoreFiles = ['sync_manuals\.py$']
 
 # No RSS feed on a landing site.
 disableKinds = ["rss"]
+
+# The manuals' sidebar contents (layouts/partials/doc-page.html): their
+# sections, not every subsection.
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2
+  ordered = false

@@ -1,0 +1,21 @@
+{{/*
+Modules as panels standing side by side in a rack row, each as wide as its
+HP (every panel picture is drawn at the same height), with its name and
+width under it. Context (.) is a list of module records. Links to each
+module's page.
+*/}}
+<div class="shelf">
+  {{ range . }}
+  {{ $cfg := partial "module-panel-config.html" . }}
+  <a class="shelf-item" title="{{ .tagline }}" href="{{ printf `modules/%s/` .slug | relURL }}" style="--ar: {{ $cfg.Width }} / {{ $cfg.Height }};">
+    <span class="shelf-panel">
+      <img loading="lazy" src="{{ partial `module-panel.html` . }}" alt="{{ .name }} panel"
+        width="{{ $cfg.Width }}" height="{{ $cfg.Height }}">
+    </span>
+    <span class="shelf-label">
+      <strong>{{ .name }}</strong>
+      <span class="mono">{{ .hp }}{{ with .status }} · {{ . }}{{ end }}{{ if eq .vcv false }} · Hardware only{{ end }}</span>
+    </span>
+  </a>
+  {{ end }}
+</div>

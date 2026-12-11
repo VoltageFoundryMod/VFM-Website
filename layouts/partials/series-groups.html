@@ -1,0 +1,16 @@
+{{/*
+The live modules, one group per series in data/company.yml's order, then
+the modules with no series: a list of {info, mods}, where info is the
+series' {name, id, blurb}. Used by the home page, /modules/ and /docs/.
+*/ -}}
+{{- $co := hugo.Data.company -}}
+{{- $modules := where hugo.Data.modules "draft" "ne" true -}}
+{{- $groups := slice -}}
+{{- range $info := $co.series -}}
+  {{- with where $modules "series" $info.name -}}{{- $groups = $groups | append (dict "info" $info "mods" .) -}}{{- end -}}
+{{- end -}}
+{{- $named := apply $co.series "index" "." "name" -}}
+{{- $rest := slice -}}
+{{- range $modules -}}{{- if not (in $named .series) -}}{{- $rest = $rest | append . -}}{{- end -}}{{- end -}}
+{{- with $rest -}}{{- $groups = $groups | append (dict "info" $co.other "mods" .) -}}{{- end -}}
+{{- return $groups -}}

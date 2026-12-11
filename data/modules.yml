@@ -46,7 +46,7 @@
 #   draft       Optional. true = hide from the site and skip in the sync/CI.
 #
 # A module with a data/landings/<slug>.yml gets those sections on its page,
-# above the manual (layouts/partials/landing.html).
+# in place of the summary taken from its manual (layouts/partials/landing.html).
 #
 # Note on image folder names: the source folder name is preserved verbatim, so
 # the manual's relative links keep working (./images/x.png and ./Images/x.png

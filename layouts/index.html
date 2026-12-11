@@ -1,239 +1,175 @@
 {{ define "main" }}
 {{ $co := hugo.Data.company }}
+{{ $groups := partial "series-groups.html" . }}
+{{ $all := slice }}
+{{ $rackAR := 0.0 }}
+{{ range $groups }}{{ range .mods }}{{ $all = $all | append . }}
+{{ $cfg := partial "module-panel-config.html" . }}{{ $rackAR = add $rackAR (div (float $cfg.Width) $cfg.Height) }}{{ end }}{{ end }}
+
 <section class="hero">
   <div class="wrap hero-inner">
-    <div class="hero-copy">
-      <p class="eyebrow">{{ $co.name }}</p>
-      <h1>{{ site.Params.tagline }}</h1>
+    <h1 class="display">{{ site.Params.tagline }}</h1>
+    <div class="hero-side">
       <p class="lead">{{ $co.lead }}</p>
-      <div class="hero-actions">
-        <a class="btn btn-ghost" href="#modules">Browse the modules</a>
-        <a class="btn btn-primary" href="{{ site.Params.online_shop }}">Online Shop (soon!)</a>
-        <a class="btn btn-ghost" href="#get">VCV Rack Plugins</a>
+      <div class="actions">
+        <a class="btn btn-primary" href="#modules">Explore the modules</a>
+        <a class="btn btn-ghost" href="#controllers">Meet the controllers</a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      {{ $heroCfg := images.Config "/static/img/VFM-Logo-Transp.png" }}
-      <picture>
-        <source srcset="{{ `img/VFM-Logo-Transp.webp` | relURL }}" type="image/webp">
-        <img src="{{ `img/VFM-Logo-Transp.png` | relURL }}" alt="{{ $co.name }} logo" width="{{ $heroCfg.Width }}"
-          height="{{ $heroCfg.Height }}" fetchpriority="high" decoding="async">
-      </picture>
+  </div>
+  {{/* every module, side by side in one rack row */}}
+  {{/* --rack-ar: the row's width over its height, so it fits the window */}}
+  <div class="rack" aria-label="The modules" style="--rack-ar: {{ $rackAR | lang.FormatNumber 3 }};">
+    <div class="rack-row">
+      {{ range $all }}
+      {{ $cfg := partial "module-panel-config.html" . }}
+      <a class="rack-panel" href="{{ printf `modules/%s/` .slug | relURL }}" title="{{ .name }}"
+        style="--ar: {{ $cfg.Width }} / {{ $cfg.Height }};">
+        <img src="{{ partial `module-panel.html` . }}" alt="{{ .name }}" width="{{ $cfg.Width }}"
+          height="{{ $cfg.Height }}">
+      </a>
+      {{ end }}
     </div>
   </div>
 </section>
 
-<section class="pillars">
+<section class="pillars" aria-label="What we make">
   <div class="wrap pillars-grid">
-    {{ range $co.pillars }}
+    {{ range $i, $p := $co.pillars }}
     <div class="pillar">
-      <span class="pillar-icon">{{ .icon | safeHTML }}</span>
-      <h3>{{ .title }}</h3>
-      <p>{{ .body }}</p>
-    </div>
-    {{ end }}
-  </div>
-</section>
-
-{{/* The catalog, one block per series in data/company.yml's order, then
-the modules with no series. */}}
-{{ $modules := where hugo.Data.modules "draft" "ne" true }}
-{{ $groups := slice }}
-{{ range $info := $co.series }}
-{{ with where $modules "series" $info.name }}{{ $groups = $groups | append (dict "info" $info "mods" .) }}{{ end }}
-{{ end }}
-{{ $named := apply $co.series "index" "." "name" }}
-{{ $rest := slice }}
-{{ range $modules }}{{ if not (in $named .series) }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
-{{ with $rest }}{{ $groups = $groups | append (dict "info" $co.other "mods" .) }}{{ end }}
-
-<section id="modules" class="catalog">
-  <div class="wrap">
-    <header class="section-head">
-      <h2>Module catalog</h2>
-      <p>Explore the Eurorack modules and their VCV Rack versions. Click a card to check more details or read its
-        manual.</p>
-    </header>
-    <nav class="series-nav" aria-label="Product lines">
-      {{ range $groups }}<a href="#{{ .info.id }}">{{ .info.name }}</a>{{ end }}
-    </nav>
-    {{ range $groups }}
-    <div class="series" id="{{ .info.id }}">
-      <header class="series-head">
-        <h3>{{ .info.name }}</h3>
-        {{ with .info.blurb }}<p>{{ . }}</p>{{ end }}
-      </header>
-      <div class="card-grid">
-        {{ range .mods }}
-        {{ partial "module-card.html" . }}
-        {{ end }}
-      </div>
+      <p class="pillar-num mono">0{{ add $i 1 }}</p>
+      <h2>{{ $p.title }}</h2>
+      <p>{{ $p.body }}</p>
     </div>
     {{ end }}
   </div>
 </section>
 
 {{ $controllers := where hugo.Data.controllers "draft" "ne" true }}
-{{ with $controllers }}
-<section id="controllers" class="catalog controllers">
+{{ $software := where hugo.Data.software "draft" "ne" true }}
+<section id="controllers" class="band">
   <div class="wrap">
-    <header class="section-head">
-      <h2>Controllers</h2>
-      <p>Make music with these controllers on your desk or in your rack. Their scripts, based on monome's iii framework,
-        run right on the device, so they
-        can play on their own. Use <a href="https://greenhouse.vfmod.com/" target="_blank" rel="noopener">greenhouse</a>
-        to write scripts, build patches, and update your controller right from your browser.</p>
+    {{ with $co.sections.controllers }}
+    <header class="band-head">
+      <p class="kicker">{{ .kicker }}</p>
+      <h2>{{ .title }}</h2>
+      {{ with .body }}<p>{{ . | markdownify }}</p>{{ end }}
     </header>
-    <div class="card-grid">
-      {{ range . }}
-      {{ partial "controller-card.html" . }}
-      {{ end }}
-    </div>
+    {{ end }}
+    {{ range $i, $c := $controllers | append $software }}
+    {{ partial "product-feature.html" (dict "c" $c "i" $i) }}
+    {{ end }}
   </div>
 </section>
-{{ end }}
 
-<section id="get" class="get">
-  <div class="wrap" data-rotate>
-    <div class="slider-tabs" role="tablist" aria-label="How to get the modules">
-      <button class="slider-tab is-active" role="tab" id="get-tab-0" aria-selected="true" aria-controls="get-pane-0"
-        data-slide="0">Get the VCV Modules</button>
-      <button class="slider-tab" role="tab" id="get-tab-1" aria-selected="false" aria-controls="get-pane-1"
-        data-slide="1">Build the Hardware</button>
+<section id="modules" class="band">
+  <div class="wrap">
+    {{ with $co.sections.modules }}
+    <header class="band-head">
+      <p class="kicker">{{ .kicker }}</p>
+      <h2>{{ .title }}</h2>
+      {{ with .body }}<p>{{ . | markdownify }}</p>{{ end }}
+    </header>
+    {{ end }}
+    {{ range $groups }}
+    <div class="series" id="{{ .info.id }}">
+      <header class="series-head">
+        <h3>{{ .info.name }}</h3>
+        {{ with .info.blurb }}<p>{{ . }}</p>{{ end }}
+      </header>
+      {{ partial "module-shelf.html" .mods }}
     </div>
+    {{ end }}
+  </div>
+</section>
 
-    <div class="slider-viewport">
-      <div class="slider-track">
-        <!-- Pane 1 — VCV Rack plugin -->
-        <div class="slider-slide" role="tabpanel" id="get-pane-0" aria-labelledby="get-tab-0">
-          <div class="get-inner">
-            <div class="get-copy">
-              <h2>Get the VCV modules</h2>
-              <p>
-                The ForgeSeries catalog is bundled into a single VCV Rack plugin,
-                <strong>{{ site.Title }}</strong> — coming to the VCV Library
-                <b>soon</b>. Until then, build it from source or grab a release
-                from the plugin repository and drop it into your VCV Rack plugins folder.
-                <span class="tooltip"
-                  title="MacOS is `~/Library/Application Support/Rack2/`, Windows is `C:\Users\<username>\AppData\Local\Rack2\`, and Linux is `~/.local/share/Rack2/`">ⓘ</span>
-              </p>
-              <div class="hero-actions">
-                <a class="btn btn-primary" href="{{ site.Params.vcv_library }}" target="_blank" rel="noopener">VCV
-                  Library (soon!)</a>
-                <a class="btn btn-ghost" href="{{ site.Params.module_release }}" target="_blank" rel="noopener">Latest
-                  Release</a>
-                <a class="btn btn-ghost" href="{{ site.Params.module_repo }}" target="_blank" rel="noopener">Sources on
-                  GitHub</a>
-              </div>
-            </div>
-            <div class="get-card">
-              <h3>Build the VCV version yourself</h3>
-              <pre><code>git clone {{ site.Params.module_repo }}
+<section id="get" class="band band-plain">
+  <div class="wrap get-grid">
+    <div class="get-col">
+      <p class="kicker">Try them first</p>
+      <h2>In VCV Rack</h2>
+      <p>The Forge Series comes as one VCV Rack plugin, <strong>{{ site.Title }}</strong>, running the same firmware
+        as the hardware, coming to the VCV Library soon. Until then, grab a release and drop it into your Rack
+        plugins folder<span class="tooltip"
+          title="MacOS is `~/Library/Application Support/Rack2/`, Windows is `C:\Users\<username>\AppData\Local\Rack2\`, and Linux is `~/.local/share/Rack2/`">ⓘ</span>,
+        or build it from source.</p>
+      <pre><code>git clone {{ site.Params.module_repo }}
 cd ForgeSeries
-make vcv-install
-</code></pre>
-              <p class="get-note">Requires the VCV Rack SDK. See the repository README for details.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pane 2 — Build the hardware (the Forge Series) -->
-        <div class="slider-slide" role="tabpanel" id="get-pane-1" aria-labelledby="get-tab-1" aria-hidden="true" inert>
-          <div class="get-inner">
-            <div class="get-copy">
-              <h2>Build the hardware</h2>
-              <p>
-                The Forge Series is open hardware — schematics, panels and
-                firmware are all published. Order the PCBs and panel, source the
-                parts, and flash the firmware to hold the real Eurorack module in
-                your rack.
-              </p>
-              <div class="hero-actions">
-                <a class="btn btn-primary" href="{{ site.Params.hardware_repo }}" target="_blank"
-                  rel="noopener">Hardware</a>
-                <a class="btn btn-ghost" href="{{ site.Params.module_repo }}" target="_blank" rel="noopener">Module
-                  sources</a>
-                <a class="btn btn-ghost" href="{{ site.Params.module_release }}" target="_blank" rel="noopener">Latest
-                  Firmware</a>
-              </div>
-            </div>
-            <div class="get-card">
-              <h3>Flash the ForgeSeries module's firmware</h3>
-              <pre><code>git clone {{ site.Params.github_org }}/ForgeSeries
-cd ForgeSeries
-make
-make upload
-</code></pre>
-              <p class="get-note">Built with PlatformIO. Each module's repository has its own build &amp; calibration
-                guide.</p>
-            </div>
-          </div>
-        </div>
+make vcv-install</code></pre>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ site.Params.module_release }}" target="_blank" rel="noopener">Latest release</a>
+        <a class="btn btn-ghost" href="{{ site.Params.vcv_library }}" target="_blank" rel="noopener">VCV Library (soon)</a>
       </div>
     </div>
-
-    <div class="slider-dots" role="presentation">
-      <button class="slider-dot is-active" aria-label="Show VCV modules" data-slide="0"></button>
-      <button class="slider-dot" aria-label="Show hardware" data-slide="1"></button>
-    </div>
-  </div>
-</section>
-
-{{ $tools := where hugo.Data.tools "draft" "ne" true }}
-<section id="tools" class="tools">
-  <div class="wrap" data-rotate>
-    <header class="section-head">
-      <h2>From the workbench</h2>
-      <p>Tools built along the way to make the modules. Free, and they run in your browser — nothing to install.</p>
-    </header>
-
-    <div class="slider-tabs" role="tablist" aria-label="Workbench tools">
-      {{ range $i, $t := $tools }}
-      <button class="slider-tab{{ if eq $i 0 }} is-active{{ end }}" role="tab" id="tools-tab-{{ $i }}"
-        aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" aria-controls="tools-pane-{{ $i }}"
-        data-slide="{{ $i }}">{{ $t.function }}</button>
-      {{ end }}
-    </div>
-
-    <div class="slider-viewport">
-      <div class="slider-track">
-        {{ range $i, $t := $tools }}
-        <div class="slider-slide" role="tabpanel" id="tools-pane-{{ $i }}" aria-labelledby="tools-tab-{{ $i }}" {{ if ne
-          $i 0 }}aria-hidden="true" inert{{ end }}>
-          <div class="tool-inner">
-            <div class="tool-copy">
-              <h3>{{ $t.name }} - {{ $t.function }}</h3>
-              <p class="tool-tagline">{{ $t.tagline }}</p>
-              <p class="tool-body">{{ $t.body }}</p>
-              <div class="hero-actions">
-                <a class="btn btn-primary" href="{{ $t.url }}" target="_blank" rel="noopener">{{ $t.cta | default
-                  (printf "Open %s" $t.name) }}</a>
-                {{ with $t.docs }}<a class="btn btn-ghost" href="{{ . | relURL }}">The manual</a>{{ end }}
-              </div>
-            </div>
-            <div class="tool-card">
-              <h4>{{ $t.card | default "What it handles" }}</h4>
-              <ul class="tool-features">
-                {{ range $t.features }}
-                <li>{{ . }}</li>
-                {{ end }}
-              </ul>
-            </div>
-          </div>
-        </div>
-        {{ end }}
+    <div class="get-col">
+      <p class="kicker">Make your own</p>
+      <h2>Build the hardware</h2>
+      <p>The Forge Series is open hardware: schematics, panels and firmware are all published. Order the PCBs and
+        the panel, source the parts and flash the firmware. Each module's repository has its build and
+        calibration guide.</p>
+      <pre><code>git clone {{ site.Params.module_repo }}
+cd ForgeSeries
+make &amp;&amp; make upload</code></pre>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ site.Params.hardware_repo }}" target="_blank" rel="noopener">The hardware</a>
+        <a class="btn btn-ghost" href="{{ site.Params.module_repo }}" target="_blank" rel="noopener">Module sources</a>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="slider-dots" role="presentation">
-      {{ range $i, $t := $tools }}
-      <button class="slider-dot{{ if eq $i 0 }} is-active{{ end }}" aria-label="Show {{ $t.name }}"
-        data-slide="{{ $i }}"></button>
+{{ $soft := apply $software "index" "." "name" }}
+<section id="tools" class="band">
+  <div class="wrap">
+    {{ with $co.sections.tools }}
+    <header class="band-head">
+      <p class="kicker">{{ .kicker }}</p>
+      <h2>{{ .title }}</h2>
+      {{ with .body }}<p>{{ . | markdownify }}</p>{{ end }}
+    </header>
+    {{ end }}
+    <div class="tool-list">
+      {{ range where hugo.Data.tools "draft" "ne" true }}
+      {{ if not (in $soft .name) }}
+      <article class="tool-row">
+        <div class="tool-name">
+          <h3>{{ .name }}</h3>
+          <p class="mono">{{ .function }}</p>
+        </div>
+        <div class="tool-copy">
+          <p class="tool-tagline">{{ .tagline }}</p>
+          <p>{{ .body }}</p>
+        </div>
+        <ul class="tool-features">
+          {{ range first 4 .features }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        <div class="tool-go">
+          <a class="btn btn-ghost" href="{{ .url }}" target="_blank" rel="noopener">{{ .cta | default (printf "Open %s" .name) }}</a>
+          {{ with .docs }}<a class="text-link" href="{{ . | relURL }}">The manual &rarr;</a>{{ end }}
+        </div>
+      </article>
+      {{ end }}
       {{ end }}
     </div>
   </div>
 </section>
 
-<script src="{{ partial `asset-url.html` `js/rotate-panels.js` }}" defer></script>
-
+<section class="band docs-band">
+  <div class="wrap docs-band-inner">
+    <div>
+      {{ with $co.sections.docs }}
+      <p class="kicker">{{ .kicker }}</p>
+      <h2>{{ .title }}</h2>
+      <p>{{ .body | markdownify }}</p>
+      {{ end }}
+      <a class="btn btn-primary" href="{{ `docs/` | relURL }}">Browse the documentation</a>
+    </div>
+    <ul class="docs-quick">
+      <li><a href="{{ `achene/manual/` | relURL }}"><span class="mono">Manual</span>achene</a></li>
+      <li><a href="{{ `achene/api/` | relURL }}"><span class="mono">Developer guide</span>Writing scripts for achene</a></li>
+      <li><a href="{{ `greenhouse/api/` | relURL }}"><span class="mono">Reference</span>The iii Lua API</a></li>
+      <li><a href="{{ `greenhouse/manual/` | relURL }}"><span class="mono">Manual</span>greenhouse</a></li>
+    </ul>
+  </div>
+</section>
 {{ end }}

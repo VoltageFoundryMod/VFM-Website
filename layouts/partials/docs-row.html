@@ -1,0 +1,22 @@
+{{/* One product on /docs/: its picture and name, linking its page, and its
+     documents with their PDFs. Context (.) is a dict: `page` (the product's
+     page), `name`, `image`, `tagline`, and `logo` (true: the image is a logo,
+     not a panel). */}}
+{{ $docs := slice }}
+{{ with .page }}{{ $docs = .Params.docs | default slice }}{{ end }}
+<article class="docs-row">
+  <a class="docs-row-product" href="{{ with .page }}{{ .RelPermalink }}{{ end }}">
+    <span class="docs-row-pic{{ if .logo }} is-logo{{ end }}"><img loading="lazy" src="{{ .image }}" alt=""></span>
+    <span><strong>{{ .name }}</strong><small>{{ .tagline }}</small></span>
+  </a>
+  <ul class="docs-row-docs">
+    {{ range $docs }}
+    <li>
+      <a href="{{ .url | relURL }}"><small class="mono">{{ .kind }}</small>{{ .title }}</a>
+      {{ range .pdfs }}<a class="pdf-chip" href="{{ .file | relURL }}" download title="{{ .kind }} (PDF)"><span class="pdf-badge">PDF</span></a>{{ end }}
+    </li>
+    {{ else }}
+    <li class="docs-row-none">No manual yet: its page tells what it is.</li>
+    {{ end }}
+  </ul>
+</article>

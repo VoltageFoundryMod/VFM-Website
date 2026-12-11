@@ -1,0 +1,73 @@
+{{/* The documentation hub, /docs/: every product's documents (the `docs:`
+     its page's front matter lists, from sync_manuals.py), the guides and
+     references first, then the manuals product by product. */}}
+{{ define "main" }}
+{{ $controllers := where hugo.Data.controllers "draft" "ne" true }}
+{{ $software := where hugo.Data.software "draft" "ne" true }}
+
+{{/* the guides and references: every controller's and software's documents
+     after its manual */}}
+{{ $guides := slice }}
+{{ range $controllers | append $software }}
+{{ $c := . }}
+{{ with site.GetPage (printf "/%s" .slug) }}{{ with .Params.docs }}
+{{ range after 1 . }}{{ $guides = $guides | append (dict "doc" . "product" $c.name) }}{{ end }}
+{{ end }}{{ end }}
+{{ end }}
+
+<section class="docs-hub">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="kicker">Documentation</p>
+      <h1 class="display">Manuals, guides and references.</h1>
+      <p class="lead">Everything written about the modules, the controllers and greenhouse, to read online or
+        download as PDF.</p>
+    </header>
+
+    {{ with $guides }}
+    <div class="docs-group">
+      <h2 class="docs-group-title">Guides and references</h2>
+      <p class="docs-group-intro">The scripts' own manuals, and what you need to write scripts of your own.</p>
+      <div class="doc-cards">
+        {{ range . }}
+        <article class="doc-card">
+          <a class="doc-card-main" href="{{ .doc.url | relURL }}">
+            <span class="mono">{{ .product }} · {{ .doc.kind }}</span>
+            <strong>{{ .doc.title }}</strong>
+            <span class="doc-card-go">Read online &rarr;</span>
+          </a>
+          {{ with .doc.pdfs }}
+          <div class="doc-card-pdfs">
+            {{ range . }}<a href="{{ .file | relURL }}" download><span class="pdf-badge">PDF</span>{{ .kind }}</a>{{ end }}
+          </div>
+          {{ end }}
+        </article>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+
+    <div class="docs-group">
+      <h2 class="docs-group-title">Controllers and software</h2>
+      <div class="docs-list">
+        {{ range $controllers | append $software }}
+        {{ partial "docs-row.html" (dict "page" (site.GetPage (printf "/%s" .slug)) "name" .name
+          "image" (printf "products/%s" .logo | relURL) "tagline" .tagline "logo" true) }}
+        {{ end }}
+      </div>
+    </div>
+
+    {{ range partial "series-groups.html" . }}
+    <div class="docs-group">
+      <h2 class="docs-group-title">{{ .info.name }}</h2>
+      <div class="docs-list">
+        {{ range .mods }}
+        {{ partial "docs-row.html" (dict "page" (site.GetPage (printf "/modules/%s" .slug)) "name" .name
+          "image" (partial "module-panel.html" .) "tagline" .tagline) }}
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

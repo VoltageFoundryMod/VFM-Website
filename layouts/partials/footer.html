@@ -1,24 +1,36 @@
+{{ $co := hugo.Data.company }}
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <i class="icon brand-mark"
         style="mask-image: url('{{ `img/vfm-mark.svg` | relURL }}'); -webkit-mask-image: url('{{ `img/vfm-mark.svg` | relURL }}');"></i>
-      <div>
-        <strong>{{ hugo.Data.company.name }}</strong>
-        <span>Music hardware: Eurorack modules and controllers.</span>
-      </div>
+      <p><strong>{{ $co.name }}</strong><br>{{ site.Params.tagline }}</p>
     </div>
-    <nav class="footer-links">
-      <a href="https://glassgarden.cc" title="The music behind the instruments">Music: glassgarden.</a>
-      <a href="https://splines.cc" title="A community catalog of norns, grid and iii scripts">Scripts: splines</a>
+    <nav class="footer-col" aria-label="Products">
+      <h2>Products</h2>
+      <a href="{{ site.Home.RelPermalink }}#modules">Eurorack modules</a>
+      {{ range where hugo.Data.controllers "draft" "ne" true }}<a href="{{ printf `%s/` .slug | relURL }}">{{ .name }}</a>{{ end }}
+      {{ range where hugo.Data.software "draft" "ne" true }}<a href="{{ printf `%s/` .slug | relURL }}">{{ .name }}</a>{{ end }}
+      <a href="{{ `scripts/` | relURL }}">Scripts</a>
+    </nav>
+    <nav class="footer-col" aria-label="Learn">
+      <h2>Learn</h2>
+      <a href="{{ `docs/` | relURL }}">Documentation</a>
+      <a href="{{ `achene/api/` | relURL }}">Writing scripts for achene</a>
+      <a href="{{ `greenhouse/api/` | relURL }}">iii Lua API</a>
+      <a href="{{ site.Params.module_repo }}">VCV Rack plugin</a>
+    </nav>
+    <nav class="footer-col" aria-label="Elsewhere">
+      <h2>Elsewhere</h2>
       <a href="{{ site.Params.github_org }}">GitHub</a>
-      <a href="{{ site.Params.module_repo }}">Plugin repo</a>
       <a href="{{ site.Params.patreon }}">Support on Patreon</a>
+      <a href="https://glassgarden.cc" title="The music behind the instruments">Music: glassgarden</a>
+      <a href="https://splines.cc" title="A community catalog of norns, grid and iii scripts">Scripts: splines</a>
       <a href="{{ site.Params.contact }}">Contact</a>
     </nav>
   </div>
   <div class="wrap footer-legal">
-    <span>&copy; {{ now.Year }} {{ hugo.Data.company.author }}. Open-source projects are published under the
+    <span>&copy; {{ now.Year }} {{ $co.author }}. Open-source projects are published under the
       licenses in their repositories; panel designs, logos and product names remain copyright.</span>
   </div>
 </footer>

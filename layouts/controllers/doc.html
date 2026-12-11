@@ -1,15 +1,5 @@
-{{/* An extra manual beside a controller's (`pages:` in data/controllers.yml),
-     e.g. /achene/trellis/. .Params.slug is the controller's. */}}
+{{/* A controller's document, /<slug>/manual/ or /<slug>/<page>/ (`pages:`
+     in data/controllers.yml). .Params.slug is the controller's. */}}
 {{ define "main" }}
-{{/* controllers.yml, or software.yml for greenhouse (the page's `data:`) */}}
-{{ $c := index (where (index hugo.Data (.Params.data | default "controllers")) "slug" .Params.slug) 0 }}
-<article class="module controller">
-  <div class="wrap">
-    <p class="crumbs"><a href="{{ printf `%s/` $c.slug | relURL }}">&larr; {{ $c.name }}</a></p>
-    {{ partial "pdf-links.html" . }}
-    <div class="module-manual">
-      {{ .Content }}
-    </div>
-  </div>
-</article>
+{{ partial "doc-page.html" (dict "page" . "product" (site.GetPage (printf "/%s" .Params.slug))) }}
 {{ end }}

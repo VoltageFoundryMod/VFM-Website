@@ -1,21 +1,22 @@
+{{ $home := site.Home.RelPermalink }}
+{{ $here := .RelPermalink }}
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{{ site.Home.RelPermalink }}">
+    <a class="brand" href="{{ $home }}">
       <i class="icon brand-mark"
         style="mask-image: url('{{ `img/vfm-mark.svg` | relURL }}'); -webkit-mask-image: url('{{ `img/vfm-mark.svg` | relURL }}');"></i>
-      <span class="brand-name">Voltage Foundry<span class="brand-sub">Modular</span></span>
+      <span class="brand-name">Voltage Foundry <span class="brand-sub">Modular</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
     </button>
     <nav class="site-nav" id="site-nav">
-      <a href="{{ site.Home.RelPermalink }}#modules">Modules</a>
-      <a href="{{ site.Home.RelPermalink }}#controllers">Controllers</a>
-      <a href="{{ `scripts/` | relURL }}">Scripts</a>
-      <a href="{{ site.Home.RelPermalink }}#get">Get it</a>
-      <a href="{{ site.Home.RelPermalink }}#tools">Tools</a>
-      <a href="{{ site.Params.github_org }}">GitHub</a>
-      <a href="{{ site.Params.online_shop }}">Online Shop</a>
+      <a href="{{ $home }}#modules">Modules</a>
+      <a href="{{ $home }}#controllers">Controllers</a>
+      <a href="{{ `scripts/` | relURL }}"{{ if hasPrefix $here (`scripts/` | relURL) }} aria-current="page"{{ end }}>Scripts</a>
+      <a href="{{ `docs/` | relURL }}"{{ if hasPrefix $here (`docs/` | relURL) }} aria-current="page"{{ end }}>Docs</a>
+      <a href="{{ $home }}#tools">Tools</a>
+      {{ with site.Params.online_shop }}<a class="nav-shop" href="{{ . }}">Shop</a>{{ else }}<span class="nav-shop is-soon" title="The online shop opens soon">Shop <small>soon</small></span>{{ end }}
     </nav>
   </div>
 </header>

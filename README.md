@@ -13,23 +13,25 @@ just the Hugo binary and Python 3.
 │   ├── company.yml       Landing-page copy — edit this for company info
 │   ├── modules.yml       Module catalog — the single source of truth
 │   ├── controllers.yml   Controllers (achene, parterre): the home page's second line
-│   ├── software.yml      greenhouse: a page like a controller's, no card
+│   ├── software.yml      greenhouse: a page like a controller's, shown with them
 │   ├── scripts.yml       the script showcase at /scripts/
 │   ├── tools.yml         Workbench tools (greenhouse and the others)
 │   └── landings/<slug>.yml  a product's landing sections (achene, parterre, Alloy Strike…)
 ├── layouts/
 │   ├── _default/         baseof + section list templates
-│   ├── modules/single.html   the per-module manual page
-│   ├── controllers/      a controller's (or greenhouse's) page, and doc.html for its extra manuals
+│   ├── modules/          a module's page (single.html) and its manual (doc.html)
+│   ├── controllers/      a controller's (or greenhouse's) page, and doc.html for its documents
+│   ├── docs/             the documentation hub, /docs/
 │   ├── scripts/          the script showcase
-│   ├── partials/         head, header, footer, cards, landing.html (the sections)
-│   └── index.html        the landing page (catalog grouped by series)
-├── static/              css, js, logos (panels + manual images are generated)
+│   ├── partials/         head, header, footer, doc-page.html (a document), module-shelf,
+│   │                     product-feature, landing.html (the sections)
+│   └── index.html        the home page: the rack, the controllers, the modules by series
+├── static/              css, js, fonts (Archivo, IBM Plex Mono: OFL), logos (panels + manual images are generated)
 │   ├── products/         committed pictures: controllers, alloy/ panels, achene/ screens
 │   ├── js/panel-zoom.js  hover magnifier for the module-page panel image
 │   └── js/landing.js     the live parts of landing sections (device screen, grid)
 ├── snapshots/<slug>/    committed manuals of private products (see below)
-├── content/_index.md    home page stub (content/scripts/_index.md: the showcase's)
+├── content/_index.md    home page stub (and scripts/, docs/: those pages')
 ├── tools/docs/          the PDF builder every project's manuals share (README there)
 ├── sync_manuals.py      fetches each module's manual + images at build time
 └── Makefile             sync + serve/build helpers
@@ -41,7 +43,10 @@ directory), and older modules are each their own repo. On every deploy CI just
 runs `sync_manuals.py`, which reads `modules.yml`, fetches what it names and
 generates, for each module:
 
-- `content/modules/<slug>/index.md` — a page containing that module's manual
+- `content/modules/<slug>/index.md` — the module's page, which shows it off:
+  its landing sections, or a summary from its manual (the overview's first
+  paragraphs, the features list)
+- `content/modules/<slug>.manual/index.md` — the manual, `/modules/<slug>/manual/`
 - `static/modules/<slug>/<Images>/…` — the manual's images, under the folder name
   the module itself uses, so its relative links resolve (Pages URLs are
   case-sensitive: `images/` and `Images/` are not the same)
@@ -67,14 +72,19 @@ metadata (tags, tagline, series, …). It needs only stock Python 3 and git.
 ### Controllers
 
 `data/controllers.yml` lists the controllers (achene, parterre) the same way:
-each names a `src` and gets its manual synced, but into a page at the site
-root (`content/<slug>/`, published at `/<slug>/`) with its images beside it in
-the page bundle; the card's picture and icon are committed in
+each names a `src` and gets its manual synced, but under the site root: its
+page `/<slug>/` (`content/<slug>/`, with the images and PDFs in the bundle)
+and its manual `/<slug>/manual/`; its picture and icon are committed in
 `static/products/`. Extra fields: `org`, for a repo outside the
 VoltageFoundryMod org; `private: true` (below); `omit:`, manual sections left
 off the page by heading (achene's "Building one" points into its private
-repo); and `pages:`, more manuals beside the main one, each published under
+repo); and `pages:`, more documents beside the manual, each published under
 the controller's (`Trellis.md` → `/achene/trellis/`, links to it rewritten).
+
+A product's page shows the product and lists its documents (front matter
+`docs:`, which the sync writes); each document is a page of its own with a
+sidebar to switch between them, the PDFs and its sections. `/docs/` lists
+them all (`layouts/docs/list.html`).
 
 ### Private products (Alloy Series, achene)
 
@@ -111,9 +121,9 @@ its page is its landing sections alone.
 ### Software (greenhouse)
 
 `data/software.yml` lists greenhouse the same way as a controller (same
-fields, same sync), so it gets `/greenhouse/` with its manual and its extra
-pages (`/greenhouse/blocks/`, `/greenhouse/api/`), but no card in the
-controllers section; the workbench slide (`tools.yml`, `docs:`) links to it.
+fields, same sync), so it gets `/greenhouse/`, its manual and its extra
+pages (`/greenhouse/blocks/`, `/greenhouse/api/`), and the home page shows it
+after the controllers (and leaves it out of the workbench tools).
 
 ### PDFs
 
@@ -140,7 +150,7 @@ else's gets featured.
 ### Landing sections
 
 A module or controller with a `data/landings/<slug>.yml` gets a landing page:
-sections between its header and its manual, rendered by
+sections under its header, above its documents, rendered by
 [`layouts/partials/landing.html`](layouts/partials/landing.html), which documents
 each kind: `device` (a product picture with its screen cycling live), `features`,
 `split`, `screens` (OLED or LCD screens in a bezel), `gallery`, `table`, `grid`

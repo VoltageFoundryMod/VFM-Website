@@ -1,0 +1,4 @@
+{{/* A module's manual, /modules/<slug>/manual/. .Params.slug is the module's. */}}
+{{ define "main" }}
+{{ partial "doc-page.html" (dict "page" . "product" (site.GetPage (printf "/modules/%s" .Params.slug))) }}
+{{ end }}
