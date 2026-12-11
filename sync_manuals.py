@@ -315,6 +315,17 @@ def sources(m: Module, root: str | None) -> tuple[str | None, str | None, dict[s
     snap_manual = os.path.join(snap, "Manual.md")
     snap_images = os.path.join(snap, m.images.rstrip("/")) if m.images else None
     if root:
+        # Everything first: a checkout missing a file (one on another branch,
+        # say) stops here, before the snapshot is touched.
+        if m.manual:
+            src = os.path.join(root, m.rel(m.manual).replace("/", os.sep))
+            missing = [f for f in [src, *(os.path.join(os.path.dirname(src), p) for p in m.pages)]
+                       if not os.path.isfile(f)]
+            if m.images and not os.path.isdir(os.path.join(root, m.rel(m.images).replace("/", os.sep))):
+                missing.append(m.rel(m.images))
+            if missing:
+                die(f"{m.slug}: not in the checkout at {root}: {', '.join(missing)} "
+                    f"(snapshots/{m.slug}/ left as it was; CHECKOUT_{m.repo}=path for another checkout)")
         # Refresh the snapshot so it holds exactly what the checkout has
         # (its PDFs, pdf/, stay: only a --pdf sync remakes them).
         if os.path.isdir(snap):
