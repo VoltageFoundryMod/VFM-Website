@@ -1,9 +1,14 @@
 {{ define "main" }}
-{{ $c := index (where hugo.Data.controllers "slug" .Params.slug) 0 }}
+{{/* controllers.yml, or software.yml for greenhouse (the page's `data:`) */}}
+{{ $c := index (where (index hugo.Data (.Params.data | default "controllers")) "slug" .Params.slug) 0 }}
 {{ $landing := index (hugo.Data.landings | default dict) $c.slug }}
 <article class="module controller">
   <div class="wrap">
+    {{ if eq .Params.data "software" }}
+    <p class="crumbs"><a href="{{ site.Home.RelPermalink }}#tools">&larr; Home</a></p>
+    {{ else }}
     <p class="crumbs"><a href="{{ site.Home.RelPermalink }}#controllers">&larr; All controllers</a></p>
+    {{ end }}
 
     <header class="module-header">
       <div class="module-panel-wrap">
@@ -25,9 +30,15 @@
         </div>
         <div class="module-links">
           {{ with $c.url }}<a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener">{{ $c.cta | default "Open greenhouse" }}</a>{{ end }}
-          {{ with $c.source }}<a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener">Source &amp; hardware</a>{{ end }}
+          {{ with $c.source }}<a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener">{{ if eq $.Params.data "software" }}Source{{ else }}Source &amp; hardware{{ end }}</a>{{ end }}
           {{ if and $landing (strings.TrimSpace .RawContent) }}<a class="btn btn-ghost" href="#manual">The manual</a>{{ end }}
         </div>
+        {{ with .Params.docs }}
+        <p class="doc-links">More to read:
+          {{ range $i, $d := . }}{{ if $i }} · {{ end }}<a href="{{ $d.url | relURL }}">{{ $d.title }}</a>{{ end }}
+        </p>
+        {{ end }}
+        {{ partial "pdf-links.html" . }}
       </div>
     </header>
 

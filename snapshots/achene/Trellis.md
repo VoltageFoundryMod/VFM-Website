@@ -2,7 +2,7 @@
 
 _The centre of your music setup._
 
-trellis turns achene into a hands-on controller and sequencer that you set up right on the device. You get eight banks of encoder-and-key pairs, each sending the CCs, notes or program changes you choose, with LFOs, recorded motions, a clock and presets. Any bank can also become a step sequencer: a melodic line, or eight lanes of drums. Set it up once, and play it with no computer at all.
+trellis turns achene into a hands-on controller and sequencer you can set up on the device itself. It gives you eight banks of encoder-and-key pairs, ready to send the CCs, notes or program changes you choose. Add LFOs, recorded motions, a clock and presets, or turn any bank into a step sequencer for a melody or eight lanes of drums. Once you're set up, you can play without a computer.
 
 ![trellis on achene: the play screen and the slots' keys lit](images/trellis.svg)
 
@@ -75,29 +75,29 @@ trellis turns achene into a hands-on controller and sequencer that you set up ri
 
 ## Getting started
 
-trellis comes with achene's firmware, so it's probably already on your achene. Run it from the launcher, or make it the script achene starts with: in greenhouse, pick **first** in its menu, or type `first("trellis.lua")` in the console. (If it's missing, upload `trellis.lua` with greenhouse.) A little trellis grows up the screen as it starts; touch anything to skip it.
+trellis comes with achene's firmware, so it's probably already on your device. Run it from the launcher, or make it your start-up script: in greenhouse, pick **first** from its menu, or type `first("trellis.lua")` in the console. If it's missing, upload `trellis.lua` with greenhouse. A little trellis grows up the screen as the script starts; touch any control to skip it.
 
-The first time it runs, trellis loads preset 1, **groove**, one of three demos that come with it (see The demos): connect a drum machine on channel 10 and synths on channels 2, 3 and 4, press **K14**, and it plays a song.
+The first time you run trellis, it loads preset 1, **groove**, one of its three demos (see The demos). Connect a drum machine on channel 10 and synths on channels 2, 3 and 4, then press **K14** to hear a song.
 
-From the defaults (K15, then shift + K2) it's a plain controller, ready to play. In bank A, the eight encoders E5–E12 send CCs 16–23 on channel 1 (left to right, top row first), and the key under each one sends a CC too (24–31), on while you hold it. Bank B does the same on channel 2, and so on up to bank H on channel 8. So you can map your gear, turn, press and listen, and make the slots your own later.
+If you prefer a clean slate, load the defaults with K15, then shift + K2. trellis becomes a straightforward controller: in bank A, E5–E12 send CCs 16–23 on channel 1, from left to right, top row first. The key under each encoder sends a CC too (24–31), on while you hold it. Bank B does the same on channel 2, and so on through bank H on channel 8. Map your gear and start playing; you can customise the slots whenever you're ready.
 
 ## A first session
 
-Here's a quick tour that takes about five minutes. You'll point an encoder at a synth's filter, give it an LFO, save it, and then add a drum beat in another bank. Each step links to the chapter with the details.
+Here's a tour that takes about five minutes. You'll map an encoder to a synth's filter, add an LFO, save your work and make a drum beat in another bank. Each step points you to the chapter with more detail.
 
-1. **Connect a synth** to MIDI out (TRS) or over USB, and set it to listen on channel 1. Start from a clean slate: press **K15**, then shift + **K2**, then **K1**.
-2. **Turn E5.** It sends CC 16. If your synth has MIDI learn, use it now and E5 controls whatever you pick. If not, set E5's CC to the one your synth's filter listens to: push E5, then turn **E3** until the top line shows that CC (`E cc74`, say). E5 now moves the filter. (See Playing.)
-3. **Give it an LFO.** Press **K1** to open the edit pages and push **E5**. Press **K3** to go to page 2 and turn **E4** (`mod`) to `lfo`. Press **K3** again: you're on the LFO's page, with its wave drawn on the screen. Turn **E1** to pick a wave and **E3** for its depth. Press **K1** to go back to play. **K5** now starts and stops the LFO. (See Modulation.)
-4. **Save it.** Press **K15**, turn **E1** to pick preset 4 (1 to 3 hold the demos), and press **K3** to save. Press **K1** to go back. Next time achene starts, this preset comes back. (See Presets.)
-5. **Make a drum track.** Hold **K4** (shift) and press **K6** to go to bank B. Press **K1**, then shift + **K15** for the bank's settings, and turn **E1** to `drums`. Turn **E2** to set the channel your drum machine listens on (often 10). Press **K1** to go back.
-6. **Program a beat.** Lane 1 is the kick: press **K5** to put it on step 1. Turn **E2** to lane 2, the snare, and press **K9** for a snare on step 5. Press **K14** to start the clock and hear it. Press **K3** for steps 9–16 and do the same there. (See Sequencer banks.)
-7. **Perform.** Hold shift and press **K13** for the performance page: the eight slot keys stand for the eight banks. Press bank B's key (K6) to mute the drums and again to bring them back; the encoder above it sets their level. Press **K1** to go back. (See The performance page.)
+1. **Connect a synth** to MIDI out (TRS) or over USB, and set it to listen on channel 1. To start fresh, press **K15**, then shift + **K2**, then **K1**.
+2. **Turn E5.** It sends CC 16. If your synth has MIDI learn, use it to map E5 to the filter. Otherwise, set E5 to the CC your filter listens to: push E5, then turn **E3** until that CC appears on the top line, for example `E cc74`. E5 now controls the filter. (See Playing.)
+3. **Add an LFO.** Press **K1** to open the edit pages, then push **E5**. Press **K3** for page 2 and turn **E4** (`mod`) to `lfo`. Press **K3** again to see the LFO page and its wave. Turn **E1** to choose a wave and **E3** to set its depth. Press **K1** to return to play. **K5** now starts and stops the LFO. (See Modulation.)
+4. **Save your work.** Press **K15**, turn **E1** to choose preset 4 (1 to 3 hold the demos), then press **K3** to save. Press **K1** to go back. This preset will return the next time achene starts. (See Presets.)
+5. **Make a drum track.** Hold **K4** (shift) and press **K6** to go to bank B. Press **K1**, then shift + **K15** to open the bank's settings. Turn **E1** to `drums`, then turn **E2** to the channel your drum machine listens on (often 10). Press **K1** to go back.
+6. **Program a beat.** Lane 1 is the kick: press **K5** to put it on step 1. Turn **E2** to lane 2, the snare, and press **K9** for a snare on step 5. Press **K14** to start the clock and hear it. Press **K3** for steps 9–16 and add hits there too. (See Sequencer banks.)
+7. **Perform.** Hold shift and press **K13** to open the performance page. The eight slot keys now represent the eight banks. Press bank B's key (K6) to mute the drums, then press it again to bring them back; the encoder above it sets their level. Press **K1** to go back. (See The performance page.)
 
-That's the core of trellis. The rest of this manual goes through each part in detail.
+That's the basic idea. The rest of this manual takes you through each part in more detail.
 
 ## The controls
 
-The left block (E1–E4, K1–K4) is for finding your way around; the right block plays the slots.
+Use the left block (E1–E4, K1–K4) to find your way around. The right block plays the slots.
 
 | control                      | does                                                                                              |
 | ---------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -105,14 +105,14 @@ The left block (E1–E4, K1–K4) is for finding your way around; the right bloc
 | E5–E12 with shift, or pushed | finer steps                                                                                       |
 | K5–K12                       | the slots' keys, each under its encoder (E5 and K5, E6 and K6, …)                                 |
 | K1 / K2 / K3                 | edit; K2 and K3 pick the slot E3 / E4 change (in a sequencer bank, they turn its pages)            |
-| K4                           | shift, while held: shift + K1 is panic, shift + K15 setup, shift + a slot key a bank              |
+| K4                           | shift, while held: shift + K1 is panic, shift + K15 setup, shift + a slot key a bank; shift + E1 pushed mutes the bank shown |
 | K15                          | presets (in edit, switches between a slot's encoder and its key)                                  |
 | K16                          | freeze, while held (in a sequencer bank, it arms recording)                                       |
 | K14 / K13                    | play-stop / tap tempo; shift + K14 goes back to step 1, shift + K13 opens the performance page    |
 | E1–E4                        | the four settings shown on the screen (edit, setup, presets); on the play screen, E1 changes bank |
 | E1 + E8, held a second       | back to the launcher                                                                              |
 
-The key lights tell you what's going on:
+The key lights help you see what's happening:
 
 - Each slot's key glows in its bank's colour, and lights up brightly while it's on.
 - K13 blinks softly on every beat.
@@ -126,15 +126,15 @@ The key lights tell you what's going on:
 
 ![the play screen: eight slots side by side](images/screens/trellis-play.svg)
 
-The play screen shows the eight slots of the bank you're on as columns: E5–E8 on the left of the dotted line, E9–E12 on the right. Each column has three parts:
+The play screen shows the current bank's eight slots as columns: E5–E8 to the left of the dotted line and E9–E12 to the right. Each column has three parts:
 
-- **A bar** showing where the encoder is.
-- **A box** with its CC (`pb` for pitch bend, `prs` for pressure, or the slot's name if you gave it one). While the slot's key is on, the box fills and shows what the key sends instead: its CC, note or program.
-- **The value** it's sending, at the bottom (pitch bend reads −64 to 63).
+- **A bar** showing the encoder's position.
+- **A box** with its CC (`pb` for pitch bend, `prs` for pressure, or the slot's name if you've given it one). While the slot's key is on, the box fills and shows what the key sends instead: its CC, note or program.
+- **The value** being sent, at the bottom (pitch bend reads −64 to 63).
 
-When what's sent isn't where the encoder is (while it glides, while you hold freeze, or while an LFO or motion moves it), the bar shows the value being sent, and a small mark beside it shows where the encoder itself is.
+When the value being sent differs from the encoder's position—during a glide, while you hold freeze, or when an LFO or motion moves it—the bar shows the value being sent. A small mark beside it shows the encoder's own position.
 
-The top line shows the bank, the tempo (with a triangle while the clock plays, and an inverted **E** when it follows an external clock) and the preset, with a `*` once you've changed something and not saved it. For a second after you turn or press something, it shows what you just did instead.
+The top line shows the bank, tempo and preset. A triangle appears while the clock plays, and an inverted **E** appears when it follows an external clock. A `*` means you've made a change you haven't saved. For a second after you turn or press a control, the line shows what you just did instead.
 
 The bottom line shows what K1–K4 do.
 
@@ -142,26 +142,26 @@ The bottom line shows what K1–K4 do.
 
 ![shift held: the other jobs of K1–K4 as tabs](images/screens/trellis-play-shift.svg)
 
-Hold **K4** and the bottom line turns into tabs showing the keys' second jobs: shift + K1 is panic (all notes off, and sustain off, on every channel). The top line reminds you that shift + K15 opens setup. While you hold shift, the slot keys light up in the eight banks' colours: press one to jump to that bank. Encoders turned with shift held move in finer steps.
+Hold **K4** to use shift. The bottom line changes to tabs showing the keys' other jobs: for example, shift + K1 is panic (all notes off and sustain off on every channel). The top line reminds you that shift + K15 opens setup. The slot keys light up in the eight banks' colours; press one to jump to that bank. Turning an encoder with shift held moves it in finer steps.
 
 ## Banks
 
-Each bank is a full set of eight slots, with its own settings and values. There are two ways to move between them:
+Each bank holds eight slots, with their own settings and values. There are two ways to switch banks:
 
 - hold shift and press a slot key (K5–K12) to jump straight to bank A–H;
 - turn **E1** on any play screen, from A to H.
 
-All the banks keep running when you're not looking at them: their slots keep gliding and modulating, and incoming CCs reach every one of them. So you can set up one bank per synth, or per part of a track, and switch between them freely.
+Banks keep running even when you're looking at another one: their slots keep gliding and modulating, and incoming CCs reach them all. You can set up a bank for each synth or each part of a track, then switch between them freely.
 
-A bank can also be a melodic or drum step sequencer instead (see Sequencer banks). Its slots are kept while it's a track, and come back as they were when you switch it back to slots.
+A bank can also be a melodic or drum step sequencer (see Sequencer banks). Its slots are kept while it's a track and return as they were when you switch back.
 
-**Copying a bank.** Shift + K2 copies the bank you're on, with its name and all eight slots, and shift + K3 pastes it into another bank. Then change what you need there, such as the channel: a quick way to set up a second synth like the first.
+**Copying a bank.** Shift + K2 copies the current bank, including its name and all eight slots. Go to another bank and use shift + K3 to paste it. You can then change what you need, such as the channel—a quick way to set up a second synth like the first.
 
 **Naming a bank.** Open the bank's settings (K1, then shift + K15) and press shift + K1 to type its name (see Naming).
 
 ## Playing
 
-**Encoders.** Each click of an encoder moves its slot by its `speed`. Hold shift, or push the encoder while turning it, for finer steps: handy for pitch bend. If the slot has a `time` set, it glides to the new value instead of jumping, so a quick turn becomes a slow filter sweep.
+**Encoders.** Each click moves the slot by its `speed` setting. Hold shift, or push the encoder while turning it, for finer steps—handy for pitch bend. If the slot has a `time` set, it glides to the new value instead of jumping, turning a quick twist into a slow filter sweep.
 
 **Keys.** What a key does depends on its mode:
 
@@ -169,15 +169,17 @@ A bank can also be a melodic or drum step sequencer instead (see Sequencer banks
 - **toggle** (`tog`): flips between on and off with each press;
 - **stepped** (`step`): walks through 2 to 10 values between `off` and `on`, one per press; its light gets brighter with each step.
 
-A **note** key plays its note (or a whole chord), held or toggled. A **program** key sends its program change, and up to two more on other channels, so one key can switch a whole rig (the top line says `p32 +2`). A **bpm** key sets the tempo, or nudges it up or down.
+A **note** key plays a note or a whole chord, either held or toggled. A **program** key sends a program change and up to two more on other channels, so one key can switch a whole rig (the top line says `p32 +2`). A **bpm** key sets the tempo or nudges it up or down.
 
-**Changing what a slot sends, on the fly.** You can retune a slot without leaving the play screen. Press **K2** or **K3** to walk the slots left and right, or push an encoder to pick its slot (either way, nothing is sent), then turn **E3** to change the encoder's CC, or **E4** to change its key's CC, note or program. Turning an encoder or pressing its key picks it too. The top line shows what it sends now (`E cc74` for the encoder, `K C4` for the key). Pitch bend, pressure and mod keys have no number to change, so the top line just says what they are.
+**Changing what a slot sends.** You can retune a slot without leaving the play screen. Press **K2** or **K3** to move between slots, or push an encoder to select its slot; neither sends anything. Then turn **E3** to change the encoder's CC, or **E4** to change its key's CC, note or program. Turning an encoder or pressing its key also selects the slot.
+
+The top line shows what it sends now, such as `E cc74` for the encoder or `K C4` for the key. Pitch bend, pressure and mod keys have no number to change, so the top line just names them. Press **K1** to open the selected slot's edit pages for the rest of its settings.
 
 #### Freeze
 
 ![freeze held: marks where the encoders have gone](images/screens/trellis-freeze.svg)
 
-Freeze lets you set up a change in silence and drop it in all at once. Hold **K16** and turn as many encoders as you like: nothing is sent, and each bar marks where its encoder has gone. Let go of K16 and every change goes out together, gliding if the slots glide.
+Freeze lets you prepare a change silently and bring it in all at once. Hold **K16** and turn as many encoders as you like. Nothing is sent yet, and each bar marks where its encoder has gone. Release K16 and the changes go out together, gliding if the slots are set to glide.
 
 ## Editing a slot
 
@@ -186,9 +188,9 @@ Press **K1** to open the edit pages, then:
 - **press a slot's key** to edit the key, or
 - **push a slot's encoder** to edit the encoder.
 
-Nothing is sent while you pick, and turning a slot's encoder still plays, so you can hear what you change.
+Selecting a slot doesn't send anything. Turning its encoder still plays, so you can hear your changes.
 
-E1–E4 change the four settings shown above them (hold shift to change them in steps of 10). K2 and K3 page through the settings, K15 switches between the slot's encoder and its key, and K1 goes back to play.
+E1–E4 change the four settings shown above them; hold shift to change them in steps of 10. K2 and K3 move through the pages, K15 switches between the slot's encoder and key, and K1 returns to play. The line under the boxes describes the part you're editing: the encoder's name and value, or what the key sends (such as `cc25 ch 1: 0 now`, `C4 maj on ch 2` or `starts, stops E5's LFO`).
 
 With shift held:
 
@@ -200,9 +202,11 @@ With shift held:
 
 ![naming a slot: a box per letter, the cursor inverted](images/screens/trellis-name.svg)
 
-Press shift + K1 on a slot's edit pages to name it. Turn **E1** to move the cursor and **E2** to change the letter (a space, a–z, 0–9 and `- + . / # & ! ?`). **E3** is quicker: it steps through a list of common names (`cutoff`, `reso`, `attack`, `decay`, `drive`, `lfo rate`, `mix`, `pan`, `delay`, `reverb` and more; for a bank, `drums`, `bass`, `lead`, `pad`, `keys`, `chords` and more), and you can change letters in it afterwards. K2 deletes the letter at the cursor, K3 inserts a space, shift + K2 clears the whole name, and K1 is done. The name changes as you type.
+Press shift + K1 on a slot's edit pages to name it. Turn **E1** to move the cursor and **E2** to change the character (a space, a–z, 0–9 or `- + . / # & ! ?`). For a head start, turn **E3** through common names such as `cutoff`, `reso`, `attack`, `decay`, `drive`, `lfo rate`, `mix`, `pan`, `delay` and `reverb`. Banks have their own suggestions, including `drums`, `bass`, `lead`, `pad`, `keys` and `chords`. You can edit the letters afterwards.
 
-A slot's name can have up to eight letters, but only the first three fit in its column on the play screen; the line under the letters shows how it will look. Press **K15** to name the bank instead (up to ten letters, shown at the top of the play screen). A slot with no name shows its CC.
+K2 deletes the character at the cursor, K3 inserts a space, and shift + K2 clears the whole name. The name changes as you type; press K1 when you're done.
+
+A slot's name can have up to eight characters, but only the first three fit in its column on the play screen. The line below the name shows how it will look. Press **K15** to name the bank instead: its name can have up to ten characters and appears at the top of the play screen. An unnamed slot shows its CC.
 
 #### The encoder's settings
 
@@ -245,10 +249,10 @@ A slot's name can have up to eight letters, but only the first three fit in its 
 
 ![a note key's second page: velocity, chord, and where it goes](images/screens/trellis-edit-key-chord.svg)
 
-A few key types need a word more:
+A few key types are worth a closer look:
 
 - A **note** key with a `chord` plays the whole chord, with its note at the bottom: one key, one chord.
-- A **bpm** key either sets the tempo to its own (`set`) or nudges it (`up`, `down`).
+- A **bpm** key either sets the tempo to its own (`set`) or nudges it (`up`, `down`). The new tempo shows big in the middle of the screen for a moment.
 - An **arp** key turns the arpeggiator on and off (`on`), or its latch (`latch`). It's lit while that's on.
 - A **cc** key with a `glide` fades: a momentary key slides up while you hold it and back down when you let go, a toggle slides to its new value. Handy for a filter swell or a send that comes in gently.
 - Any key can have an **ext cc**: a footswitch or another controller's button sending that CC presses it, whatever the key does (a note, a program change, the arp, an LFO on or off).
@@ -260,7 +264,13 @@ Modulation gives an encoder a life of its own. Set its `mod` to:
 - **`lfo`**, and it moves up and down around where you put the encoder;
 - **`motion`**, and it plays back a movement you record with your own hand.
 
-Either way, the key under the encoder becomes its **mod key**. With an LFO, press it to start or stop the LFO. With a motion, hold it and turn the encoder to record; tap it to play or stop.
+Either way, the key under the encoder becomes its **mod key**. Press it to start or stop an LFO. For a motion, hold it and turn the encoder to record, then tap it to play or stop.
+
+On the LFO or motion edit pages, the mod key works the same way, so you can see the scope as you use it. On the encoder's other edit pages, it opens the key's settings like any other slot key.
+
+Setting `mod` changes the key's type to `mod`, taking the place of its note, CC or program. trellis remembers the original key in the preset. Turn `mod` back to `off` and the key returns to its previous type, mode and note, CC or program.
+
+If you'd rather use the key for something else while modulation runs, change its type on its edit page afterwards. It stays that way when `mod` goes off. The modulation carries on without a key: an LFO stays running or stopped, but a motion can't be recorded or started until the key is a mod key again.
 
 ### LFO
 
@@ -268,7 +278,7 @@ Either way, the key under the encoder becomes its **mod key**. With an LFO, pres
 
 ![the LFO page: the wave drawn over wave, rate, depth and polar](images/screens/trellis-lfo.svg)
 
-The LFO's pages draw two cycles of its wave around the encoder's place (the dotted line), with a dot showing where it is now. As you turn E1–E4, the drawing changes with you.
+The LFO pages show two cycles of its wave around the encoder's position (the dotted line). A dot shows where the wave is now, and the drawing changes as you turn E1–E4.
 
 | setting | does                                                                                                |
 | ------- | --------------------------------------------------------------------------------------------------- |
@@ -277,17 +287,17 @@ The LFO's pages draw two cycles of its wave around the encoder's place (the dott
 | depth   | how far it moves, 0–100% of the range                                                               |
 | polar   | `pos` above the encoder's place, `neg` below it, `both` around it                                   |
 
-**Perlin** wanders like `drift`, but never in a straight line: a slow curve with smaller wobbles on it, a new turn each cycle, like a hand that won't keep still. Each slot wanders its own way.
+**Perlin** wanders like `drift`, but never in a straight line. It's a slow curve with smaller wobbles and a new turn each cycle, like a hand that won't keep still. Each slot wanders its own way.
 
 #### Sync, run, lo and hi
 
 ![the LFO's second page: sync, run, lo and hi](images/screens/trellis-lfo-sync.svg)
 
-`sync` sets whether the LFO runs free, at a rate in Hz, or follows the clock, at a rate in bars and beats. Synced, it starts again from the top whenever the clock starts. With the clock stopped it keeps going at the tempo (or, following another clock, at the last tempo it received), so it never just sits there. `run` turns the LFO on or off, as the mod key does; the key pulses with the wave while it runs.
+`sync` chooses whether the LFO runs freely at a rate in Hz, or follows the clock at a rate in bars and beats. A synced LFO starts from the top whenever the clock starts. When the clock stops, it keeps going at that tempo—or at the last tempo received from an external clock—unless setup's `stop` is set to `wait` (see When the clock stops). `run` turns the LFO on or off, just like the mod key; the key pulses with the wave while it runs.
 
-`lo` and `hi` keep the LFO inside a window of the slot's range, 0–100% (from min to max). While it runs, everything it does is squeezed between them: with the encoder in the middle and `depth` at 100%, it sweeps from `lo` to `hi` and no further. Set `lo` 20% and `hi` 60% on a filter and it opens and closes without ever going dark or harsh. The drawing shows the window.
+`lo` and `hi` keep the LFO within a window of the slot's range, from 0–100% (min to max). With the encoder in the middle and `depth` at 100%, it sweeps from `lo` to `hi` and no further. For example, set `lo` to 20% and `hi` to 60% on a filter to make it open and close without going dark or harsh. The drawing shows the window.
 
-The LFO rides on top of wherever you put the encoder: turn the encoder and the whole wave moves with it. On the play screen, a small mark at the left of the bar shows the encoder's own place. The LFO never pushes the value past the slot's min and max.
+The LFO moves around wherever you put the encoder: turn it and the whole wave moves with it. On the play screen, a small mark to the left of the bar shows the encoder's own position. The LFO never pushes the value past the slot's min and max.
 
 ### Motion
 
@@ -295,13 +305,15 @@ The LFO rides on top of wherever you put the encoder: turn the encoder and the w
 
 ![recording: the take drawn as it's played](images/screens/trellis-take.svg)
 
-Set the encoder's `mod` to `motion`, then hold its key: the screen asks you to turn. Recording starts with your first turn, so take your time before it. The screen draws the take as you play it, up to ten seconds across, and the key blinks red. Let go of the key and it plays straight back.
+Set the encoder's `mod` to `motion`, then hold its key. The screen asks you to turn the encoder; recording starts with your first turn, so there's no need to rush. The screen draws the take as you play, up to ten seconds across, and the key blinks red. Release the key and the motion plays straight back.
 
 #### The motion page
 
 ![the motion page: the take, playing, over play and auto](images/screens/trellis-motion.svg)
 
-The motion's page draws your take, with a dot where it's playing. `play` sets whether it repeats (`loop`) or plays once, and `auto` whether it plays as soon as you've recorded it (`yes`) or waits for a tap. `lo` and `hi` squeeze the take into a window of the slot's range while it plays, as they do the LFO's: record a big gesture once, then narrow it without recording again. A tap on the key plays or stops it, and turning the encoder by hand takes over from it. Motions are saved with the preset.
+The motion page shows your take, with a dot marking where it's playing. `play` chooses whether it repeats (`loop`) or plays once. `auto` chooses whether it plays as soon as you've recorded it (`yes`) or waits for a tap.
+
+As with the LFO, `lo` and `hi` limit the take to a window of the slot's range. You can record a big gesture once, then narrow it without recording again. Tap the key to play or stop the motion; turn the encoder by hand to take over. Motions are saved with the preset.
 
 ## Sequencer banks
 
@@ -310,13 +322,13 @@ Any bank can be a step sequencer instead of eight slots. There are two kinds of 
 - A **melodic** track plays one note per step. Each step can be on or off, and has its own note, velocity, length and chance of playing.
 - A **drums** track has eight lanes, one per drum sound, each with its own steps.
 
-A track can be up to 128 steps long (eight bars of 1/16). The eight slot keys show eight steps at a time, a page, with each step under the encoder that sets it.
+A track can be up to 128 steps long (eight bars of 1/16). The eight slot keys show one page of eight steps at a time, each under the encoder that sets it.
 
-**Making a track.** Press K1, then shift + K15 for the bank's settings, and turn **E1** to `melodic` or `drums`. From then on, K1 in that bank opens straight on these settings. Turn it back to `slots` and you get the bank's slots back as they were; the track is kept too, for next time. While a bank is a track, its slots stay quiet: their LFOs and motions wait, and carry on when it's slots again.
+**Making a track.** Press K1, then shift + K15 to open the bank's settings. Turn **E1** to `melodic` or `drums`. From then on, K1 opens these settings directly in that bank. Change it back to `slots` and the bank's slots return as they were; the track is kept for next time too. While the bank is a track, its slots stay quiet and their LFOs and motions wait until you switch back.
 
-**Playing.** Tracks play with the clock (see The clock): K14 starts them all from step 1, and stops them again. Following another clock, they start with its first beat. Shift + K14 goes back to step 1 while they play. With the clock stopped you still hear what you set: turning a step on plays it briefly, and so does changing a melodic step's note.
+**Playing.** Tracks play with the clock (see The clock). K14 starts them all from step 1 and stops them again. When following another clock, they start with its first beat. Shift + K14 returns them to step 1 while they play. You can still hear your edits with the clock stopped: turning a step on plays it briefly, as does changing a melodic step's note.
 
-Each track keeps its own place. Change its length while it plays and it carries on from the step it's on; change its step length and the next step lands on the new grid, so it stays on the beat.
+Each track keeps its own place. If you change its length while it plays, it carries on from its current step. If you change its step length, the next step lands on the new grid, keeping it on the beat.
 
 #### The bank's settings
 
@@ -325,6 +337,7 @@ Each track keeps its own place. Change its length while it plays and it carries 
 | page | setting | does                                                                           |
 | ---- | ------- | ------------------------------------------------------------------------------ |
 | 1    | type    | `slots`, `melodic` or `drums`                                                  |
+| 1    | port    | slots: where the bank's slots send, `all` (USB and TRS), `usb` or `trs`        |
 | 1    | chan    | the track's MIDI channel, 1–16                                                 |
 | 1    | length  | how long it is, in bars and beats (below; E4 in play does the same)            |
 | 1    | step    | how long a step is: `1/4`, `1/8`, `1/8t`, `1/16`, `1/16t` or `1/32`            |
@@ -337,18 +350,23 @@ Each track keeps its own place. Change its length while it plays and it carries 
 | 5    | hits    | a Euclidean rhythm: its `hits` and `rotate` (drums: the lane's, page 4; below) |
 | last | rec     | recording while playing: `dub` adds, `repl` replaces (see Recording)           |
 | last | to      | melodic: where its notes go, `out` on its channel or into the `arp` (The arpeggiator) |
+| last | port    | where the track sends: `all` (USB and TRS), `usb` or `trs`                     |
 
-**Length.** A track's length counts in bars and beats, so it's easy to line tracks up: `2 bars`, `3 beats`, or `1:3` for one bar and three beats. Each turn adds or takes away a beat. For odd lengths that drift against the others, hold shift (on the play screen, push E4) to change it one step at a time (`13 steps`). The line under the settings gives it in steps too (`1 bar: 16 x 1/16`). On the play screen, E4 sets the length, and shift + E4 adds a whole bar with the pattern repeated into it: a one-bar pattern becomes two the same, ready to vary the second (turning back takes a bar away). Whenever E4 changes the length, the steps give way for a second to an overview: the length in bars and in steps, what shift + E4 copied (`bar 2 copied`), and the whole track as a strip, with a tick at each bar line and the page the keys show underlined. Touch a step and the steps come back at once.
+**Ports.** By default, each bank sends to both USB and TRS MIDI out. Use `port` to send to just one—for example, drums to a drum machine on TRS while the other banks play your DAW. The setting is saved with the preset. When you change it, notes already sounding end on the port where they started.
+
+**Length.** A track's length is shown in bars and beats, making it easy to line tracks up: `2 bars`, `3 beats`, or `1:3` for one bar and three beats. Each turn adds or removes a beat. For lengths that drift against other tracks, hold shift (or push E4 on the play screen) to change the length one step at a time, for example `13 steps`. The line under the settings also gives the length in steps, such as `1 bar: 16 x 1/16`.
+
+On the play screen, E4 sets the length. Shift + E4 adds a whole bar and repeats the pattern into it, giving you a copy to vary; turn back to remove a bar. Whenever E4 changes the length, an overview briefly replaces the steps. It shows the length in bars and steps, what shift + E4 copied (such as `bar 2 copied`), and the whole track as a strip. Ticks mark the bar lines, and the page shown on the keys is underlined. Touch a step to bring the steps straight back.
 
 #### A melodic track
 
 ![a melodic track playing: its notes as a piano roll](images/screens/trellis-seq.svg)
 
-The play screen shows the page's eight steps side by side. Press a slot key to turn its step on, and turn the encoder above it to set the step's note. Under each step are its number (filled when the step is on) and its value in the layer you're looking at. K2 and K3 turn the pages.
+The play screen shows eight steps side by side. Press a slot key to turn its step on, and turn the encoder above it to set the note. Below each step are its number (filled when the step is on) and its value in the current layer. K2 and K3 turn the pages.
 
-The top right shows the page and the layer. While the track plays, it shows where it is instead, as bar and beat (`2:3`), and the value of the step playing is highlighted.
+The top right shows the page and layer. While the track plays, it shows the current bar and beat instead (such as `2:3`), and highlights the playing step's value.
 
-**Layers.** A step has four values, and **E3** picks which one you see and set: its note, velocity, gate (how long it lasts) or chance. Each is drawn in its own way:
+**Layers.** Each step has five values: note, velocity, gate (how long it lasts), chance and ratchet. Turn **E3** to choose which one to view and edit. Each layer has its own display:
 
 | layer | display                                                                                                                                                                                                                                                                                                                                                                           | encoder                                                                           |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
@@ -356,46 +374,65 @@ The top right shows the page and the layer. While the track plays, it shows wher
 | vel   | Each step is a bar whose height shows its velocity.                                                                                                                                                                                                                                                                                                                               | Set velocity from 1–127 (shift: by 10).                                           |
 | gate  | Each step has a cell, filled from the left for as long as its note sounds. Long gates tie across the next cells, but stop at the next step that's on, because a track plays one note at a time. Steps that are off show a dotted line for their gate. Values count eighths of a step (`4` is half a step, `8` a whole one); the top line shows the value as you turn, e.g. `4/8`. | Set note length in eighths of a step; values over 8 tie (shift: by a whole step). |
 | prob  | Each step is a bar hatched with lines as dense as its odds (solid at 100%, every other line at 50%); the values below have no `%` sign. A condition is a stack of boxes with its pass filled.                                                                                                                                                                                                                                           | Set the chance from 0–100% (shift: by 10); past 100%, a condition (Conditions, below). |
+| ratch | Each step's hits as a comb across its column, spread through the step as they play; a step that's off shows them as dots. | Set how many times the step plays, 1–8 (`x3`). |
 
 ![the gate layer: each note as long as it lasts](images/screens/trellis-seq-gate.svg)
 
 ![the prob layer: bars lined as densely as their odds](images/screens/trellis-seq-prob.svg)
 
+![the ratch layer: each step's hits as a comb](images/screens/trellis-seq-ratch.svg)
+
+**Ratchets.** Set a step to `x2` or more and it plays its note that many times, evenly spaced through the step—useful for rolls, stutters and hi-hat bursts. The gate is shared among the hits, so each lasts the same proportion of its slice as the original note would of the whole step.
+
+Hits fall on clock pulses (24 per beat). If the count doesn't divide the step evenly, they can land up to half a pulse off, as with swing. For example, `x4` doesn't divide a 1/16 step's 6 pulses evenly, but `x2`, `x3` and `x6` do. A step can't play more hits than it has pulses. Notes sent from a track to the arp play once; the arp keeps its own rhythm.
+
+**Copying a step.** Hold one step's key and press another to copy it, including its note, velocity, gate, chance and ratchet. On a drums track, this copies the selected lane's hit. The held step stays as it was, even though pressing it on its own would turn it on or off. Keep holding and press more keys to make several copies; use K3 to turn pages and copy further along. The top line shows, for example, `copy 1>4`.
+
 On the play screen, **E2** transposes the whole track by semitones, **E3** picks the layer and **E4** sets its length; **E1** still changes bank.
+
+**Rotating.** Shift + E2 moves the whole pattern a step later with each click, or earlier when turned back. Steps that fall off the end wrap around to the start, shifting the groove against other tracks while keeping the notes in their pattern. On a drums track, only the selected lane moves, so you can slide the hats against the kick.
+
+**Copying a bar.** Hold E4 pushed and press K2 to copy the bar shown on the keys (the top line says `copy b1`). Release it and use K3 to reach another bar, then hold E4 pushed again and press K3 to paste (`paste b2`). Every step comes along: on/off, note, velocity, gate and chance on a melodic track, or every lane on a drums track. You can also paste into another track of the same kind.
+
+**Doubling.** Shift + E4 with E4 pushed doubles the length and repeats the pattern into the new half, up to 128 steps; for example, 2 bars become 4. Turn back to halve it. Steps beyond the end are kept, so doubling again brings them back.
 
 ![the settings' second page: swing, scale and root](images/screens/trellis-bank-scale.svg)
 
-**Scale.** Page 2 of the bank's settings sets a scale and its root. Each step keeps the note you gave it, and what plays is the scale's nearest note, so you can't play a wrong note. Change the scale and the whole line follows; change it back and it's as it was. The screen shows the notes as they'll play.
+**Scale.** Page 2 of the bank's settings lets you choose a scale and root. Each step keeps the note you gave it, but plays the nearest note in the scale. Change the scale and the whole line follows; change it back and the line returns as it was. The screen shows the notes as they'll play.
 
-**Following another track.** Set `follow` (page 2) to another bank, and the track is transposed by the last note that bank's melodic track played, counted from the `root` on setup's page 6 (C4 to start), as it would be by notes from a keyboard. With a bass line on bank A playing C4, F4 and G4, a track on bank C that follows A plays its pattern as written, then up five semitones, then up seven: one line steers the other. On a step they share, the follower takes the note the leader plays on it. A track can't follow itself, and following a bank with no melodic track does nothing.
+**Following another track.** Set `follow` on page 2 to another bank, and the track transposes according to the last note that bank's melodic track played. The transpose is measured from the `root` on setup's page 6 (C4 by default), just as it is for notes from a keyboard.
+
+For example, if a bass line on bank A plays C4, F4 and G4, a track on bank C following A plays its pattern as written, then five semitones up, then seven. On a shared step, the follower takes the note the leader plays on that step. A track can't follow itself, and following a bank with no melodic track does nothing.
 
 #### A drums track
 
 ![a drums track: eight lanes of hits, the lane picked inverted](images/screens/trellis-drums.svg)
 
-A drums track has eight lanes, one per drum sound. To start with they're kick, snare, closed and open hat, clap, low and high tom, and crash (General MIDI's notes), all on the track's channel.
+A drums track has eight lanes, one for each sound. By default these are kick, snare, closed and open hat, clap, low and high tom, and crash (General MIDI notes), all on the track's channel.
 
-The screen shows every lane at once, sixteen steps across (32 on a longer track), with a block for each hit, taller the louder it is. The lane you've picked is inverted, the step playing flips down the grid, and a line underneath marks the eight steps the keys are showing.
+The screen shows every lane at once, sixteen steps across (32 on a longer track). Each hit has a block; taller blocks are louder. The selected lane is inverted, the playing step moves down the grid, and a line underneath marks the eight steps shown on the keys.
 
-**Programming a beat.** Turn **E2** to pick a lane; then the slot keys turn its steps on and off, and the encoders set each hit's velocity (layer `vel`) or chance (`prob`), picked with **E3**. A step you turn off keeps its velocity for when it comes back. K2 and K3 turn the pages. Each hit lasts half a step.
+**Programming a beat.** Turn **E2** to pick a lane. The slot keys turn its steps on and off, and the encoders set each hit's velocity (`vel` layer), chance (`prob`) or ratchet (`ratch`). Choose the layer with **E3**. The `ratch` layer draws a tick for each hit in a ratchet. A step you turn off keeps its velocity for when you turn it back on. K2 and K3 turn the pages. Each hit lasts half a step.
 
 ![a drums track's lane: its note and channel](images/screens/trellis-bank-lanes.svg)
 
-**Changing the kit.** Page 2 of the bank's settings sets each lane's note and channel, as well as the track's swing. Pick the lane with E2; its note shows as a number and a name (`36 C2`), and its channel as `trk` while it uses the track's. On the play screen, the top line shows the lane picked and its note (`L1 36`).
+**Changing the kit.** On page 2 of the bank's settings, you can change each lane's note and channel, as well as the track's swing. Pick a lane with E2. Its note appears as a number and name (`36 C2`), and its channel appears as `trk` while it uses the track's channel. On the play screen, the top line shows the selected lane and its note (`L1 36`).
 
 #### Swing, chance and randomise
 
-**Swing** gives a track a shuffle by delaying every second step (2, 4, 6…). At 50% the steps are straight; at 67% each even step arrives a third of a step late, the classic triplet shuffle; 75% is the most it goes. The delay moves in whole clock pulses (24 a beat), so on 1/16 steps it changes in jumps of about 8%: small changes to the setting may sound the same.
+**Swing** gives a track a shuffle by delaying every second step (2, 4, 6…). At 50% the steps are straight; at 67% each even step arrives a third of a step late, giving a classic triplet shuffle. The maximum is 75%. The delay moves in whole clock pulses (24 per beat), so on 1/16 steps it changes in jumps of about 8%: small adjustments may sound the same.
 
 **Chance** is set per step on the `prob` layer (see A melodic track), so a track can play a little differently each time round.
 
-**Conditions.** Turn a step's chance past 100% and it becomes a condition instead: the step plays on certain passes of the track. `1:2` plays on the first pass of every two, `2:2` on the second, and so on up to `8:8`: `1:4`, say, plays once every four times round. After them come `1st`, the first pass only (an intro), and `!1st`, every pass but the first. On the `prob` layer a condition draws as a stack of boxes with its pass filled: `1:4` is four boxes, the bottom one filled. Passes count from the start (K14), so `1:2` always plays the first time round; a pattern switched in starts counting again. On a drums track each hit has its own, set on the lane picked like its chance.
+**Conditions.** Turn a step's chance past 100% to choose a condition instead. The step then plays on certain passes of the track: `1:2` on the first of every two passes, `2:2` on the second, and so on up to `8:8`. For example, `1:4` plays once every four passes. After those come `1st` (first pass only, useful for an intro) and `!1st` (every pass except the first).
+
+On the `prob` layer, a condition appears as a stack of boxes with its pass filled: `1:4` has four boxes, with the bottom one filled. Passes count from the start (K14), so `1:2` always plays the first time round. A pattern switched in starts counting again. On a drums track, each hit has its own condition, set on the selected lane just like its chance.
 
 ![randomise's settings over the track's steps](images/screens/trellis-bank-random.svg)
 
-**Randomise** lets trellis write a pattern for you, or vary the one you have. Open the bank's settings and hold shift: K3 randomises the track and K2 clears it. On a drums track both work on the lane picked only.
+**Randomise** lets trellis write a pattern for you or vary an existing one. Open the bank's settings and hold shift: K3 randomises the track and K2 clears it. On a drums track, both affect only the selected lane.
 
-Page 3 of the settings chooses what randomise changes. It also shows the track's steps as a strip along the bottom, with the playing step underlined, so you see the result each time you press; the top line says how many steps came out on (`9 on`).
+Page 3 of the settings chooses what randomise changes. It shows the track's steps as a strip along the bottom, with the playing step underlined, so you can see each result. The top line says how many steps are on, for example `9 on`.
 
 | what     | randomise changes                                                      |
 | -------- | ---------------------------------------------------------------------- |
@@ -405,11 +442,11 @@ Page 3 of the settings chooses what randomise changes. It also shows the track's
 | `gate`   | melodic: how long the notes last                                       |
 | `chance` | each step's odds of playing (25, 50, 75 or 100%)                       |
 
-`chance` sets how many steps each press touches: at 100% every step is rewritten, at 20% about one in five. `dens` sets how busy the result is: the odds that a rewritten step comes out on.
+`chance` sets how many steps each press affects: at 100% every step is rewritten; at 20%, about one in five. `dens` controls how busy the result is: the odds that a rewritten step comes out on.
 
-New notes come from the track's scale, starting at its root in octave 3 and going up to `range` semitones above it (page 4). `leap` limits how far each new note can jump from the one before, counted in notes of the scale: 1 or 2 give lines that walk up and down, `any` lets them jump anywhere.
+New notes come from the track's scale, starting at its root in octave 3 and going up to `range` semitones above it (page 4). `leap` limits how far each new note can jump from the previous one, counted in notes of the scale. Use 1 or 2 for lines that walk up and down, or `any` to let them jump anywhere.
 
-Clear turns every step off but keeps its note and velocity, so a step you turn back on comes back as it was.
+Clear turns every step off but keeps its note and velocity, so you can bring a step back as it was.
 
 > **Tip:** set `chance` low, 20% or so, and randomise again and again: the line changes a few steps at a time instead of starting over.
 
@@ -417,44 +454,45 @@ Clear turns every step off but keeps its note and velocity, so a step you turn b
 
 ![a drums lane as a Euclidean rhythm: 5 hits over 16 steps](images/screens/trellis-bank-euclid.svg)
 
-A Euclidean rhythm spreads a number of hits as evenly as possible over the track's steps. Many traditional rhythms come out this way: 3 hits over 8 steps is the tresillo (x..x..x.), 5 over 16 a bossa nova feel, 4 over 16 four on the floor.
+A Euclidean rhythm spreads hits as evenly as possible over the track's steps. Many familiar rhythms emerge this way: 3 hits over 8 steps gives the tresillo (x..x..x.), 5 over 16 has a bossa nova feel, and 4 over 16 gives four on the floor.
 
-You'll find it on page 5 of a melodic track's settings, or page 4 of a drums track's. `hits` sets how many hits there are, and `rotate` shifts the whole pattern later by that many steps, so the hits land elsewhere in the bar. The steps are rewritten as you turn either one, and the strip below shows the result. Steps you change by hand afterwards stay as you set them, until you turn `hits` or `rotate` again.
+Find it on page 5 of a melodic track's settings, or page 4 of a drums track's settings. `hits` sets the number of hits; `rotate` shifts the whole pattern later by that many steps. The steps are rewritten as you turn either setting, and the strip below shows the result. Any steps you change by hand afterwards stay as you set them until you turn `hits` or `rotate` again.
 
-On a drums track each lane has a rhythm of its own. Pick the lane with E3 on the same page (or E2 on the play screen) and build the beat lane by lane: say a kick of 4, a snare of 2 rotated by 4, and hats of 7. On a melodic track the rhythm only turns steps on and off; their notes stay. The rhythms are saved with the preset.
+On a drums track, each lane has its own rhythm. Pick the lane with E3 on the same page (or E2 on the play screen) and build a beat lane by lane: try a kick of 4, a snare of 2 rotated by 4, and hats of 7. On a melodic track, the rhythm only turns steps on and off; their notes stay. The rhythms are saved with the preset.
 
 #### Recording from a keyboard
 
 You can play a melody or a beat into a track from a MIDI keyboard or pads connected to USB or TRS MIDI in, on any channel.
 
-Press **K16** on a track's play screen to arm it; it lights red. Press it again to disarm. (In a slots bank, K16 is still freeze.) While armed, you hear what you play on the track's channel, already on its scale and transposed, just as the track will play it.
+Press **K16** on a track's play screen to arm recording; it lights red. Press it again to disarm. In a slots bank, K16 still controls freeze. While the track is armed, you hear what you play on its channel, with its scale and transpose applied, just as the track will play it.
 
 How the notes go in depends on whether the clock is running:
 
-- **Clock stopped: step by step.** Each note goes into the step marked by a line above the columns (the top line shows `rec 3`), with the velocity you played, and the mark moves on when you let go. Shift + K16 leaves a rest; a slot key moves the mark to its step. The pages follow the mark. If you play a chord, the last note held is kept, since a track plays one note at a time.
-- **Clock playing: live.** Each note lands on the nearest step (the next one if you play after half a step), and how long you hold the key sets its gate.
+- **Clock stopped: step by step.** Each note goes into the step marked by a line above the columns (the top line shows, for example, `rec 3`), with the velocity you played. The mark moves on when you release the note, and the pages follow it. Shift + K16 leaves a rest; a slot key moves the mark to that step. If you play a chord, the last note held is kept, since a track plays one note at a time.
+- **Clock playing: live.** Each note lands on the nearest step (the next one if you play after half a step). How long you hold the key sets its gate.
 
 ![the settings' last page: rec on replace, and where the notes go](images/screens/trellis-bank-rec.svg)
 
 When recording live, the `rec` setting (the last page of the bank's settings) decides what happens to the notes already there:
 
 - `dub` (overdub) keeps them and adds what you play.
-- `repl` (replace) clears each step as the track reaches it during the first pass after you arm, unless you play into it. After that pass it carries on as `dub`, so you can keep adding. The top line shows `repl` during the pass, then `dub`. To replace again, disarm and arm again. On a drums track only the lane you're playing is cleared.
+- `repl` (replace) clears each step as the track reaches it during the first pass after you arm, unless you play into it. After that, it switches to `dub` so you can keep adding. The top line shows `repl` during the pass, then `dub`. To replace again, disarm and rearm. On a drums track, only the lane you're playing is cleared.
+- `punch` (punch in) works like `repl`, but waits for you to start. The armed track plays untouched (the top line says `punch`) until your first note; the replacement pass starts there. You can arm it a bar early and come in when you're ready.
 
-On a drums track, each note goes to the lane with the same note number (the kit's notes are on settings page 2), and that lane becomes the one shown. A note that no lane uses is only echoed.
+On a drums track, each note goes to the lane with the matching note number (the kit's notes are on settings page 2). That lane becomes the one shown. A note that no lane uses is only echoed.
 
 #### Patterns
 
-Each track holds eight patterns, P1 to P8: a verse and a chorus, a beat and its fill, or eight variations to move between as you play. A pattern is the track's steps and its length; everything else (channel, scale, swing, the kit, mute and level) belongs to the track and stays the same whichever pattern plays.
+Each track holds eight patterns, P1 to P8. Use them for a verse and chorus, a beat and its fill, or variations to switch between as you play. A pattern contains the track's steps and length. Everything else—channel, scale, swing, kit, mute and level—belongs to the track and stays the same whichever pattern plays.
 
 The top left of a track's play screen shows the pattern you're on (`P1 seq C`). Hold shift and turn **E3** to change it:
 
-- **Clock stopped:** it changes straight away. A pattern you haven't used yet starts with every step off and the length of the one you left, and the top right says `P3 new`.
-- **Clock playing:** the next pattern waits for the next bar line, then starts from its step 1, so the change always lands on the beat. While it waits, the top left shows both (`P1>3`). Turn back to the one playing to call it off. If you stop the clock first, the pattern you queued is the one you'll find.
+- **Clock stopped:** the pattern changes straight away. A pattern you haven't used starts with every step off and takes the length of the one you left. The top right says, for example, `P3 new`.
+- **Clock playing:** the next pattern waits for the next bar line, then starts from step 1, so the change lands on the beat. While it waits, the top left shows both patterns (`P1>3`). Turn back to the playing pattern to cancel. If you stop the clock first, the queued pattern is the one you'll find.
 
-Whatever you do on the play screen, in the settings or with randomise, record and clear, works on the pattern you're on.
+Edits on the play screen and in the settings, as well as randomise, record and clear, all work on the current pattern.
 
-**Copying a pattern.** To start a new pattern from one you have, go to it and press shift + K2 (the top right says `copy P1`). Turn to another pattern with shift + E3, then press shift + K3 to paste (`paste P2`). Pasting on another bank still copies the whole bank as before: the track with its settings and all eight patterns.
+**Copying a pattern.** To start a new pattern from an existing one, go to it and press shift + K2 (the top right says `copy P1`). Change patterns with shift + E3, then press shift + K3 to paste (`paste P2`). Pasting on another bank still copies the whole bank as before: the track, its settings and all eight patterns.
 
 All of a track's patterns are saved with the preset, along with the one that's playing.
 
@@ -462,47 +500,49 @@ All of a track's patterns are saved with the preset, along with the one that's p
 
 ![the performance page: a cell per bank, B's beat at 80%, D muted](images/screens/trellis-perf.svg)
 
-The performance page lets you play the whole preset from one screen. Shift + K13 opens it, and the same again (or K1) goes back. The eight slot keys become the eight banks, A to H, in the same order as the cells on the screen.
+The performance page lets you play the whole preset from one screen. Open it with shift + K13; press the same combination again, or K1, to go back. The eight slot keys now represent banks A to H, in the same order as the cells on screen.
 
-- **A track's key** mutes it and brings it back. A muted track keeps running silently, so it comes back in time. Its cell is filled while it plays and reads `muted` when it doesn't; its key glows in the bank's colour, dim when muted.
-- **A track's encoder** (the one above its key) sets its level, 0–100%, which scales its velocities; the bar in its cell shows it.
-- **A slots bank's key** stops all the LFOs and motions in that bank at once, or starts them all again. Its cell shows `mod on` or `mod off` (nothing, if the bank has neither).
+- **A track's key** mutes it or brings it back. A muted track keeps running silently, so it returns in time. Its cell is filled while it plays and reads `muted` when it doesn't; its key glows in the bank's colour and dims when muted.
+- **A track's encoder** (above its key) sets its level from 0–100%, scaling its velocities. The bar in its cell shows the level.
+- **A slots bank's key** mutes it too. Its LFOs and motions keep running silently, so they return in time, but their movements aren't sent until the bank is unmuted. You can still play it by hand: turning an encoder or pressing a key sends as usual. Its cell shows `moving` or `still` while it plays (nothing if the bank has neither), and `muted` when muted.
 
-**Switching together.** Hold shift and press several keys: they blink, and nothing changes until you let go of shift, when they all switch at once. Drop the drums and bring in the bass on the same beat.
+**Muting from the play screen.** Push E1 while holding shift to mute or unmute the current bank, whether it's a track or a slots bank, without leaving it. The top line says `muted` while it's muted.
+
+**Switching together.** Hold shift and press several keys. They blink, but nothing changes until you release shift; then they all switch at once. You can drop the drums and bring in the bass on the same beat.
 
 Mutes and levels are saved with the preset. The clock keys, freeze and the presets work as they do everywhere else.
 
-K2 moves through the page's three layers: the mix you've just read about, scenes, and assign.
+K2 moves through the page's three layers: the mix described above, scenes and assign.
 
 #### Scenes
 
 ![the scenes layer: S1 playing, with D muted; S2 with everything on](images/screens/trellis-perf-scenes.svg)
 
-A scene is a snapshot of every track: which pattern each one plays (see Patterns) and whether it's muted. Store a verse in one scene, a chorus in another and a breakdown in a third, and you can move through a whole song from the slot keys. There are 16 scenes, eight at a time on the keys.
+A scene is a snapshot of every track's pattern (see Patterns) and every bank's mute. Store a verse in one scene, a chorus in another and a breakdown in a third, then move through your song with the slot keys. There are 16 scenes, with eight on the keys at a time.
 
-Press K2 once on the performance page for the scenes layer. The slot keys are now scenes S1 to S8; turn **E1** for S9 to S16 (the top left says `scene 1/2` or `scene 2/2`), and the keys and cells follow:
+Press K2 once on the performance page to reach the scenes layer. The slot keys now represent S1 to S8. Turn **E1** for S9 to S16; the top left says `scene 1/2` or `scene 2/2`, and the keys and cells change with it:
 
-- **Storing a scene.** Set each track up as you want it (its pattern with shift + E3 on its play screen, its mute on the mix layer), then hold shift and press a scene's key. The top right says `S1 set`.
-- **Playing a scene.** Press its key. With the clock stopped, every track changes at once. While it plays, the scene waits for the next bar line, its key and cell blinking, then every track changes together, each pattern from its step 1. Press it again before the bar to call it off.
+- **Storing a scene.** Set up each track as you want it: choose its pattern with shift + E3 on its play screen, and its mute on the mix layer. Then hold shift and press a scene's key. The top right says, for example, `S1 set`.
+- **Playing a scene.** Press its key. With the clock stopped, every track changes at once. While it's playing, the scene waits for the next bar line, with its key and cell blinking. Then every track changes together, each pattern starting from step 1. Press the key again before the bar to cancel.
 
-Each cell shows the scene's number and, under it, one character per bank, A to H: the pattern that bank plays, `m` if it's muted, and a dot if the bank isn't a track. The scene you played or stored last is filled, and its key is bright; stored scenes glow dim, empty ones stay dark and show a dash.
+Each cell shows the scene number and, below it, one character per bank from A to H: the pattern that bank plays, `m` if it's muted (including a slots bank), or a dot if it isn't a track. The scene you last played or stored is filled, and its key is bright. Stored scenes glow dim; empty ones stay dark and show a dash.
 
-A scene doesn't change levels, slots banks or anything else; banks that weren't tracks when you stored it are left as they are. Scenes are saved with the preset.
+A scene doesn't change levels or other settings. A bank that wasn't a track when you stored the scene keeps its pattern and takes only its mute. Scenes are saved with the preset.
 
 #### The song
 
 ![the song page: S1 for 4 bars, S2 for 2, S1 again, the third playing](images/screens/trellis-perf-song.svg)
 
-The song plays your scenes in order, each for as many bars as you give it, and starts over at the end. Build a song, turn it on, press K14 and your arrangement plays by itself.
+The song plays your scenes in order, each for as many bars as you choose, then starts over. Build a song, turn it on and press K14 to play the arrangement.
 
 On the scenes layer, press **K3** to open the song page; K1 takes you back to the scenes.
 
-- **Adding a scene.** Press a scene's key: it goes into the song after the line the cursor is on, and the cursor moves to it. The keys are the scenes of the page last shown on the scenes layer (S9 to S16 if you turned E1 there); E2 reaches any of the 16. A new entry lasts as long as the one before it (4 bars for the first).
-- **Changing an entry.** **E1** moves the cursor, **E2** changes the entry's scene and **E3** its length in bars (1–99). An entry whose scene is empty shows a `?` and changes nothing when its turn comes.
-- **Deleting.** **K2** removes the entry under the cursor.
-- **On and off.** **K3** turns the song on or off. The top right says `off`, or `on`; while it plays, it shows the entry and its bar (`3: 2/4`, entry 3, bar 2 of 4), and a `>` marks the entry playing.
+- **Adding a scene.** Press a scene's key to add it after the line under the cursor; the cursor moves to the new entry. The keys represent the page last shown on the scenes layer (S9 to S16 if you turned E1 there); E2 can reach any of the 16. A new entry lasts as long as the one before it, or 4 bars for the first.
+- **Changing an entry.** **E1** moves the cursor, **E2** changes the scene and **E3** changes its length in bars (1–99). An entry with an empty scene shows a `?` and changes nothing when its turn comes.
+- **Deleting.** Press **K2** to remove the entry under the cursor.
+- **On and off.** **K3** turns the song on or off. The top right says `off` or `on`; while it plays, it shows the entry and bar (`3: 2/4` means entry 3, bar 2 of 4). A `>` marks the playing entry.
 
-While the song is on, it follows the clock: K14 starts it from the top, shift + K14 goes back to the top, and following a DAW it picks up from the song position the DAW sends. Turn it on while the clock runs and it joins in at the next bar line, at the entry that bar falls in. You can still press a scene's key to jump to it; the song carries on counting and moves to its next entry when that one's turn comes.
+While the song is on, it follows the clock. K14 starts it from the top, and shift + K14 returns it to the top. When following a DAW, it picks up from the song position the DAW sends. If you turn the song on while the clock runs, it joins at the next bar line, at the entry containing that bar. You can still press a scene's key to jump to it; the song keeps counting and moves to its next entry when that one's turn comes.
 
 The song is saved with the preset, along with whether it's on.
 
@@ -510,11 +550,11 @@ The song is saved with the preset, along with whether it's on.
 
 ![the assign layer: four slots picked from bank A](images/screens/trellis-perf-assign.svg)
 
-K2 again, from scenes, opens the assign layer (and once more goes back to the mix). Here you build a bank of favourites: eight slots picked from any banks, played with the slot encoders and keys like any other bank.
+Press K2 again from scenes to open the assign layer; press it once more to return to the mix. Here you can build a bank of favourites: eight slots picked from any banks and played with the slot encoders and keys like any other bank.
 
-To fill a position, push its encoder, then choose the bank with E1 (or none) and the slot with E2. The top line shows what the position holds (`B2 res`: bank B, slot 2, named res). Each column shows the slot's name, or where it comes from (`B2`) if it has none; an empty position shows a dash and does nothing.
+To fill a position, push its encoder, then choose the bank with E1 (or none) and the slot with E2. The top line shows what's assigned: `B2 res`, for example, means bank B, slot 2, named res. Each column shows the slot's name, or its source (`B2`) if unnamed. An empty position shows a dash and does nothing.
 
-These are the real slots, not copies: turning one here moves it in its own bank too, and its LFO or motion keeps running as usual. The picks are saved with the preset.
+These are the real slots, not copies. Turning one here moves it in its own bank too, and its LFO or motion keeps running as usual. Your selections are saved with the preset.
 
 ## The clock
 
@@ -522,24 +562,37 @@ These are the real slots, not copies: turning one here moves it in its own bank 
 
 ![setup: bpm, clock and send](images/screens/trellis-setup.svg)
 
-Shift + K15 opens setup, which holds the settings that belong to achene rather than to a preset: the clock, the sync jacks, MIDI thru, the arpeggiator, the keys (what notes coming in do) and the screensaver, on seven pages. K3 and K2 move between the pages, and K1 leaves. Setup's settings are kept on their own, apart from the presets, and saved two seconds after you stop changing them. greenhouse can edit them too: in its file list, `trellis.cfg`'s **···** menu has **edit settings**, and what you save there trellis uses at once.
+Shift + K15 opens setup. Its seven pages hold settings for achene rather than for a preset: the clock, sync jacks, MIDI thru, arpeggiator, incoming notes (the keys), screensaver and what moves while the clock is stopped. Use K2 and K3 to move between pages and K1 to leave.
+
+Setup settings are stored separately from presets and saved two seconds after you stop changing them. You can edit them in greenhouse too: in the file list, open the **···** menu for `trellis.cfg` and choose **edit settings**. trellis uses what you save there at once.
 
 The first page is the clock:
 
 | setting | does                                                                                                            |
 | ------- | --------------------------------------------------------------------------------------------------------------- |
 | bpm     | the tempo, 40–300                                                                                               |
-| clock   | `int`: trellis keeps time itself; `ext`: it follows a clock coming in                                           |
-| send    | the internal clock sends MIDI start, clock and stop on USB and TRS                                              |
+| clock   | `int`: trellis keeps time itself; `ext`: it follows a clock coming in; `usb`, `trs`, `sync`: only from there    |
+| send    | where the internal clock sends MIDI start, clock and stop: `off`, `all` (USB and TRS), `usb` or `trs`           |
 | beats   | beats in a bar, 2–12 (4 to start): K14's flash on the first beat, synced LFOs' bars and track lengths follow it |
 
-**The internal clock.** K14 starts and stops it, and K13 taps the tempo (from your last four taps). Shift + K14, while it plays, starts again from the top: synced LFOs and tracks go back to their beginning, and a MIDI start goes out so anything trellis clocks starts over too. Sync out pulses along with the clock trellis sends (see achene's manual, _Clock sync_).
+**The internal clock.** achene's firmware keeps time, so the clock stays steady even when trellis is busy loading a preset or displaying a screen full of LFOs. K14 starts and stops it; use K13 to tap the tempo, which is calculated from your last four taps. Each tap briefly shows the tempo in the middle of the screen.
 
-**Following an external clock.** With `clock` on `ext`, trellis follows the MIDI clock coming in on USB, TRS MIDI in or the sync jack, start and stop included. The tempo shows with an inverted **E** next to it; when no clock is arriving, the E is outlined and blinks.
+While the clock plays, shift + K14 starts again from the top. Synced LFOs and tracks return to their beginning, and a MIDI start goes out so anything trellis clocks starts over too. Sync out pulses with the clock trellis sends (see achene's manual, _Clock sync_).
 
-trellis plays while the clock comes in (a clock with no start, as from the sync jack, plays as soon as it arrives) and stops at a MIDI stop or when the clock stops coming. It then keeps the last tempo it had, and synced LFOs run on at it until the next start puts them back on the beat.
+**Following an external clock.** With `clock` set to `ext`, trellis follows MIDI clock coming in on USB, TRS MIDI in or the sync jack, including start and stop. If two clocks arrive at once—for example, a DAW on USB and a cable in sync in—choose `usb`, `trs` or `sync` to follow one and ignore the other. An inverted **E** appears next to the tempo; when no clock is arriving, the E is outlined and blinks.
 
-K14 and K13 do nothing while following, except shift + K14, which makes the next clock that comes in step 1: handy with a sync in that never sends a start. And if you start your DAW in the middle of a song, trellis follows it there: the song position the DAW sends places the tracks and synced LFOs where they'd be had they played from the top.
+trellis plays while the clock arrives. A clock without a start message, such as one from the sync jack, plays as soon as it arrives. trellis stops on a MIDI stop or when the clock stops coming. It keeps the last tempo, and synced LFOs continue at that tempo until the next start puts them back on the beat—or wait, if `stop` is set to `wait`.
+
+K14 and K13 do nothing while following an external clock, except for shift + K14, which makes the next incoming clock step 1. This is handy with a sync input that never sends a start. If you start your DAW in the middle of a song, trellis follows it there: the song position from the DAW places tracks and synced LFOs where they'd be if they had played from the top.
+
+#### When the clock stops
+
+On setup page 7, `stop` (E2) controls what happens to things that move by themselves while the clock is stopped:
+
+- `go on` (the default): LFOs, motions and the arpeggiator carry on, at the tempo where they follow it. This is useful for shaping a sound: you can hear the LFO while you tweak without pressing play.
+- `wait`: they wait where they are, and nothing goes out until the clock plays again. You can stop to talk or change a cable without the synth changing; a stopped DAW transport receives no CCs, so armed automation isn't written over. The arp's note ends at the stop. When play starts, synced LFOs start from the beat and free ones continue from where they waited.
+
+Either way, what you play yourself always goes out: encoder turns, key presses and a CC key's glide. The line under the boxes tells you which setting is active: `LFOs, motions, arp go on` or `LFOs, motions and arp wait`.
 
 #### The sync jacks
 
@@ -549,14 +602,14 @@ K14 and K13 do nothing while following, except shift + K14, which makes the next
 | ------- | -------------------------------------------------------------------------------------------------------------- |
 | out     | how many pulses sync out sends per quarter note: 1, 2, 3, 4, 6, 8, 12 or 24                                    |
 | width   | how long each pulse lasts, 1–100 ms                                                                            |
-| follow  | which clock sync out pulses with: `auto` (a clock coming in, else trellis's own), `received`, `sent`, or `off` |
+| follow  | which clock sync out pulses with: `auto` (a clock coming in, else trellis's own), `recv` (the one received), `sent`, or `off` |
 | in      | how many pulses per quarter note sync in expects                                                               |
 
 #### MIDI thru
 
 ![setup's third page: MIDI thru](images/screens/trellis-setup-thru.svg)
 
-Setup's third page passes the MIDI arriving on one port straight on to an output, alongside what trellis sends itself. Use it to let a DAW play a hardware synth through achene, or to get a keyboard on TRS into your DAW.
+On setup's third page, you can pass MIDI arriving on one port straight to an output, alongside what trellis sends. Use this to let a DAW play a hardware synth through achene, or to send a keyboard on TRS into your DAW.
 
 | setting | does                                                                       |
 | ------- | -------------------------------------------------------------------------- |
@@ -565,7 +618,7 @@ Setup's third page passes the MIDI arriving on one port straight on to an output
 | t>trs   | what comes in on TRS MIDI goes out on TRS too (achene between two devices) |
 | clock   | MIDI clock, start, stop and song position pass through as well             |
 
-The line under the boxes lists the routes that are on. A few things to watch for:
+The line under the boxes lists the active routes. A few things to watch for:
 
 - Leave `clock` off when trellis sends its own clock, or the two clocks double up.
 - The sync jack's clock is never passed on, and SysEx only passes from USB to TRS.
@@ -576,9 +629,9 @@ The line under the boxes lists the routes that are on. A few things to watch for
 
 ![setup's fourth page: the arpeggiator, holding a chord](images/screens/trellis-setup-arp.svg)
 
-The arpeggiator takes the notes you hold and plays them one after another, in time with the clock. The notes can come from a keyboard on USB or TRS MIDI in (any channel), from note keys whose `to` setting is `arp`, or from melodic tracks whose `to` setting (the last page of their settings) is `arp`. A note key with a chord adds all of the chord's notes, so a single key can give a full arpeggio.
+The arpeggiator plays the notes you hold one after another, in time with the clock. Notes can come from a keyboard on USB or TRS MIDI in (any channel), note keys with `to` set to `arp`, or melodic tracks with `to` set to `arp` on their last settings page. A note key with a chord adds every note in the chord, so one key can give you a full arpeggio.
 
-It's set up on setup's pages 4 and 5, and the line under the settings shows the notes it's holding.
+Set it up on pages 4 and 5 of setup. The line under the settings shows the notes it's holding.
 
 | setting | does                                                                                      |
 | ------- | ----------------------------------------------------------------------------------------- |
@@ -589,26 +642,27 @@ It's set up on setup's pages 4 and 5, and the line under the settings shows the 
 | gate    | how long each note lasts, 5–100% of the rate                                              |
 | latch   | keeps the notes playing after you let go (below)                                          |
 | chan    | the MIDI channel it plays on, 1–16                                                        |
+| port    | where it plays: `all` (USB and TRS), `usb` or `trs`                                       |
 
-![setup's fifth page: gate, latch and channel](images/screens/trellis-setup-arp-2.svg)
+![setup's fifth page: gate, latch, channel and port](images/screens/trellis-setup-arp-2.svg)
 
-Notes coming in play it when setup's page 6 sends them to `arp`, as it does to start (see The keys); set them to `off` there and only the note keys play it.
+Incoming notes play the arp when page 6 of setup sends them to `arp`, as it does by default (see The keys). Set them to `off` there and only the note keys play it.
 
-It always plays on the clock's grid. With the clock playing it starts on the beat; with the clock stopped it keeps running at the tempo, so you can hold a chord and hear it straight away, without pressing play. Each note keeps the velocity it was played with.
+The arp always plays on the clock's grid. With the clock playing, it starts on the beat. With the clock stopped, it keeps running at the tempo, so you can hold a chord and hear it without pressing play. If `stop` is set to `wait`, it waits for play instead. Each note keeps the velocity it was played with.
 
-**Latch.** With `latch` on, the notes keep playing after you let go. The next time you play with nothing held, they're replaced by the new ones.
+**Latch.** With `latch` on, notes keep playing after you let go. The next time you play with nothing held, the new notes replace them.
 
-**From a track.** A melodic track sent to the arp plays nothing on its own channel: each step's note goes into the arpeggiator for as long as its gate, and the arpeggiator plays it at its rate, octaves and channel. A slow track (steps of `1/4`, long gates) with `oct` at 2 or 3 turns a line of root notes into runs; two or three tracks sent to it at once build its chords. While the arpeggiator is off, the track plays out on its channel as usual. When the clock stops, the notes the tracks put in go, even with latch on.
+**From a track.** A melodic track sent to the arp plays nothing on its own channel. Each step's note goes into the arp for as long as its gate, and the arp plays it at its own rate, octaves and channel. Try a slow track (`1/4` steps and long gates) with `oct` at 2 or 3 to turn a line of root notes into runs. Send two or three tracks at once to build chords. While the arp is off, the track plays on its own channel as usual. When the clock stops, notes put in by tracks are released, even with latch on.
 
 **Toggled note keys** (mode `tog`) work like a latch of their own: each press adds the key's notes or takes them out. Toggle a few keys to build a pattern, then take them out one by one.
 
-Turning the arpeggiator off lets go of everything it holds, and the note keys go back to playing their notes (or chords) directly. A track armed for recording gets the notes coming in first; the arpeggiator only gets them when no track is armed.
+Turning the arpeggiator off releases everything it holds, and note keys go back to playing their notes or chords directly. A track armed for recording gets incoming notes first; the arp receives them only when no track is armed.
 
 ## The keys
 
 ![setup page 6: split at C4, follow below, channel 2 above](images/screens/trellis-setup-keys.svg)
 
-Setup's page 6 says what the notes coming in from a keyboard (USB or TRS, any channel) do. You can split the keyboard in two and send each side its own way:
+Page 6 of setup controls what happens to notes coming from a keyboard on USB or TRS, on any channel. You can split the keyboard in two and send each side somewhere different:
 
 | setting | does |
 | ------- | ---- |
@@ -624,19 +678,19 @@ Each side goes to one of:
 - `off`: nowhere.
 - `ch 1` to `ch 16`: straight out on that channel, so you can play a synth from the keyboard while the other side runs the arp or transposes.
 
-A track armed for recording still takes every note first, whatever this page says. A common setup: split at C3, low on `follow` to steer the bass and lead with your left hand, high on the lead synth's channel to play over them.
+A track armed for recording still takes every note first, regardless of this page. For example, split at C3, set low to `follow` to steer the bass and lead with your left hand, and set high to the lead synth's channel so you can play over them.
 
 ## The screensaver
 
 ![the screensaver: plants climbing the lattice](images/screens/trellis-saver.svg)
 
-When achene sits untouched for a while, trellis lets its screen rest with a little garden: a lattice grows up the screen as it does when trellis starts, a few plants climb it, then the lattice goes and the plants sway on their own. Some plants put out a side branch or two, some flower along the stem, and each ends in a flower, a bud or a sprig. After about half a minute a new garden starts, somewhere else on the screen and never quite the same. Moving the picture around keeps any part of the screen from staying lit for long, which is what wears an OLED out.
+When achene sits untouched for a while, trellis gives the screen a rest with a little garden. A lattice grows up the screen, as it does at start-up, and plants climb it. Then the lattice disappears and the plants sway on their own. Some have side branches or flowers along the stem; each ends in a flower, bud or sprig. About half a minute later, a new garden starts elsewhere on the screen, never quite the same. Moving the picture keeps any one part of the OLED from staying lit for too long, which wears it out.
 
-![setup page 7: the screensaver's time](images/screens/trellis-setup-saver.svg)
+![setup page 7: the screensaver's time, stop and listen](images/screens/trellis-setup-saver.svg)
 
-Setup's page 7 sets how long achene waits: `off`, or 1, 2, 5 (to start), 10 or 30 minutes without an encoder or key being touched. Notes coming in don't count, so a track you're playing from a keyboard still lets it start.
+On setup page 7, E1 sets how long achene waits: `off`, or 1, 2, 5 (the default), 10 or 30 minutes without an encoder or key being touched. Incoming notes don't count as a touch, so the screensaver can start while you play a track from a keyboard.
 
-Everything else carries on underneath: tracks play, LFOs move, the keys stay lit and the clock keeps time. The first touch only wakes the screen and does nothing else, so a key you press to wake it doesn't send its note or CC, and an encoder doesn't jump its value. Once the screen is back, play as usual.
+Everything else carries on underneath: tracks play, LFOs move, the keys stay lit and the clock keeps time. The first touch only wakes the screen. A key won't send its note or CC, and an encoder won't jump its value. Once the screen is back, play as usual.
 
 ## Presets
 
@@ -644,15 +698,17 @@ Everything else carries on underneath: tracks play, LFOs move, the keys stay lit
 
 ![presets: sixteen, the saved ones outlined](images/screens/trellis-presets.svg)
 
-K15 opens the presets, and K15 again (or K1) goes back. E1 picks one of sixteen (the saved ones are outlined), K2 loads it and K3 saves everything into it. Shift + K2 starts afresh from the defaults, and shift + K3 deletes the preset picked. The preset you loaded or saved last comes back at power-up.
+K15 opens the presets; press K15 again or K1 to go back. Turn E1 to choose one of sixteen presets (saved ones are outlined), press K2 to load it or K3 to save everything into it. Shift + K2 starts fresh from the defaults, and shift + K3 deletes the selected preset. The last preset you loaded or saved returns at power-up.
 
-Each preset is a file on achene, `pset_trellis_1.lua` and so on. **greenhouse can edit them** with the whole preset on screen: every slot's encoder and key, the tracks and their steps, the scenes and the song, and all the names. In greenhouse's file list, show the data files, open a preset's **···** menu and pick **edit preset** (greenhouse's manual, "trellis presets", has the rest). Save it as the preset trellis has loaded and achene plays it at once, in time (the screen says `loaded 3`, say); changes made on achene and not saved give way to greenhouse's. Saved as another number, it joins achene's preset list.
+Each preset is a file on achene, named `pset_trellis_1.lua` and so on. You can edit the whole preset in **greenhouse**: every slot's encoder and key, the tracks and their steps, scenes, song and names. In greenhouse's file list, show the data files, open a preset's **···** menu and choose **edit preset**. See "trellis presets" in greenhouse's manual for more.
+
+If you save over the preset trellis has loaded, achene plays it at once, in time; the screen says, for example, `loaded 3`. Unsaved changes made on achene are replaced by the greenhouse version. If you save under another number, it joins achene's preset list.
 
 > **Tip:** save a preset before trying something new; K15, K2 brings it back.
 
 #### The demos
 
-achene comes with three presets to start from, in presets 1 to 3. They go only where a preset number is free, so presets of your own always stay, and a new firmware puts back one you deleted.
+achene comes with three presets to get you started, in slots 1 to 3. They're installed only where a preset number is free, so your own presets stay untouched. A firmware update puts back any demo you've deleted.
 
 | preset | what it is |
 | ------ | ---------- |
@@ -660,18 +716,19 @@ achene comes with three presets to start from, in presets 1 to 3. They go only w
 | 2 drift | Generative, in D dorian: bells (channel 1, seven steps), a low line (2, eleven steps on quarter notes) and glass (3, triplets), with soft percussion on 10 (twelve steps), so it never quite repeats. Chances and conditions thin it out; bank A's slow LFOs move the filters, the pans and a reverb. Its scenes bring the voices in one by one. |
 | 3 controller | No sequencer: a set of layouts for playing other gear. A: a synth's sound on the encoders, and chords on the keys (C, Am, F, G, Em, Dm, G7, Cmaj7). B: volume on channels 1–8, a key to mute each. C: pan, the keys stepping left, centre, right. D: reverb and chorus sends. E: drum pads on channel 10. F: bend, pressure, the mod wheel with an LFO, expression with a motion; keys for the tempo (90, 120, down, up) and the arp. G: program changes 0–7. |
 
-Change them to suit your gear and save over them; greenhouse's editor shows each one whole.
+Change them to suit your gear and save over them. greenhouse's editor lets you see each one in full.
 
 ## MIDI in
 
-- **CCs follow.** An incoming CC moves every slot that sends that CC on that channel, in every bank. The encoder jumps to the new value without sending it back, and toggle and stepped keys follow too, so a DAW or a synth can show its state on trellis.
-- **Ext CC.** An encoder's `ext cc` (its last edit page) lets another controller play it: that CC, on any channel, moves the slot as if you turned it, and the slot sends its own CC, gliding if it has a `time`. A fader box can drive any slot this way, whatever the slot sends.
-- **Notes** go to a track armed for recording, or else where setup's page 6 sends them: the arpeggiator, the tracks that follow, nowhere, or out on a channel, each side of a split its own way (see The keys).
-- **Clock.** With `clock` on `ext`, MIDI clock, start, stop and song position drive trellis's clock.
+- **CCs follow.** An incoming CC moves every slot in every bank that sends that CC on that channel. The encoder jumps to the new value without sending it back, and toggle and stepped keys follow too. This lets a DAW or synth show its state on trellis.
+- **Ext CC.** An encoder's `ext cc` setting (on its last edit page) lets another controller play it. That CC, on any channel, moves the slot as if you turned it; the slot sends its own CC, gliding if it has a `time`. A fader box can drive any slot this way, whatever the slot sends.
+- **Notes** go first to a track armed for recording. Otherwise, page 6 of setup routes them to the arpeggiator, following tracks, nowhere, or out on a channel. Each side of a split can have its own route (see The keys).
+- **Clock.** With `clock` set to `ext`, incoming MIDI clock, start, stop and song position drive trellis's clock. With `usb`, `trs` or `sync` selected, only messages from that source do.
+- **Listening to one port.** On setup page 7, `listen` (E3) controls where notes and CCs come from. `any` accepts both USB and TRS; `usb` or `trs` accepts just that port. This is useful if a DAW echoes what trellis sends while you play a keyboard on TRS: the echo won't record or play the arp twice.
 
 ## Map
 
-Every page of trellis and the key that takes you there, with the play screen in the middle. K1 always takes you back. Each page is shown full size in its chapter, and [the cheat sheet](trellis-cheatsheet.pdf) prints this map with the quick reference, to keep beside achene.
+This map shows every page of trellis and the key that takes you there, with the play screen in the middle. K1 always takes you back. Each page appears full size in its chapter. You can also print [the cheat sheet](trellis-cheatsheet.pdf), which puts this map and the quick reference together beside your achene.
 
 <!-- wide -->
 
@@ -682,7 +739,7 @@ Every page of trellis and the key that takes you there, with the play screen in 
 | page                | E1–E4                                               | K1   | K2         | K3      | K15              | with shift (K4)                                                                 |
 | ------------------- | --------------------------------------------------- | ---- | ---------- | ------- | ---------------- | ------------------------------------------------------------------------------- |
 | play                | E1 bank; E3 / E4 the slot touched's CC / key number | edit | slot left  | slot right | presets          | K1 panic, K2/K3 copy/paste the bank, K13 performance, K15 setup, slot key: bank |
-| play, a track       | bank, transpose (drums: lane), layer, length        | edit | page back  | page on | presets          | as play; E3 pattern, E4 a bar more (repeated), K2/K3 copy/paste the pattern; encoders by an octave or 10 |
+| play, a track       | bank, transpose (drums: lane), layer, length        | edit | page back  | page on | presets          | as play; E2 rotate, E3 pattern, E4 a bar more, E4 pushed: double; K2/K3 copy/paste the pattern; encoders by an octave |
 | edit                | the settings over them                              | back | page back  | page on | key / encoder    | K1 name, K2/K3 copy/paste the slot, E1–E4 by 10, K15 the bank's settings        |
 | the bank's settings | its settings                                        | back | page back  | page on | back to the slot | K1 name the bank, K2 clear, K3 randomise                                        |
 | performance         | assign: E1 bank, E2 slot                            | back | next layer | song    |                  | mix: slot keys queue, switching on release; scenes: slot key stores             |
@@ -692,13 +749,13 @@ Every page of trellis and the key that takes you there, with the play screen in 
 
 | anywhere               | does                                    |
 | ---------------------- | --------------------------------------- |
-| K14                    | play / stop (internal clock)            |
-| shift + K14            | back to step 1                          |
-| shift + K13            | the performance page (and back)         |
-| K13                    | tap tempo                               |
+| K14 / shift + K14      | play / stop; back to step 1             |
+| K13 / shift + K13      | tap tempo; the performance page         |
 | K16, held              | freeze                                  |
 | K16, in a track        | record from a keyboard                  |
+| shift + E1 pushed      | mute the bank shown, or bring it back   |
+| E4 pushed + K2 / K3    | in a track: copy / paste the bar shown  |
 | an arp key             | the arpeggiator (or its latch) on / off |
 | a mod key              | LFO on / off; hold and turn: record     |
-| a slot key, in a track | its step on / off                       |
+| a slot key, in a track | its step on / off; held + another: copy |
 | E1 + E8, held a second | back to the launcher                    |

@@ -30,6 +30,9 @@
 #   pages     Optional. More manuals beside the main one, `;`-separated; each
 #             becomes a page under the controller's (Trellis.md ->
 #             /<slug>/trellis/), and links to it are pointed there.
+#   pdf       Optional. true = a books.mjs beside the manual says how to
+#             print it: `sync_manuals.py --pdf` builds the PDFs of its
+#             pages (tools/docs/) and the pages offer them.
 #   source    Link for "Source & hardware". Optional; leave it out while the
 #             repo is private.
 #   cta       Link label, and `url` where it goes.
@@ -58,8 +61,11 @@
   # The repo is private for now, so the manual's build section (which points
   # into it) stays off the page.
   omit: Building one
-  # trellis has a manual of its own, beside achene's: /achene/trellis/.
-  pages: Trellis.md
+  # the scripts' manuals and the developer's guide, beside achene's:
+  # /achene/trellis/, /achene/opxy/, /achene/api/
+  pages: Trellis.md; Opxy.md; API.md
+  # docs/manual/books.mjs prints them: the PDFs, from snapshots/achene/pdf/
+  pdf: true
   cta: Patch it in greenhouse
   url: https://greenhouse.vfmod.com/
 
@@ -80,6 +86,8 @@
     - USB MIDI
     - Open firmware
   src: parterre/docs/manual
+  # docs/manual/books.mjs prints it (greenhouse's manual included)
+  pdf: true
   source: https://github.com/VoltageFoundryMod/parterre
   cta: Patch it in greenhouse
   url: https://greenhouse.vfmod.com/

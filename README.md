@@ -13,12 +13,15 @@ just the Hugo binary and Python 3.
 │   ├── company.yml       Landing-page copy — edit this for company info
 │   ├── modules.yml       Module catalog — the single source of truth
 │   ├── controllers.yml   Controllers (achene, parterre): the home page's second line
+│   ├── software.yml      greenhouse: a page like a controller's, no card
+│   ├── scripts.yml       the script showcase at /scripts/
 │   ├── tools.yml         Workbench tools (greenhouse and the others)
 │   └── landings/<slug>.yml  a product's landing sections (achene, parterre, Alloy Strike…)
 ├── layouts/
 │   ├── _default/         baseof + section list templates
 │   ├── modules/single.html   the per-module manual page
-│   ├── controllers/      a controller's page, and doc.html for its extra manuals
+│   ├── controllers/      a controller's (or greenhouse's) page, and doc.html for its extra manuals
+│   ├── scripts/          the script showcase
 │   ├── partials/         head, header, footer, cards, landing.html (the sections)
 │   └── index.html        the landing page (catalog grouped by series)
 ├── static/              css, js, logos (panels + manual images are generated)
@@ -26,7 +29,8 @@ just the Hugo binary and Python 3.
 │   ├── js/panel-zoom.js  hover magnifier for the module-page panel image
 │   └── js/landing.js     the live parts of landing sections (device screen, grid)
 ├── snapshots/<slug>/    committed manuals of private products (see below)
-├── content/_index.md    home page stub
+├── content/_index.md    home page stub (content/scripts/_index.md: the showcase's)
+├── tools/docs/          the PDF builder every project's manuals share (README there)
 ├── sync_manuals.py      fetches each module's manual + images at build time
 └── Makefile             sync + serve/build helpers
 ```
@@ -103,6 +107,35 @@ module uses), with the hidden corners (radius 39 px) made transparent.
 
 `manual: ~` means a product has no manual yet (Alloy Strike, Alloy Expander):
 its page is its landing sections alone.
+
+### Software (greenhouse)
+
+`data/software.yml` lists greenhouse the same way as a controller (same
+fields, same sync), so it gets `/greenhouse/` with its manual and its extra
+pages (`/greenhouse/blocks/`, `/greenhouse/api/`), but no card in the
+controllers section; the workbench slide (`tools.yml`, `docs:`) links to it.
+
+### PDFs
+
+An entry with `pdf: true` keeps a `books.mjs` beside its manual (achene,
+parterre and greenhouse do) saying what each Markdown file becomes in
+print. `make pdf` (`sync_manuals.py --pdf`, which CI runs) builds the PDFs
+of the published pages with [`tools/docs/pdf.mjs`](tools/docs/README.md),
+the one builder every project shares, and each page offers its own. A
+private product's PDFs land in its snapshot (`snapshots/<slug>/pdf/`, with
+`books.json`): commit them to publish them, like its manual. Without
+`--pdf` the sync uses the snapshot's PDFs as they are, and public products
+get none (CI builds those).
+
+To try a branch of a project before it's merged, point the sync at its
+checkout: `CHECKOUT_achene=../achene-docs-hub make pdf`.
+
+### Scripts
+
+`/scripts/` shows `data/scripts.yml`: achene's scripts (pictured with the
+panel drawings synced from its manual) and the grid scripts, ours and
+other people's. A new one is a block there, which is also how someone
+else's gets featured.
 
 ### Landing sections
 

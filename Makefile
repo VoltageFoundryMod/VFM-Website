@@ -15,6 +15,14 @@
 sync:
 	python3 sync_manuals.py
 
+# the same, and the PDFs of the manuals that have a books.mjs (achene,
+# parterre, greenhouse), with tools/docs/pdf.mjs: needs Node and a Chromium
+pdf: tools/docs/node_modules
+	python3 sync_manuals.py --pdf
+
+tools/docs/node_modules:
+	npm --prefix tools/docs install --no-fund --no-audit
+
 serve: sync
 	hugo server
 
@@ -23,6 +31,6 @@ build: sync
 
 # Drop the cloned module repos and everything the sync generates.
 clean:
-	rm -rf modules content/modules static/modules static/panels public resources
+	rm -rf modules content/modules static/modules static/panels public resources tools/docs/node_modules
 
-.PHONY: sync serve build clean
+.PHONY: sync pdf serve build clean

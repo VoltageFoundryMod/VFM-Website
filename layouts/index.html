@@ -208,6 +208,7 @@ make upload
               <div class="hero-actions">
                 <a class="btn btn-primary" href="{{ $t.url }}" target="_blank" rel="noopener">{{ $t.cta | default
                   (printf "Open %s" $t.name) }}</a>
+                {{ with $t.docs }}<a class="btn btn-ghost" href="{{ . | relURL }}">The manual</a>{{ end }}
               </div>
             </div>
             <div class="tool-card">

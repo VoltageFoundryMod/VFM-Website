@@ -1,0 +1,740 @@
+/* The printed manuals of the Voltage Foundry Modular projects (pdf.mjs).
+   The house colours are achene's logo's: the night plum behind the seed,
+   the pappus' cream, the seed's amber and its brown line; a project's
+   books.mjs may set its own (`colours`). A full-bleed cover, a contents
+   page with leaders, sober capital headings, screens beside their
+   parameters, callouts. */
+
+:root {
+  --plum: #4a2a50;
+  --night: #140c18;
+  --cream: #f3ecd8;
+  --amber: #ffb347;
+  --seed: #b5651d;
+  --ink: #1d1420;
+  --muted: #6b5f6e;
+  --rule: #ddd5df;
+  --wash: #f6f2ea;
+}
+
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm;
+  @bottom-left {
+    font:
+      7.5pt "JetBrains Mono",
+      monospace;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  @bottom-right {
+    content: counter(page);
+    font:
+      700 8pt "JetBrains Mono",
+      monospace;
+    color: var(--plum);
+  }
+}
+@page cover {
+  margin: 0;
+  @bottom-left {
+    content: none;
+  }
+  @bottom-right {
+    content: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  font:
+    10pt/1.5 "Atkinson Hyperlegible",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* headings: capitals, a plum rule under each chapter */
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 17pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--plum);
+  margin: 9mm 0 4mm;
+  padding-bottom: 2mm;
+  border-bottom: 1.5pt solid var(--plum);
+  break-after: avoid;
+  string-set: chapter content(text);
+}
+h3 {
+  font-size: 11.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 7mm 0 2mm;
+  break-after: avoid;
+}
+h4 {
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 5mm 0 1.5mm;
+  break-after: avoid;
+}
+h5 {
+  font-size: 9.5pt;
+  font-weight: 700;
+  margin: 4mm 0 1mm;
+  color: var(--plum);
+  break-after: avoid;
+}
+p {
+  margin: 0 0 2.6mm;
+  orphans: 3;
+  widows: 3;
+}
+ul,
+ol {
+  margin: 0 0 3mm;
+  padding-left: 5mm;
+}
+li {
+  margin-bottom: 0.8mm;
+}
+li::marker {
+  color: var(--seed);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a[href^="http"] {
+  color: var(--plum);
+  border-bottom: 0.5pt solid var(--rule);
+}
+strong {
+  font-weight: 700;
+}
+hr {
+  border: 0;
+  border-top: 0.75pt solid var(--rule);
+  margin: 5mm 0;
+}
+
+code {
+  font:
+    8.5pt "JetBrains Mono",
+    monospace;
+  background: var(--wash);
+  padding: 0.2mm 0.9mm;
+  border-radius: 0.8mm;
+}
+pre {
+  background: var(--wash);
+  border-left: 1.5pt solid var(--amber);
+  padding: 3mm 4mm;
+  border-radius: 0 1.5mm 1.5mm 0;
+  break-inside: avoid;
+  white-space: pre-wrap;
+}
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 8.3pt;
+  line-height: 1.45;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+p > img:only-child {
+  margin: 2mm auto 3mm;
+  max-height: 95mm;
+  border-radius: 1.5mm;
+}
+/* the drawings (panel.mjs): as wide as the page, so their labels and notes can be read */
+p > img[src$=".svg"] {
+  width: 88%;
+  max-height: none;
+}
+
+/* a table may split across pages (its header row repeats); its rows don't */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1mm 0 4mm;
+  font-size: 9pt;
+}
+table.short {
+  break-inside: avoid;
+}
+td a {
+  overflow-wrap: anywhere;
+}
+thead {
+  display: table-header-group;
+}
+tr {
+  break-inside: avoid;
+}
+th,
+td {
+  border-bottom: 0.6pt solid var(--rule);
+  padding: 1.3mm 2mm;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  font:
+    700 7.5pt "JetBrains Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--plum);
+  border-bottom: 1pt solid var(--plum);
+}
+/* a table's first column names things: a control, a part */
+td:first-child {
+  font-weight: 700;
+  min-width: 24mm;
+}
+th:empty {
+  padding: 0;
+}
+
+/* an included manual (greenhouse's) is a book of its own: a new page */
+.included + h2,
+.included + .keep {
+  break-before: page;
+}
+.included + h2,
+.included + .keep > h2:first-child {
+  margin-top: 0;
+}
+
+/* a heading and what follows it stay together (pdf.mjs wraps them) */
+.keep {
+  break-inside: avoid;
+}
+/* <!-- pagebreak --> in the Markdown */
+.pagebreak {
+  break-before: page;
+  height: 0;
+}
+.pagebreak + h2,
+.pagebreak + .keep > h2:first-child {
+  margin-top: 0;
+}
+
+/* ── the cover: a botanical plate ────────────────────────────────────── */
+.cover {
+  page: cover;
+  position: relative;
+  overflow: hidden;
+  width: 210mm;
+  height: 297mm;
+  padding: 0 22mm 16mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    radial-gradient(
+      ellipse at 70% 30%,
+      rgba(255, 255, 255, 0.55),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 10% 100%,
+      rgba(181, 101, 29, 0.1),
+      transparent 55%
+    ),
+    var(--cream);
+  color: var(--ink);
+  break-after: page;
+}
+.cover .plate {
+  position: absolute;
+  top: -8mm;
+  right: -14mm;
+  width: 150mm;
+  transform: rotate(14deg);
+  transform-origin: 50% 40%;
+}
+.cover .plate svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cover .caption {
+  position: absolute;
+  top: 192mm;
+  right: 22mm;
+  max-width: 50mm;
+  text-align: right;
+  margin: 0;
+  font:
+    italic 300 9pt "Fraunces",
+    Georgia,
+    serif;
+  color: var(--muted);
+}
+/* a book whose drawing stands upright (trellis): the caption goes top left,
+   clear of the drawing's foot */
+.cover.upright .plate {
+  right: 4mm;
+}
+.cover.upright .caption {
+  top: 34mm;
+  right: auto;
+  left: 22mm;
+  text-align: left;
+}
+/* a book whose cover is a picture (a logo) rather than a drawing: it stands
+   straight in the middle of the page's top, the caption under it */
+.cover.badge .plate {
+  top: 40mm;
+  right: auto;
+  left: 50%;
+  width: 90mm;
+  transform: translateX(-50%);
+}
+.cover.badge .plate img {
+  width: 100% !important;
+  display: block;
+}
+.cover.badge .caption {
+  top: 136mm;
+  right: auto;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  text-align: center;
+}
+/* a long title (a guide's, not a product name) is set smaller, and the
+   caption moves to the top left, out of its way */
+.cover.long .caption {
+  top: 34mm;
+  right: auto;
+  left: 22mm;
+  text-align: left;
+}
+.cover.long h1 {
+  font-size: 46pt;
+}
+.cover .words {
+  position: relative;
+  margin-bottom: 14mm;
+}
+.cover h1 {
+  font:
+    300 64pt/1 "Fraunces",
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  margin: 0 0 6mm;
+  color: var(--plum);
+}
+.cover .kind {
+  font:
+    700 9.5pt "JetBrains Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--seed);
+  margin: 0 0 3mm;
+}
+.cover .tagline {
+  font:
+    italic 300 15pt/1.35 "Fraunces",
+    Georgia,
+    serif;
+  color: var(--plum);
+  margin: 0 0 4mm;
+}
+.cover .subtitle {
+  font:
+    300 12pt/1.5 "Fraunces",
+    Georgia,
+    serif;
+  max-width: 108mm;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* ── the foreword: a letter, on a page of its own ───────────────────────── */
+.foreword {
+  break-before: page;
+  break-after: page;
+  padding-left: 28mm;
+}
+.foreword .sprig {
+  width: 16mm;
+  height: 26mm;
+  overflow: hidden;
+  margin: 6mm 0 2mm -2mm;
+}
+.foreword .sprig svg {
+  width: 16mm;
+  height: auto;
+  display: block;
+  transform: rotate(14deg);
+}
+.foreword h2 {
+  font:
+    italic 300 22pt/1.2 "Fraunces",
+    Georgia,
+    serif;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--plum);
+  border: 0;
+  margin: 0 0 6mm;
+  padding: 0;
+}
+.foreword p,
+.foreword li {
+  font:
+    300 10.5pt/1.62 "Fraunces",
+    Georgia,
+    serif;
+}
+.foreword .dropcap {
+  float: left;
+  font:
+    400 34pt/0.9 "Fraunces",
+    Georgia,
+    serif;
+  color: var(--plum);
+  padding: 1.2mm 2mm 0 0;
+}
+.foreword ul {
+  padding-left: 4mm;
+}
+.foreword li {
+  margin-bottom: 1.6mm;
+}
+.foreword li::marker {
+  content: "· ";
+  color: var(--seed);
+}
+.foreword .signoff {
+  display: grid;
+  grid-template-columns: 1fr 46mm;
+  gap: 8mm;
+  align-items: end;
+  margin-top: 8mm;
+}
+.foreword .signoff p {
+  margin: 0;
+  font-style: italic;
+  color: var(--ink);
+}
+.foreword .signoff img {
+  width: 46mm !important;
+  max-height: none;
+  margin: 0;
+  border-radius: 1.5mm;
+  filter: url(#plate);
+}
+
+/* ── the back cover: the cover's paper, the panel, the line ───────────────── */
+@page backcover {
+  margin: 0;
+  @bottom-left {
+    content: none;
+  }
+  @bottom-right {
+    content: none;
+  }
+}
+@page :blank {
+  @bottom-left {
+    content: none;
+  }
+  @bottom-right {
+    content: none;
+  }
+}
+.backcover {
+  page: backcover;
+  break-before: left;
+  width: 210mm;
+  height: 297mm;
+  padding: 0 30mm 16mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 30% 30%,
+      rgba(255, 255, 255, 0.55),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 90% 100%,
+      rgba(181, 101, 29, 0.1),
+      transparent 55%
+    ),
+    var(--cream);
+  position: relative;
+}
+.backcover img {
+  width: 120mm;
+  margin: 0 0 14mm;
+}
+.backcover .tagline {
+  font:
+    italic 300 20pt/1.3 "Fraunces",
+    Georgia,
+    serif;
+  color: var(--plum);
+  margin: 0 0 4mm;
+}
+.backcover .what {
+  font:
+    700 8pt "JetBrains Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--seed);
+  margin: 0;
+}
+.backcover footer {
+  position: absolute;
+  left: 22mm;
+  right: 22mm;
+  bottom: 16mm;
+  display: flex;
+  justify-content: space-between;
+  font:
+    7.5pt "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-top: 0.5pt solid var(--rule);
+  padding-top: 3mm;
+}
+
+/* ── contents ─────────────────────────────────────────────────────────── */
+.toc {
+  page: toc;
+  break-after: page;
+}
+.toc-title {
+  font:
+    700 17pt "Space Grotesk",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--plum);
+  margin: 0 0 4mm;
+  padding-bottom: 2mm;
+  border-bottom: 1.5pt solid var(--plum);
+}
+.toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc li {
+  margin: 0;
+}
+.toc li.h2 {
+  margin-top: 3.2mm;
+  font:
+    700 10pt "Space Grotesk",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.toc li.h3 {
+  font-size: 9.5pt;
+  padding-left: 6mm;
+  margin-top: 1mm;
+}
+.toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+}
+.toc a .t {
+  flex: none;
+  max-width: 85%;
+}
+.toc a::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  border-bottom: 1pt dotted var(--muted);
+  transform: translateY(-0.8mm);
+}
+.toc a::after {
+  content: target-counter(attr(href), page);
+  order: 2;
+  font:
+    700 9pt "JetBrains Mono",
+    monospace;
+  color: var(--plum);
+}
+
+/* ── callouts ─────────────────────────────────────────────────────────── */
+blockquote {
+  margin: 0 0 3mm;
+  padding: 0 0 0 4mm;
+  border-left: 1.5pt solid var(--rule);
+  color: var(--muted);
+}
+.callout {
+  break-inside: avoid;
+  color: var(--ink);
+  background: var(--wash);
+  border-left: 0;
+  border-radius: 1.5mm;
+  padding: 3mm 4mm 3mm 13mm;
+  position: relative;
+}
+.callout p:last-child {
+  margin-bottom: 0;
+}
+.callout::before {
+  position: absolute;
+  left: 3.5mm;
+  top: 2.6mm;
+  width: 6mm;
+  height: 6mm;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    700 9pt "Space Grotesk",
+    sans-serif;
+}
+.callout-note::before,
+.callout-tip::before {
+  content: "i";
+  background: var(--plum);
+  color: var(--cream);
+}
+.callout-warning {
+  background: #fff1dd;
+}
+.callout-warning::before {
+  content: "!";
+  background: var(--amber);
+  color: var(--night);
+}
+.callout-status {
+  background: var(--plum);
+  color: var(--cream);
+}
+.callout-status::before {
+  content: "◆";
+  color: var(--amber);
+  font-size: 8pt;
+}
+.callout-status a,
+.callout-status code {
+  color: var(--cream);
+  background: none;
+}
+
+/* ── screens and cards ────────────────────────────────────────────────── */
+img.screen {
+  image-rendering: pixelated;
+  background: #000;
+  padding: 3.5mm;
+  border-radius: 2mm;
+  box-shadow: inset 0 0 0 0.8mm #2a2a2a;
+  width: 100%;
+  max-height: none;
+  margin: 0;
+}
+p > img.screen:only-child {
+  width: 70mm;
+  margin: 2mm auto 3mm;
+}
+.card {
+  display: grid;
+  grid-template-columns: 74mm 1fr;
+  gap: 6mm;
+  align-items: start;
+  margin: 3mm 0 6mm;
+  break-inside: avoid;
+}
+.card .pic p {
+  margin: 0;
+}
+.card .pic img {
+  margin: 0;
+}
+.card .text h4 {
+  margin-top: 0;
+}
+
+/* "<!-- wide -->": a big picture (trellis's map) on a page of its own,
+   turned a quarter so it reads with the book turned: Paged.js prints
+   every page at the first size, so a landscape page isn't possible */
+.wide {
+  break-before: page;
+  break-after: page;
+  position: relative;
+  height: 250mm;
+}
+.wide p {
+  margin: 0;
+}
+.wide p > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 248mm;
+  max-width: none;
+  max-height: none;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+/* a cheat sheet (a book marked `sheet` in pdf.mjs): landscape (its @page is
+   set there), no cover or contents, its h1 a title line, smaller type */
+body.sheet {
+  font-size: 8.5pt;
+}
+body.sheet h1 {
+  display: none; /* the map carries the title; the h1 stays for the outline */
+}
+body.sheet th,
+body.sheet td {
+  padding: 0.45mm 1.6mm;
+}
+body.sheet h2,
+body.sheet h3 {
+  font-size: 9.5pt;
+  margin: 2mm 0 1mm;
+}
+body.sheet table {
+  font-size: 7.4pt;
+  margin: 0.5mm 0 2mm;
+}
+body.sheet img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}

@@ -1,0 +1,56 @@
+{{/* The script showcase, /scripts/: data/scripts.yml, grouped by device. */}}
+{{ define "main" }}
+{{ $all := where hugo.Data.scripts "draft" "ne" true }}
+<section class="catalog scripts">
+  <div class="wrap">
+    <p class="crumbs"><a href="{{ site.Home.RelPermalink }}">&larr; Home</a></p>
+    <header class="section-head">
+      <h2>Scripts</h2>
+      <p>Lua scripts that run on the device itself, written with monome's iii. Upload them with
+        <a href="{{ `greenhouse/` | relURL }}">greenhouse</a>, in the browser, and they play your gear with no
+        computer attached.</p>
+    </header>
+
+    {{ range $group := slice
+      (dict "device" "achene" "title" "For achene" "intro" "These come with achene and greenhouse keeps them up to date; their manuals have a picture of every page." "link" "achene/")
+      (dict "device" "grid" "title" "For grids" "intro" "For 16×8 iii grids: parterre's, or monome's own with iii. The first ones are ours; the rest are other people's, with their own pages." "link" "parterre/") }}
+    {{ $list := where $all "device" $group.device }}
+    {{ with $list }}
+    <div class="scripts-group">
+      <h3 class="scripts-title"><a href="{{ $group.link | relURL }}">{{ $group.title }}</a></h3>
+      <p class="scripts-intro">{{ $group.intro }}</p>
+      <div class="script-grid">
+        {{ range . }}
+        <article class="script-card{{ if .image }} has-image{{ end }}">
+          {{ with .image }}<div class="script-pic"><img loading="lazy" src="{{ . | relURL }}" alt=""></div>{{ end }}
+          <div class="script-body">
+            <div class="card-head">
+              <h4>{{ .name }}</h4>
+              <div class="card-chips">{{ if .included }}<span class="chip chip-hp">Comes with it</span>{{ end }}</div>
+            </div>
+            <p class="script-author">by {{ .author }}</p>
+            <p class="card-tagline">{{ .tagline }}</p>
+            {{ with .body }}<p class="script-text">{{ . }}</p>{{ end }}
+            <div class="card-tags">{{ range .tags }}<span class="tag">{{ . }}</span>{{ end }}</div>
+            <div class="script-links">
+              {{ with .manual }}<a href="{{ . }}">The manual &rarr;</a>{{ end }}
+              {{ with .source }}<a href="{{ . }}" target="_blank" rel="noopener">Get it &rarr;</a>{{ end }}
+            </div>
+          </div>
+        </article>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+    {{ end }}
+
+    <div class="scripts-share">
+      <h3>Wrote one?</h3>
+      <p>Tell us about it and we'll add it here: open an issue or a pull request adding it to
+        <a href="https://github.com/VoltageFoundryMod/VFM-Website/blob/main/data/scripts.yml" target="_blank" rel="noopener">data/scripts.yml</a>.
+        To write one: <a href="{{ `achene/api/` | relURL }}">Writing scripts for achene</a>, and
+        <a href="{{ `greenhouse/api/` | relURL }}">the Lua API of every iii device</a>.</p>
+    </div>
+  </div>
+</section>
+{{ end }}

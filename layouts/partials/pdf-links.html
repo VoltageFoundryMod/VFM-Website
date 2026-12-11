@@ -1,0 +1,12 @@
+{{/* A page's printed versions (front matter `pdfs:`, written by
+     sync_manuals.py --pdf from the project's books.mjs): one link each. */}}
+{{ with .Params.pdfs }}
+<div class="pdf-links">
+  {{ range . }}
+  <a class="pdf-link" href="{{ .file | relURL }}" download>
+    <span class="pdf-badge" aria-hidden="true">PDF</span>
+    <span class="pdf-kind">{{ .kind }}</span>
+  </a>
+  {{ end }}
+</div>
+{{ end }}

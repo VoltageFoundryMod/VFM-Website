@@ -1,0 +1,11 @@
+{
+  "name": "vfm-docs",
+  "private": true,
+  "description": "Builds the printed manuals of the Voltage Foundry Modular projects from their Markdown",
+  "type": "module",
+  "dependencies": {
+    "marked": "18.2.0",
+    "pagedjs": "0.4.3",
+    "playwright-core": "1.65.0"
+  }
+}

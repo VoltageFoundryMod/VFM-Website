@@ -51,6 +51,23 @@ Three more per-entry fields shape a page:
     manual: ~           no manual yet: the page is its landing sections alone
     omit: A; B          manual sections (by heading text) left off the page
 
+Software (greenhouse) is synced like a controller, from data/software.yml:
+a page at the site root with its manual and extra pages, but no card in the
+controllers section.
+
+PDFs. An entry with `pdf: true` keeps a books.mjs beside its manual, which
+says what each Markdown file becomes in print; tools/docs/pdf.mjs (the
+shared builder, Node and a Chromium) makes them. With `--pdf` the sync
+builds the PDFs of the published pages (the manual, `pages:`, and books
+that name one of them with `page:`) into the page bundle, and the pages
+link them. A private product's PDFs go into its snapshot
+(snapshots/<slug>/pdf/, with books.json) when its checkout is here, and are
+published from there otherwise; without `--pdf` the snapshot's are used as
+they are. CI runs `--pdf`.
+
+CHECKOUT_<repo>=path reads a repo from another checkout than ../<repo>
+(a worktree on a branch, say: CHECKOUT_achene=../achene-docs-hub).
+
 No third-party dependencies: it extracts only the handful of scalar fields it
 needs from modules.yml, so CI needs nothing but a stock Python 3 and git. All
 the display metadata (tags, tagline, series, …) is read straight from the same
@@ -71,6 +88,10 @@ SITE = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(SITE, "data", "modules.yml")
 # Controllers (achene, parterre): the same sync, a page at the site root.
 CONTROLLERS_FILE = os.path.join(SITE, "data", "controllers.yml")
+# Software (greenhouse): synced like a controller, a page at the site root.
+SOFTWARE_FILE = os.path.join(SITE, "data", "software.yml")
+# The shared PDF builder (tools/docs/pdf.mjs; `npm --prefix tools/docs install`).
+PDF_TOOL = os.path.join(SITE, "tools", "docs", "pdf.mjs")
 CLONE_DIR = os.path.join(SITE, "modules")  # gitignored; see .gitignore
 # Committed copies of private products' manuals (see the docstring).
 SNAPSHOT_DIR = os.path.join(SITE, "snapshots")
@@ -85,7 +106,7 @@ DEFAULT_PANEL = "images/Front.png"
 # Scalar fields the sync needs from each module block in modules.yml.
 FIELDS = (
     "slug", "name", "src", "manual", "images", "panel",
-    "draft", "org", "private", "image", "omit", "pages",
+    "draft", "org", "private", "image", "omit", "pages", "pdf",
 )
 
 
@@ -146,13 +167,18 @@ def is_ancestor(parent: str, child: str) -> bool:
 class Module:
     """One entry from modules.yml, with the convention already applied."""
 
-    def __init__(self, entry: dict[str, str | None], controller: bool = False) -> None:
+    def __init__(self, entry: dict[str, str | None], controller: bool = False,
+                 software: bool = False) -> None:
         self.slug = entry.get("slug")
         self.name = entry.get("name") or self.slug
         self.draft = (entry.get("draft") or "").lower() == "true"
         # A controller's page is /<slug>/ with its images beside it in the
         # page bundle; a module's is /modules/<slug>/ with a catalog panel.
-        self.controller = controller
+        self.controller = controller or software
+        # Software (greenhouse): a controller's page, from data/software.yml.
+        self.software = software
+        # A books.mjs beside the manual: its PDFs are built and offered.
+        self.pdf = (entry.get("pdf") or "").lower() == "true"
         # Repos outside the VoltageFoundryMod org name their owner.
         self.org = entry.get("org") or GITHUB_ORG
         # Not public yet: a local checkout or the committed snapshot.
@@ -208,6 +234,11 @@ class Module:
         manual_dir = posixpath.dirname(self.rel(self.manual)) if self.manual else ""
         if manual_dir and not any(is_ancestor(manual_dir, d) for d in dirs):
             dirs.add(manual_dir)
+        # printing reads books.mjs and what it points at beside the manual's
+        # folder (docs/brand/, say): its parent comes too
+        if self.pdf and manual_dir:
+            dirs = {d for d in dirs if not is_ancestor(posixpath.dirname(manual_dir), d)}
+            dirs.add(posixpath.dirname(manual_dir) or manual_dir)
         return sorted(dirs)
 
 
@@ -224,6 +255,13 @@ def repo_root(repo: str, mods: list[Module]) -> str | None:
     None for a private repo with no local checkout: it can't be cloned (CI),
     so its pages come from their committed snapshots.
     """
+    override = os.environ.get(f"CHECKOUT_{repo}")
+    if override:
+        path = os.path.abspath(override)
+        if not os.path.exists(os.path.join(path, ".git")):
+            die(f"CHECKOUT_{repo}={override}: not a checkout")
+        print(f"== {repo}: using {override} (CHECKOUT_{repo})")
+        return path
     sibling = os.path.join(SIBLING_DIR, repo)
     if os.path.isdir(os.path.join(sibling, ".git")):
         print(f"== {repo}: using local checkout at ../{repo}")
@@ -277,8 +315,17 @@ def sources(m: Module, root: str | None) -> tuple[str | None, str | None, dict[s
     snap_manual = os.path.join(snap, "Manual.md")
     snap_images = os.path.join(snap, m.images.rstrip("/")) if m.images else None
     if root:
-        # Refresh the snapshot so it holds exactly what the checkout has.
-        shutil.rmtree(snap, ignore_errors=True)
+        # Refresh the snapshot so it holds exactly what the checkout has
+        # (its PDFs, pdf/, stay: only a --pdf sync remakes them).
+        if os.path.isdir(snap):
+            for name in os.listdir(snap):
+                if name == "pdf":
+                    continue
+                full = os.path.join(snap, name)
+                if os.path.isdir(full):
+                    shutil.rmtree(full)
+                else:
+                    os.remove(full)
         if m.manual:
             src = os.path.join(root, m.rel(m.manual).replace("/", os.sep))
             if not os.path.isfile(src):
@@ -357,6 +404,102 @@ def omit_section(body: str, title: str) -> str:
     return "\n".join(out)
 
 
+# ── PDFs ─────────────────────────────────────────────────────────────────────
+
+BUILD_PDF = "--pdf" in sys.argv
+
+
+def published_books(books: dict[str, dict], m: Module) -> dict[str, dict]:
+    """The books whose PDFs the site offers: the manual's, each extra page's,
+    and those that name one of those pages (`page:`)."""
+    pages = {m.manual, *m.pages} if m.manual else set(m.pages)
+    return {src: b for src, b in books.items() if src in pages or b.get("page") in pages}
+
+
+def node_json(args: list[str]) -> object:
+    import json
+    out = subprocess.run(["node", PDF_TOOL, *args], capture_output=True, text=True)
+    if out.returncode != 0:
+        die(f"pdf.mjs {' '.join(args)}: {out.stderr.strip()}")
+    return json.loads(out.stdout)
+
+
+def pdfs(m: Module, root: str | None, bundle: str) -> dict[str, list[dict[str, str]]]:
+    """Put the entry's PDFs in its page bundle; return {page source: [{file,
+    kind}]}, the links each page shows. Empty when it has none to offer."""
+    import json
+    if not m.pdf or not m.manual:
+        return {}
+    snap_pdf = os.path.join(SNAPSHOT_DIR, m.slug, "pdf")
+    books = None
+    src_dir = None
+    if root:
+        manual = os.path.join(root, m.rel(m.manual).replace("/", os.sep))
+        books_file = os.path.join(os.path.dirname(manual), "books.mjs")
+        if os.path.isfile(books_file):
+            src_dir = os.path.dirname(manual)
+    if BUILD_PDF and src_dir:
+        if not os.path.isdir(os.path.join(SITE, "tools", "docs", "node_modules")):
+            die("PDFs need the builder: npm --prefix tools/docs install")
+        books = published_books(node_json([os.path.join(src_dir, "books.mjs"), "--list"]), m)
+        out_dir = snap_pdf if m.private else bundle
+        if m.private:
+            shutil.rmtree(snap_pdf, ignore_errors=True)
+        os.makedirs(out_dir, exist_ok=True)
+        env = dict(os.environ, OUTDIR=out_dir)
+        print(f"   printing {len(books)} PDF(s)")
+        proc = subprocess.run(["node", PDF_TOOL, os.path.join(src_dir, "books.mjs"), *books], env=env)
+        if proc.returncode != 0:
+            die(f"{m.slug}: the PDFs failed")
+        if m.private:
+            with open(os.path.join(snap_pdf, "books.json"), "w", encoding="utf-8") as fh:
+                json.dump(books, fh, indent=1)
+    elif m.private and os.path.isfile(os.path.join(snap_pdf, "books.json")):
+        with open(os.path.join(snap_pdf, "books.json"), encoding="utf-8") as fh:
+            books = json.load(fh)
+    if not books:
+        return {}
+    if m.private:
+        for b in books.values():
+            f = os.path.join(snap_pdf, b["out"])
+            if os.path.isfile(f):
+                shutil.copy(f, os.path.join(bundle, b["out"]))
+    links: dict[str, list[dict[str, str]]] = {}
+    for src, b in books.items():
+        if not os.path.isfile(os.path.join(bundle, b["out"])):
+            continue
+        links.setdefault(b.get("page") or src, []).append(
+            {"file": f"/{m.slug}/{b['out']}", "kind": b["kind"]})
+    return links
+
+
+def pdf_front(links: list[dict[str, str]]) -> str:
+    """The front matter lines that list a page's PDFs."""
+    import json
+    if not links:
+        return ""
+    return "pdfs:\n" + "".join(
+        f"  - {{file: {json.dumps(l['file'])}, kind: {json.dumps(l['kind'])}}}\n" for l in links)
+
+
+def page_title(path: str, name: str) -> str:
+    """An extra page's title: its h1, else its file's name."""
+    with open(path, encoding="utf-8") as fh:
+        h1 = re.search(r"(?m)^#\s+(.+)$", fh.read())
+    return (h1.group(1).strip() if h1 else page_slug(name)).replace('"', "'")
+
+
+def docs_front(m: Module, pages: dict[str, str]) -> str:
+    """The front matter that lists a controller's extra pages, for links at
+    the top of its own."""
+    import json
+    if not pages:
+        return ""
+    return "docs:\n" + "".join(
+        f"  - {{url: {json.dumps(f'/{m.slug}/{page_slug(n)}/')}, title: {json.dumps(page_title(p, n))}}}\n"
+        for n, p in pages.items())
+
+
 def sync_controller(m: Module, root: str | None) -> None:
     """A controller's page bundle: content/<slug>/index.md (the manual, or
     nothing when there is none to sync) and its images beside it, which Hugo
@@ -365,12 +508,15 @@ def sync_controller(m: Module, root: str | None) -> None:
     os.makedirs(out_dir, exist_ok=True)
     manual, images, pages = sources(m, root)
     body = link_pages(read_manual(m, manual), list(pages), "")
+    printed = pdfs(m, root, out_dir)
+    data = "software" if m.software else "controllers"
     if images:
         shutil.copytree(images, os.path.join(out_dir, m.images.rstrip("/")))
     elif body and m.images and not m.private:
         die(f"{m.slug}: images dir not found under {root}")
     title = m.name.replace('"', "'")
-    front = f'---\ntitle: "{title}"\nslug: {m.slug}\ntype: controllers\nurl: /{m.slug}/\n---\n\n'
+    front = (f'---\ntitle: "{title}"\nslug: {m.slug}\ntype: controllers\ndata: {data}\n'
+             f'url: /{m.slug}/\n{pdf_front(printed.get(m.manual, []))}{docs_front(m, pages)}---\n\n')
     with open(os.path.join(out_dir, "index.md"), "w", encoding="utf-8") as fh:
         fh.write(front + body)
 
@@ -388,7 +534,7 @@ def sync_controller(m: Module, root: str | None) -> None:
         ptitle = (h1.group(1).strip() if h1 else page_slug(name)).replace('"', "'")
         sub = page_slug(name)
         front = (f'---\ntitle: "{ptitle}"\nslug: {m.slug}\ntype: controllers\nlayout: doc\n'
-                 f'url: /{m.slug}/{sub}/\n---\n\n')
+                 f'data: {data}\nurl: /{m.slug}/{sub}/\n{pdf_front(printed.get(name, []))}---\n\n')
         page_dir = os.path.join(SITE, "content", f"{m.slug}.{sub}")
         os.makedirs(page_dir, exist_ok=True)
         with open(os.path.join(page_dir, "index.md"), "w", encoding="utf-8") as fh:
@@ -437,6 +583,8 @@ def main() -> None:
     modules = [Module(e) for e in parse_modules(DATA_FILE)]
     if os.path.isfile(CONTROLLERS_FILE):
         modules += [Module(e, controller=True) for e in parse_modules(CONTROLLERS_FILE)]
+    if os.path.isfile(SOFTWARE_FILE):
+        modules += [Module(e, software=True) for e in parse_modules(SOFTWARE_FILE)]
     live = [m for m in modules if not m.draft]
     for m in modules:
         if m.draft:

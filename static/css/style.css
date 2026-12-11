@@ -874,6 +874,128 @@ section > .wrap {
   flex-wrap: wrap;
 }
 
+/* The script showcase (/scripts/, layouts/scripts/list.html) */
+.scripts-group {
+  margin: 34px 0 10px;
+}
+.scripts-title {
+  font-size: 1.35rem;
+  margin: 0 0 6px;
+}
+.scripts-title a {
+  color: var(--text);
+}
+.scripts-intro {
+  color: var(--muted);
+  margin: 0 0 18px;
+  max-width: 760px;
+}
+.script-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+.script-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.script-pic {
+  background: #f6f2ea;
+  padding: 14px;
+}
+.script-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.script-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.script-body h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.script-author {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.85rem;
+}
+.script-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.script-links {
+  margin-top: auto;
+  display: flex;
+  gap: 16px;
+  font-size: 0.92rem;
+}
+.scripts-share {
+  margin: 40px 0 10px;
+  padding: 20px 22px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+.scripts-share h3 {
+  margin: 0 0 6px;
+}
+.scripts-share p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* A controller's other pages, under its buttons */
+.doc-links {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* A page's PDFs (partials/pdf-links.html) */
+.pdf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+.module-manual + .pdf-links,
+.controller > .wrap > .pdf-links {
+  margin: 0 0 22px;
+}
+.pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.pdf-link:hover {
+  border-color: var(--molten);
+  text-decoration: none;
+}
+.pdf-badge {
+  font: 700 0.68rem var(--mono);
+  letter-spacing: 0.06em;
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: #1a0e06;
+  background: var(--molten-2);
+}
+
 /* Rendered manual content */
 .module-manual {
   max-width: 820px;

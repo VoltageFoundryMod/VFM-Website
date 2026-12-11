@@ -12,5 +12,11 @@
 /content/modules/
 # Controllers' page bundles (content/<slug>/, from data/controllers.yml).
 /content/*/
+# ...but the scripts showcase's page is written here (data/scripts.yml).
+!/content/scripts/
 /static/panels/
 /static/modules/
+
+# The PDF builder's packages and its scratch page (tools/docs/)
+/tools/docs/node_modules/
+/tools/docs/.print.html

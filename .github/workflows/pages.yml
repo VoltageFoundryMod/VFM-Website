@@ -49,10 +49,20 @@ jobs:
         with:
           fetch-depth: 1
 
-      # Clones every repo named by data/modules.yml (shallow + sparse) and
-      # copies the manuals, images and panels into the site.
+      # The PDF builder (tools/docs/pdf.mjs): Node, and the runner's Chrome.
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install the PDF builder
+        run: npm ci --prefix tools/docs --no-fund --no-audit
+
+      # Clones every repo named by data/modules.yml, controllers.yml and
+      # software.yml (shallow + sparse), copies the manuals, images and
+      # panels into the site, and prints the PDFs of those with a books.mjs
+      # (a private one's come from its snapshot).
       - name: Fetch and sync module manuals
-        run: python3 sync_manuals.py
+        run: python3 sync_manuals.py --pdf
 
       - name: Configure Pages
         id: pages

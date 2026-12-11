@@ -1,0 +1,178 @@
+# ── Scripts ──────────────────────────────────────────────────────────────────
+# The showcase at /scripts/: Lua scripts for the iii devices (achene, and grids
+# running parterre or monome's own iii), ours and other people's. Adding one is
+# a block here: that's also how a new script gets featured (a pull request
+# on this repo, or ask us). No code changes needed.
+#
+# Fields
+#   name      The script's name.
+#   device    achene, or grid (a 16×8 iii grid: parterre, monome's grids).
+#   author    Who wrote it.
+#   tagline   One line: what it is.
+#   body      A short paragraph: what it does for you. Optional.
+#   image     A picture of it running, a site path (/achene/images/... are
+#             synced from achene's manual). Optional.
+#   manual    Where its manual is (a page here, or the author's). Optional.
+#   source    Where to get it (its repo or file). Optional: achene's own come
+#             with the device, and greenhouse updates them.
+#   included  true = it comes with the device.
+#   tags      Short facts.
+#   draft     Optional. true = hide it.
+
+# ── achene ───────────────────────────────────────────────────────────────────
+
+- name: trellis
+  device: achene
+  author: Voltage Foundry Modular
+  tagline: Eight banks of encoder-and-key slots, LFOs, motions and a step sequencer, set up on the device.
+  body: >-
+    Each bank gives you eight encoders and the keys under them, sending the CCs, notes or program
+    changes you choose. Add LFOs and recorded motions, keep presets, and turn any bank into a step
+    sequencer for a melody or eight lanes of drums, with scenes and a song mode to play it live.
+  image: /achene/images/trellis.svg
+  manual: /achene/trellis/
+  included: true
+  tags: [Controller, Sequencer, LFOs, Presets]
+
+- name: opxy
+  device: achene
+  author: Voltage Foundry Modular
+  tagline: A control surface for the teenage engineering OP-XY, its values on the screen.
+  body: >-
+    Eight channel strips on the right-hand encoders and keys, the selected track's four knobs under
+    the screen, in the spirit of a Launch Control XL. It sends the CCs the OP-XY already listens to,
+    and shows what each one is set to.
+  image: /achene/images/opxy.svg
+  manual: /achene/opxy/
+  included: true
+  tags: [OP-XY, Mixer, Control surface]
+
+- name: generic
+  device: achene
+  author: Voltage Foundry Modular
+  tagline: A plain MIDI controller, ready to map in a DAW or on norns.
+  body: >-
+    Relative or absolute CC encoders (norns PMAP, Ableton, Bitwig and the others), with notes and CC
+    toggles on the keys. Map your gear and play.
+  image: /achene/images/generic.svg
+  manual: /achene/#generic-a-midi-controller
+  included: true
+  tags: [MIDI controller, norns PMAP, DAW]
+
+- name: launcher
+  device: achene
+  author: Voltage Foundry Modular
+  tagline: The menu of the scripts and graft patches on the device, built into the firmware.
+  image: /achene/images/launcher.svg
+  manual: /achene/#the-launcher
+  included: true
+  tags: [Built in]
+
+# ── grids ────────────────────────────────────────────────────────────────────
+
+- name: isokey
+  device: grid
+  author: glassgarden
+  tagline: An isomorphic MIDI keyboard, chromatic or in key, with diatonic chords.
+  body: >-
+    Seven rows of notes in fourths cover about four octaves. Sixteen scales, sustain, humanized
+    velocity and pitch bend; plays any MIDI synth over USB, or from parterre's TRS MIDI out.
+  manual: https://github.com/glassgarden/iii-scripts/blob/main/isokey/Readme.md
+  source: https://github.com/glassgarden/iii-scripts/tree/main/isokey
+  tags: [Keyboard, MIDI]
+
+- name: TNR-iii
+  device: grid
+  author: glassgarden
+  tagline: An 8-layer step sequencer after the Yamaha Tenori-On.
+  body: >-
+    Draw notes and they play back as MIDI, each layer on its own channel: left to right, at random,
+    or as bouncing balls that play when they hit the floor. After okyeron's TNR-p12.
+  manual: https://github.com/glassgarden/iii-scripts/blob/main/tnr/Readme.md
+  source: https://github.com/glassgarden/iii-scripts/tree/main/tnr
+  tags: [Sequencer, MIDI clock]
+
+- name: opxy (grid)
+  device: grid
+  author: glassgarden
+  tagline: Hands-on control of the teenage engineering OP-XY from a grid.
+  manual: https://github.com/glassgarden/iii-scripts/blob/main/op-xy/Readme.md
+  source: https://github.com/glassgarden/iii-scripts/tree/main/op-xy
+  tags: [OP-XY, Control surface]
+
+- name: kria iii
+  device: grid
+  author: aktsom
+  tagline: A 4-track MIDI step sequencer, after ansible's kria.
+  source: https://github.com/aktsom/kria_iii
+  tags: [Sequencer]
+
+- name: arpiii
+  device: grid
+  author: nolliegray
+  tagline: An arpeggiator and sequencer.
+  source: https://github.com/nolliegray/arpiii
+  tags: [Arpeggiator, Sequencer]
+
+- name: stepiii
+  device: grid
+  author: nolliegray
+  tagline: A performance step sequencer.
+  source: https://github.com/nolliegray/stepiii
+  tags: [Sequencer]
+
+- name: tropiii
+  device: grid
+  author: nolliegray
+  tagline: An isometric keyboard.
+  source: https://github.com/nolliegray/tropiii
+  tags: [Keyboard]
+
+- name: fell
+  device: grid
+  author: liamelliot
+  tagline: A generative sequencer of falling notes.
+  source: https://github.com/liamelliot/fell
+  tags: [Generative]
+
+- name: fugace
+  device: grid
+  author: behindkeyframes
+  tagline: A four-playhead sequencer, after Fugue Machine.
+  source: https://github.com/behindkeyframes/fugace
+  tags: [Sequencer]
+
+- name: sluiiice
+  device: grid
+  author: duncan geere
+  tagline: A waterfall, with fluid falling through walls you draw.
+  source: https://github.com/duncangeere/sluiiice
+  tags: [Generative]
+
+- name: fliiin
+  device: grid
+  author: evnoj (after tehn's flin)
+  tagline: A cyclic polyrhythm music box.
+  source: https://github.com/evnoj/fliiin
+  tags: [Polyrhythm]
+
+- name: leaveseqr
+  device: grid
+  author: jonwaterschoot
+  tagline: An ambient sequencer of falling leaves.
+  source: https://github.com/jonwaterschoot/diii-neotrellis-emulator/tree/main/scripts/leaveseqr
+  tags: [Generative, Ambient]
+
+- name: many-roads
+  device: grid
+  author: boreal ground
+  tagline: A script launcher, one key per script on the grid.
+  source: https://github.com/boreal-ground/many-roads-grid
+  tags: [Launcher]
+
+- name: meadowphysics, intervals, wake
+  device: grid
+  author: tehn (monome)
+  tagline: monome's example grid scripts.
+  source: https://codeberg.org/tehn/iii-scripts/src/branch/main/grid
+  tags: [Examples]

@@ -12,6 +12,7 @@
 #   features  Bullets in that card. Four or five reads best; more overflows
 #             the slide on narrow screens.
 #   cta       Button label. Optional, defaults to "Open <name>".
+#   docs      Its page on this site (manual, references). Optional.
 #   draft     Optional. true = hide from the site.
 
 - name: greenhouse
@@ -32,6 +33,7 @@
     - Manage device scripts, backups and firmware updates
     - Runs in Chrome, Edge or Opera, and can be installed as an app
   cta: Open greenhouse
+  docs: /greenhouse/
 
 - name: Gingerbread
   function: SVG to PCB

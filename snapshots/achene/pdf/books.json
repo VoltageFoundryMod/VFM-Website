@@ -1,0 +1,27 @@
+{
+ "Manual.md": {
+  "out": "achene-manual.pdf",
+  "kind": "Player's manual",
+  "page": null
+ },
+ "API.md": {
+  "out": "achene-scripting-guide.pdf",
+  "kind": "Script writer's guide",
+  "page": null
+ },
+ "Trellis.md": {
+  "out": "trellis-manual.pdf",
+  "kind": "Script manual",
+  "page": null
+ },
+ "Opxy.md": {
+  "out": "opxy-manual.pdf",
+  "kind": "Script manual",
+  "page": null
+ },
+ "Trellis-sheet.md": {
+  "out": "trellis-cheatsheet.pdf",
+  "kind": "trellis cheat sheet",
+  "page": "Trellis.md"
+ }
+}
