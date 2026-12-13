@@ -17,9 +17,13 @@
       </div>
     </div>
   </div>
-  {{/* every module, side by side in one rack row */}}
-  {{/* --rack-ar: the row's width over its height, so it fits the window */}}
-  <div class="rack" aria-label="The modules" style="--rack-ar: {{ $rackAR | lang.FormatNumber 3 }};">
+  {{/* every module, side by side in one rack row, 2 HP apart. --rack-ar
+       (the panels' widths over their height) and --rack-n (how many) size it
+       to fit the window when it can; js/rack.js scrolls it when it can't */}}
+  <div class="rack" aria-label="The modules" data-rack
+    style="--rack-ar: {{ $rackAR | lang.FormatNumber 3 }}; --rack-n: {{ len $all }};">
+    <button class="rack-more rack-more-left" type="button" aria-label="Scroll to the previous modules" tabindex="-1"></button>
+    <button class="rack-more rack-more-right" type="button" aria-label="Scroll to the next modules" tabindex="-1"></button>
     <div class="rack-row">
       {{ range $all }}
       {{ $cfg := partial "module-panel-config.html" . }}
@@ -32,6 +36,8 @@
     </div>
   </div>
 </section>
+
+<script src="{{ partial `asset-url.html` `js/rack.js` }}" defer></script>
 
 <section class="pillars" aria-label="What we make">
   <div class="wrap pillars-grid">

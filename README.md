@@ -29,6 +29,7 @@ just the Hugo binary and Python 3.
 ├── static/              css, js, fonts (Archivo, IBM Plex Mono: OFL), logos (panels + manual images are generated)
 │   ├── products/         committed pictures: controllers, alloy/ panels, achene/ screens
 │   ├── js/panel-zoom.js  hover magnifier for the module-page panel image
+│   ├── js/rack.js        the home page's rack row: scrolls when pointed near an end
 │   └── js/landing.js     the live parts of landing sections (device screen, grid)
 ├── snapshots/<slug>/    committed manuals of private products (see below)
 ├── content/_index.md    home page stub (and scripts/, docs/: those pages')
