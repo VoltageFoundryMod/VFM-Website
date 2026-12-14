@@ -13,7 +13,7 @@
 
     {{ range $group := slice
       (dict "device" "achene" "title" "For achene" "intro" "These come with achene and greenhouse keeps them up to date; their manuals have a picture of every page." "link" "achene/")
-      (dict "device" "grid" "title" "For grids" "intro" "For 16×8 iii grids: parterre's, or monome's own with iii. The first ones are ours; the rest are other people's, with their own pages." "link" "parterre/") }}
+      (dict "device" "grid" "title" "For grids" "intro" "For 16×8 iii grids: parterre's, or monome's own with iii. Each has its manual and the script itself in its repo." "link" "parterre/") }}
     {{ $list := where $all "device" $group.device }}
     {{ with $list }}
     <div class="scripts-group">
@@ -45,11 +45,11 @@
     {{ end }}
 
     <div class="scripts-share">
-      <h3>Wrote one?</h3>
-      <p>Tell us about it and we'll add it here: open an issue or a pull request adding it to
-        <a href="https://github.com/VoltageFoundryMod/VFM-Website/blob/main/data/scripts.yml" target="_blank" rel="noopener">data/scripts.yml</a>.
-        To write one: <a href="{{ `achene/api/` | relURL }}">Writing scripts for achene</a>, and
-        <a href="{{ `greenhouse/api/` | relURL }}">the Lua API of every iii device</a>.</p>
+      <h3>Writing your own?</h3>
+      <p>Start with <a href="{{ `achene/api/` | relURL }}">Writing scripts for achene</a> and
+        <a href="{{ `greenhouse/api/` | relURL }}">the Lua API of every iii device</a>. When it's ready, share it on
+        <a href="https://splines.cc" target="_blank" rel="noopener">splines</a>, the community's catalog of norns,
+        grid and iii scripts.</p>
     </div>
   </div>
 </section>

@@ -26,6 +26,7 @@
         <div class="actions">
           {{ with $m.editor }}<a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener">Open the Alloy Controller</a>{{ end }}
           {{ with $docs }}<a class="btn {{ if $m.editor }}btn-ghost{{ else }}btn-primary{{ end }}" href="{{ (index . 0).url | relURL }}">Read the manual</a>{{ end }}
+          {{ with $m.plugin }}<a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener">VCV Rack plugin{{ if $m.plugin_soon }} (soon){{ end }}</a>{{ end }}
           {{ if not $m.private }}<a class="btn btn-ghost" href="{{ partial `module-source-url.html` $m.src }}">Source &amp; hardware</a>{{ end }}
           {{ with $m.modulargrid }}<a class="btn btn-ghost" href="{{ . }}">ModularGrid</a>{{ end }}
         </div>

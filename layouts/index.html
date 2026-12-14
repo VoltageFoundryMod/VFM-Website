@@ -170,7 +170,9 @@
         as the hardware, coming to the VCV Library soon. Until then, grab a release and drop it into your Rack
         plugins folder<span class="tooltip"
           title="MacOS is `~/Library/Application Support/Rack2/`, Windows is `C:\Users\<username>\AppData\Local\Rack2\`, and Linux is `~/.local/share/Rack2/`">ⓘ</span>,
-        or build it from source.</p>
+        or build it from source.
+        {{ range where hugo.Data.modules "plugin" "!=" nil }}{{ .name }} has a plugin of its own, on
+        <a href="{{ relURL (printf `modules/%s/` .slug) }}">its page</a>{{ if .plugin_soon }} soon{{ end }}. {{ end }}</p>
       <pre><code>git clone {{ site.Params.module_repo }}
 cd ForgeSeries
 make vcv-install</code></pre>

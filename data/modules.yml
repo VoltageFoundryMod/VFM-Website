@@ -34,6 +34,11 @@
 #   modulargrid ModularGrid page, or ~ if not listed yet.
 #   vcv         Optional, defaults to true. false = hardware only, no VCV Rack
 #               version (analog module with nothing to emulate).
+#   plugin      Optional. Where to get the module's own VCV Rack plugin, when
+#               it isn't in the Forge Series one (its releases page). Its
+#               page offers it as a button.
+#   plugin_soon Optional. true = the plugin isn't out yet: the button says
+#               "soon". Remove it once the first release is up.
 #   status      Optional chip such as "Coming soon".
 #   private     Optional. true = the repo isn't public: no "Source" link, and
 #               the manual is published from the committed snapshot in
@@ -273,6 +278,8 @@
   series: ~
   hp: 4HP
   src: IRONMix
+  plugin: https://github.com/VoltageFoundryMod/IRONMix/releases
+  plugin_soon: true
   # This repo predates the convention: its images folder is capitalised.
   images: Images
   panel: Images/Front.png

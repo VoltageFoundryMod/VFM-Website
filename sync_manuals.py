@@ -525,6 +525,38 @@ def rebase_images(text: str, images: str | None) -> str:
     return re.sub(rf'(\]\(|src=["\'])(\./)?{re.escape(img)}/', rf"\g<1>../{img}/", text)
 
 
+def link_sources(text: str, m: "Module") -> str:
+    """A module's manual can point at files the site doesn't copy: its
+    LICENSE, a developer's guide, a picture shared by the whole repo
+    (../../images/). Those relative links go to GitHub instead: a picture to
+    its raw file, anything else to its page. The manual's own images folder
+    (copied beside the page) and links within the page stay as they are."""
+    base = posixpath.dirname(m.rel(m.manual)) if m.manual else m.sub
+    img = (m.images or "").rstrip("/")
+    repo = f"https://github.com/{m.org}/{m.repo}"
+    raw = f"https://raw.githubusercontent.com/{m.org}/{m.repo}/main"
+
+    def target(url: str, picture: bool) -> str:
+        if re.match(r"^([a-z][a-z0-9+.-]*:|#|/)", url, re.I):
+            return url
+        path, _, frag = url.partition("#")
+        local = path[2:] if path.startswith("./") else path
+        if img and (local == img or local.startswith(img + "/")):
+            return url
+        full = posixpath.normpath(posixpath.join(base, path))
+        if full.startswith(".."):
+            return url
+        if picture:
+            return f"{raw}/{full}"
+        return f"{repo}/blob/main/{full}" + (f"#{frag}" if frag else "")
+
+    text = re.sub(r"(!?)(\[[^\]]*\]\()([^)\s]+)",
+                  lambda g: g.group(1) + g.group(2) + target(g.group(3), bool(g.group(1))), text)
+    return re.sub(r"""\b(src|href)=(["'])([^"']+)\2""",
+                  lambda g: f"{g.group(1)}={g.group(2)}{target(g.group(3), g.group(1) == 'src')}{g.group(2)}",
+                  text)
+
+
 # ── a product page's summary, from its manual ───────────────────────────────
 
 def manual_sections(body: str) -> list[tuple[str, str]]:
@@ -681,7 +713,7 @@ def sync(m: Module, root: str | None) -> None:
         write_page(os.path.join(SITE, "content", "modules", f"{m.slug}.manual", "index.md"),
                    f"title: {q(m.name + ' manual')}\nslug: {m.slug}\ntype: modules\nlayout: doc\n"
                    f"url: {url}\ndoc: true\nlabel: \"Manual\"\nweight: 1\n",
-                   rebase_images(body, m.images))
+                   rebase_images(body if m.private else link_sources(body, m), m.images))
     write_page(os.path.join(out_dir, "index.md"), front)
 
     # 2. Manual images. Served from static/ at the same URL the page uses, so
