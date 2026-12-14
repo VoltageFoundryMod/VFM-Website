@@ -493,7 +493,10 @@ img {
 }
 .rack-panel:hover,
 .rack-panel:focus-visible {
-  transform: translateY(-8px);
+  /* grows into the row's padding, over its neighbours (32px above and
+     below: 1.14 of a 400px panel stays inside it) */
+  z-index: 3;
+  transform: scale(1.14);
   filter: brightness(1.06) drop-shadow(0 18px 30px rgba(0, 0, 0, 0.7));
 }
 
