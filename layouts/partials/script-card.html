@@ -1,0 +1,19 @@
+{{/* One script from data/scripts.yml as a card: its picture, name, author,
+     what it does, tags and links. Used by /scripts/ and the controllers' pages. */}}
+<article class="script-card{{ if .image }} has-image{{ end }}">
+  {{ with .image }}<div class="script-pic"><img loading="lazy" src="{{ . | relURL }}" alt=""></div>{{ end }}
+  <div class="script-body">
+    <div class="card-head">
+      <h4>{{ .name }}</h4>
+      <div class="card-chips">{{ if .included }}<span class="chip chip-hp">Comes with it</span>{{ end }}</div>
+    </div>
+    <p class="script-author">by {{ .author }}</p>
+    <p class="card-tagline">{{ .tagline }}</p>
+    {{ with .body }}<p class="script-text">{{ . }}</p>{{ end }}
+    <div class="card-tags">{{ range .tags }}<span class="tag">{{ . }}</span>{{ end }}</div>
+    <div class="script-links">
+      {{ with .manual }}<a href="{{ . }}">The manual &rarr;</a>{{ end }}
+      {{ with .source }}<a href="{{ . }}" target="_blank" rel="noopener">Get it &rarr;</a>{{ end }}
+    </div>
+  </div>
+</article>

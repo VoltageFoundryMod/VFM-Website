@@ -16,6 +16,8 @@
 #   logo      Its icon, under static/products/.
 #   image     A picture of it, under static/products/.
 #   width, height   The picture's size in pixels (no layout shift).
+#   scripts   Optional. The `device` its scripts have in scripts.yml (achene,
+#             grid): its page shows them, and links /scripts/.
 #   rack      Optional. Its panel as it sits in a Eurorack row, under
 #             static/products/, for the home page's setups (company.yml).
 #   status    A chip such as "Coming soon"; ~ for none.
@@ -50,6 +52,7 @@
   width: 720
   height: 449
   rack: achene/rack.webp
+  scripts: achene
   status: Coming soon
   size: 40HP · desk or rack
   tagline: >-
@@ -83,6 +86,7 @@
   height: 396
   status: Out now
   size: 16×8 · DIY
+  scripts: grid
   tagline: >-
     Firmware for grid controllers, built on monome's iii: it runs Lua
     scripts on the grid, or plays norns as a monome-compatible grid. Made

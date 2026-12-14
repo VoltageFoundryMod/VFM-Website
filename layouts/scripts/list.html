@@ -16,28 +16,12 @@
       (dict "device" "grid" "title" "For grids" "intro" "For 16×8 iii grids: parterre's, or monome's own with iii. Each has its manual and the script itself in its repo." "link" "parterre/") }}
     {{ $list := where $all "device" $group.device }}
     {{ with $list }}
-    <div class="scripts-group">
+    <div class="scripts-group" id="{{ $group.device }}">
       <h3 class="scripts-title"><a href="{{ $group.link | relURL }}">{{ $group.title }}</a></h3>
       <p class="scripts-intro">{{ $group.intro }}</p>
       <div class="script-grid">
         {{ range . }}
-        <article class="script-card{{ if .image }} has-image{{ end }}">
-          {{ with .image }}<div class="script-pic"><img loading="lazy" src="{{ . | relURL }}" alt=""></div>{{ end }}
-          <div class="script-body">
-            <div class="card-head">
-              <h4>{{ .name }}</h4>
-              <div class="card-chips">{{ if .included }}<span class="chip chip-hp">Comes with it</span>{{ end }}</div>
-            </div>
-            <p class="script-author">by {{ .author }}</p>
-            <p class="card-tagline">{{ .tagline }}</p>
-            {{ with .body }}<p class="script-text">{{ . }}</p>{{ end }}
-            <div class="card-tags">{{ range .tags }}<span class="tag">{{ . }}</span>{{ end }}</div>
-            <div class="script-links">
-              {{ with .manual }}<a href="{{ . }}">The manual &rarr;</a>{{ end }}
-              {{ with .source }}<a href="{{ . }}" target="_blank" rel="noopener">Get it &rarr;</a>{{ end }}
-            </div>
-          </div>
-        </article>
+        {{ partial "script-card.html" . }}
         {{ end }}
       </div>
     </div>

@@ -1183,6 +1183,20 @@ img {
 .product-docs {
   padding: 96px 0 120px;
 }
+/* a controller's scripts (layouts/controllers/single.html), above its
+   documents */
+.product-scripts {
+  padding: 96px 0 0;
+}
+.product-scripts .band-head {
+  margin-bottom: 40px;
+}
+.product-scripts-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 28px 0 0;
+}
 .product-docs .band-head {
   margin-bottom: 40px;
 }
