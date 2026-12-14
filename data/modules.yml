@@ -279,7 +279,6 @@
   hp: 4HP
   src: IRONMix
   plugin: https://github.com/VoltageFoundryMod/IRONMix/releases
-  plugin_soon: true
   # This repo predates the convention: its images folder is capitalised.
   images: Images
   panel: Images/Front.png
