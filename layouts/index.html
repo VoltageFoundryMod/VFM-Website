@@ -24,11 +24,13 @@
     style="--rack-ar: {{ $rackAR | lang.FormatNumber 3 }}; --rack-n: {{ len $all }};">
     <button class="rack-more rack-more-left" type="button" aria-label="Scroll to the previous modules" tabindex="-1"></button>
     <button class="rack-more rack-more-right" type="button" aria-label="Scroll to the next modules" tabindex="-1"></button>
+    <div class="rack-tip" aria-hidden="true"><p class="rack-tip-meta mono"></p><p class="rack-tip-name"></p><p class="rack-tip-text"></p></div>
     <div class="rack-row">
       {{ range $all }}
       {{ $cfg := partial "module-panel-config.html" . }}
-      <a class="rack-panel" href="{{ printf `modules/%s/` .slug | relURL }}" title="{{ .name }}"
-        style="--ar: {{ $cfg.Width }} / {{ $cfg.Height }};">
+      <a class="rack-panel" href="{{ printf `modules/%s/` .slug | relURL }}" aria-label="{{ .name }}"
+        data-tip-name="{{ .name }}" data-tip-meta="{{ delimit (slice .hp (.series | default `Utility`)) ` · ` }}{{ with .status }} · {{ . }}{{ end }}"
+        data-tip="{{ .tagline }}" style="--ar: {{ $cfg.Width }} / {{ $cfg.Height }};">
         <img src="{{ partial `module-panel.html` . }}" alt="{{ .name }}" width="{{ $cfg.Width }}"
           height="{{ $cfg.Height }}">
       </a>
@@ -51,56 +53,73 @@
   </div>
 </section>
 
-{{/* a small system in a second rack row (data/company.yml's `system`):
-     each entry a module's panel, or a controller's own picture */}}
-{{ $sys := slice }}
-{{ $sysAR := 0.0 }}
-{{ range $co.system }}
+{{/* small systems in a second rack row (data/company.yml's `systems`), one
+     shown at a time: js/rack.js picks one at random and rotates them. Each
+     part is a module's panel or a controller's `rack` picture. They share
+     one height, the widest setup's, so the row keeps its size. */}}
+{{ $sets := slice }}
+{{ $maxAR := 0.0 }}
+{{ range $co.systems }}
+{{ $parts := slice }}
+{{ $ar := 0.0 }}
+{{ range .parts }}
 {{ $e := . }}
 {{ with index (where hugo.Data.modules "slug" $e.slug) 0 }}
 {{ $cfg := partial "module-panel-config.html" . }}
-{{ $sys = $sys | append (dict "name" .name "role" $e.role "url" (printf "modules/%s/" .slug)
+{{ $parts = $parts | append (dict "name" .name "role" $e.role "url" (printf "modules/%s/" .slug)
   "src" (partial "module-panel.html" .) "w" $cfg.Width "h" $cfg.Height) }}
-{{ $sysAR = add $sysAR (div (float $cfg.Width) $cfg.Height) }}
+{{ $ar = add $ar (div (float $cfg.Width) $cfg.Height) }}
 {{ else }}
 {{ with index (where hugo.Data.controllers "slug" $e.slug) 0 }}
-{{ $h := 400 }}
-{{ $sys = $sys | append (dict "name" .name "role" $e.role "url" (printf "%s/" .slug)
-  "src" (printf "products/%s" $e.image | relURL) "w" (math.Round (mul $h $e.ratio)) "h" $h) }}
-{{ $sysAR = add $sysAR $e.ratio }}
+{{ $cfg := images.Config (printf "/static/products/%s" .rack) }}
+{{ $parts = $parts | append (dict "name" .name "role" $e.role "url" (printf "%s/" .slug)
+  "src" (printf "products/%s" .rack | relURL) "w" $cfg.Width "h" $cfg.Height) }}
+{{ $ar = add $ar (div (float $cfg.Width) $cfg.Height) }}
 {{ end }}
 {{ end }}
 {{ end }}
-{{ with $sys }}
-<section class="system" aria-labelledby="system-title">
-  {{ with $co.sections.system }}
+{{ $sets = $sets | append (dict "name" .name "parts" $parts) }}
+{{ if gt $ar $maxAR }}{{ $maxAR = $ar }}{{ end }}
+{{ end }}
+{{ with $sets }}
+<section class="system" aria-labelledby="system-title" data-systems>
   <div class="wrap">
+    {{ with $co.sections.system }}
     <header class="band-head">
       <p class="kicker">{{ .kicker }}</p>
       <h2 id="system-title">{{ .title }}</h2>
       {{ with .body }}<p>{{ . | markdownify }}</p>{{ end }}
     </header>
-  </div>
-  {{ end }}
-  <div class="rack rack-system" data-rack
-    style="--rack-ar: {{ $sysAR | lang.FormatNumber 3 }}; --rack-n: {{ len $sys }};">
-    <button class="rack-more rack-more-left" type="button" aria-label="Scroll left" tabindex="-1"></button>
-    <button class="rack-more rack-more-right" type="button" aria-label="Scroll right" tabindex="-1"></button>
-    <div class="rack-row">
-      {{ range $sys }}
-      <a class="rack-panel" href="{{ .url | relURL }}" title="{{ .name }}" style="--ar: {{ .w }} / {{ .h }};">
-        <img src="{{ .src }}" alt="{{ .name }}" width="{{ .w }}" height="{{ .h }}" loading="lazy">
-      </a>
+    {{ end }}
+    <div class="system-tabs" role="tablist" aria-label="Setups">
+      {{ range $i, $s := $sets }}
+      <button class="system-tab" type="button" role="tab" id="setup-tab-{{ $i }}" aria-controls="setup-{{ $i }}"
+        aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"><span class="mono">0{{ add $i 1 }}</span>{{ $s.name }}<i></i></button>
       {{ end }}
     </div>
   </div>
-  <div class="wrap">
-    <ol class="system-roles" style="--n: {{ len $sys }};">
-      {{ range $i, $m := $sys }}
-      <li><a href="{{ $m.url | relURL }}"><span class="mono">0{{ add $i 1 }}</span><strong>{{ $m.name }}</strong>{{ $m.role }}</a></li>
-      {{ end }}
-    </ol>
+  {{ range $i, $s := $sets }}
+  <div class="system-set" id="setup-{{ $i }}" role="tabpanel" aria-labelledby="setup-tab-{{ $i }}"{{ if $i }} hidden{{ end }}>
+    <div class="rack rack-system" data-rack style="--rack-ar: {{ $maxAR | lang.FormatNumber 3 }};">
+      <button class="rack-more rack-more-left" type="button" aria-label="Scroll left" tabindex="-1"></button>
+      <button class="rack-more rack-more-right" type="button" aria-label="Scroll right" tabindex="-1"></button>
+      <div class="rack-row">
+        {{ range $s.parts }}
+        <a class="rack-panel" href="{{ .url | relURL }}" title="{{ .name }}" style="--ar: {{ .w }} / {{ .h }};">
+          <img src="{{ .src }}" alt="{{ .name }}" width="{{ .w }}" height="{{ .h }}" loading="lazy">
+        </a>
+        {{ end }}
+      </div>
+    </div>
+    <div class="wrap">
+      <ol class="system-roles" style="--n: {{ len $s.parts }};">
+        {{ range $j, $m := $s.parts }}
+        <li><a href="{{ $m.url | relURL }}"><span class="mono">0{{ add $j 1 }}</span><strong>{{ $m.name }}</strong>{{ $m.role }}</a></li>
+        {{ end }}
+      </ol>
+    </div>
   </div>
+  {{ end }}
 </section>
 {{ end }}
 

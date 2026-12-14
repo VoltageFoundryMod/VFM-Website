@@ -20,10 +20,10 @@
   url: https://greenhouse.vfmod.com/
   tagline: Write code, build patches and manage your iii devices right in your browser.
   body: >-
-    Type some Lua programs and see your device respond right away. Edit scripts with useful
-    API tips close at hand, or connect blocks in graft and play your patch live.
-    You can also work with monome's grid and arc, achene and the Open Grid — all
-    in your browser, with nothing to install.
+    Type some Lua and watch your device answer right away. Edit scripts with
+    API tips close at hand, or connect blocks in graft and play your patch
+    live. It works with monome's grid and arc, achene and the Open Grid, all
+    in your browser with nothing to install.
   card: What it handles
   features:
     - Handles any iii-compatible device, including monome's grid and arc

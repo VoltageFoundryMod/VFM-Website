@@ -8,8 +8,12 @@ sections:
     eyebrow: trellis, running
     title: Everything inside.
     body: >-
-      Achene is a fully programmable performance MIDI controller. A blank slate for your needs. Use one of our provided scripts like the fully-featured trellis, one of the generic scripts or create your own. Once running, achene runs and shows its scripts right on the device and controls
-      your synths, drums, norns or Eurorack—no computer or drivers needed. Load all your scripts for different setups and performances and load them as needed with no computer.
+      achene is a programmable MIDI controller for performance, a blank
+      slate for the way you play. Start with one of the scripts it comes
+      with, like trellis, or write your own. It runs them and shows them
+      right on the device, and plays your synths, drums, norns or Eurorack
+      with no computer or drivers. Keep scripts for different setups and
+      performances on it, and switch between them whenever you like.
     # The stylized panel the card uses; its screen shows generic.lua, which the
     # trellis screens below are laid over.
     image: products/achene.webp
@@ -58,23 +62,30 @@ sections:
   - kind: features
     title: A controller you can make your own
     intro: >-
-      Twelve encoders, sixteen RGB-lit keys and a big OLED screen on a Eurorack-sized board which can be mounted in the rack or used on your desk with a desktop case.
-      What every control does is decided by a small Lua script stored on
-      achene itself. Load another and carry on playing.
+      Twelve encoders, sixteen RGB-lit keys and a big OLED screen on a
+      Eurorack-sized board, mounted in your rack or on your desk in its
+      case. A small Lua script stored on achene decides what every control
+      does. Load another and keep playing.
     items:
       - title: 12 encoders, 16 keys
         body: >-
-          All encoders and mechanical keys are configurable and placed in a way you can define their function. Use left side for navigation and right side for performance if you will. Your creativity is the limit.
+          Every encoder and mechanical key is yours to assign. Keep the left
+          side for getting around and the right for playing, or lay it out
+          your own way.
       - title: A screen you can read
         body: >-
           The 2.42" 128×64 OLED puts the useful details right in front of you:
           values, steps, waves and pages, all chosen by the script.
       - title: MIDI and clock
         body: >-
-          Plug in over class-compliant USB MIDI or TRS MIDI input and output, send or receive clock through MIDI or the sync jacks (±12 V tolerant) for full studio integration.
+          Class-compliant USB MIDI, TRS MIDI in and out, and clock over MIDI
+          or the sync jacks (±12 V tolerant), so it fits right into your
+          studio.
       - title: Scripts on the device
         body: >-
-          achene runs on monome's iii framework and runs Lua right on the device. Keep your scripts in the memory, choose one from the launcher, or set a favourite to start automatically when you power up.
+          achene runs Lua on the device with monome's iii. Keep your scripts
+          in its memory, pick one from the launcher, or set a favourite to
+          start when you power up.
       - title: Desk or rack
         body: >-
           Use it on your desk in its desktop case or mount it in a 40 HP rack

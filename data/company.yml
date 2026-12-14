@@ -8,30 +8,32 @@
 name: Voltage Foundry Modular
 short_name: VFM
 lead: >-
-  At Voltage Foundry Modular, we make music hardware for the way you like to
-  play, from Eurorack modules to MIDI controllers that work along them and your entire setup.
-  Want to try some of the modules first? Explore them in VCV Rack, which runs the same
-  firmware as the hardware, or play the controllers in greenhouse — right in your browser.
+  We make music hardware for the way you play: Eurorack modules, and MIDI
+  controllers that sit alongside them and the rest of your setup. Want to
+  try something first? The modules run their real firmware in VCV Rack, and
+  the controllers play in greenhouse, right in your browser.
 
 # The pitch shown as three feature blurbs on the home page.
 pillars:
   - title: Hardware you can build
     icon: "&#9874;" # hammer & pick
     body: >-
-      Many modules, like the Forge Series, IRONMix and parterre are open source — schematics,
-      panels and firmware are published so you can build, mod and play
-      your own.
+      The Forge Series, IRONMix and parterre are open source. Schematics,
+      panels and firmware are all published, so you can build one, change it
+      and make it your own.
   - title: Try it before you buy it
     icon: "&#9835;" # beamed note
     body: >-
-      The modules run their actual firmware in VCV Rack, with screens, encoders and jacks emulated. The controllers play in greenhouse, right in the
-      browser, with nothing to install.
+      The modules run their actual firmware in VCV Rack, screens, encoders
+      and all. The controllers play in greenhouse, in your browser, with
+      nothing to install.
   - title: Software that keeps up
     icon: "&#9881;" # gear
     body: >-
-      The Forge Series can all be used in VCV Rack as one plugin (soon on the VCV
-      Library!), the Alloy modules are edited and updated from the Alloy
-      Controller with complete control, and the controllers managed and programmed from greenhouse.
+      The Forge Series comes to VCV Rack as one plugin, soon in the VCV
+      Library. The Alloy modules are set up and updated from the Alloy
+      Controller, and the controllers are programmed and managed from
+      greenhouse.
 
 # The home page's sections, each with a small `kicker` over its `title` and
 # a short `body` (markdown) under it, in the order the page shows them.
@@ -40,51 +42,95 @@ sections:
     kicker: Controllers
     title: On your desk, in your rack.
     body: >-
-      Controllers that run their scripts right on the device, built on monome's
-      iii, so they play with no computer attached. Write scripts, wire up
-      patches and update them from greenhouse, in your browser.
+      They run their scripts on the device, built on monome's iii, so they
+      play with no computer attached. Write scripts, wire up patches and
+      update them from greenhouse, in your browser.
   modules:
     kicker: Eurorack modules
-    title: Modules that run their own firmware, in your rack and in VCV Rack.
-    body: Pick one to see what it does; its manual is a click away.
+    title: Modules with their own firmware, in your rack and in VCV Rack.
+    body: Pick one to see what it does. Its manual is one click away.
   tools:
     kicker: From the workbench
-    title: Tools built along the way.
-    body: "Free, and they run in your browser: nothing to install."
+    title: Tools we built along the way.
+    body: Free, and they run in your browser. Nothing to install.
   system:
     kicker: One system
     title: From the first note to the headphones.
     body: >-
-      The controllers, the voices, the modulation and the outputs are made to
-      work together. Here's one small rack of them.
+      Controllers, voices, modulation and outputs, made to work together.
+      Here are a few small racks to show how.
   docs:
     kicker: Documentation
     title: Every manual, guide and reference in one place.
     body: >-
-      Read them online or download them as PDF: the modules' and controllers'
-      manuals, the scripts' manuals, and the guides for writing your own
-      scripts.
+      Read them here or download the PDFs: manuals for the modules, the
+      controllers and their scripts, and guides for writing scripts of your
+      own.
 
-# The home page's second rack row (under sections.system): a small system of
-# modules and a controller, left to right, each with its `role` in it. A
-# `slug` is a module from modules.yml, whose panel it shows, or a controller
-# from controllers.yml, which needs its own `image` (under static/products/)
-# and that picture's `ratio` (width / height; 3U is 128.5 mm tall).
-system:
-  - slug: achene
-    image: achene/rack.svg
-    ratio: 1.5785
-    role: Plays it all. trellis sequences the voices over MIDI and clocks the rack.
-  - slug: alloyflux
-    role: The lead, a stereo voice with its own effects.
-  - slug: alloystrike
-    role: The drums, six parts with four outputs.
-  - slug: clockforge
-    role: Follows achene's clock and divides it into rhythms and LFOs.
-  - slug: chaosforge
-    role: Slow chaotic modulation for the voices' timbre.
-  - slug: ironmix
-    role: Mixes the stereo voices to line out and headphones.
+# The home page's second rack row (under sections.system): small systems of
+# modules and controllers, one at a time, picked at random and rotated. Each
+# has a `name` and its parts left to right, with their `role` in it. A
+# `slug` is a module from modules.yml, whose panel it shows, or a
+# controller from controllers.yml with a `rack` picture.
+systems:
+  - name: A full system from achene
+    parts:
+      - slug: achene
+        role: "Plays it all: trellis sequences chords and drum triggers, locked to Clock Forge's timing."
+      - slug: alloystrike
+        role: Lays down the drums, six voices across four outputs.
+      - slug: alloyflux
+        role: Plays the lead, with stereo width and its own effects.
+      - slug: clockforge
+        role: Sets the tempo and turns it into modulation and LFOs.
+      - slug: chaosforge
+        role: Adds slow, shifting movement that keeps the voices alive.
+      - slug: ironmix
+        role: Brings it all together for speakers or headphones.
+  - name: Generative, no computer
+    parts:
+      - slug: gravityforge
+        role: Two patterns of bouncing balls, tumbling out notes you won't see coming.
+      - slug: weaveforge
+        role: Two Turing Machines trade bits, for melodies that repeat and slowly drift.
+      - slug: noteforge
+        role: Keeps every note in key, with smooth glides between them.
+      - slug: alloycoil
+        role: A lively, string-like drone, ringing in a loop of feedback.
+      - slug: alloyflux
+        role: Rounds out the pattern with a simple, steady bass.
+      - slug: forgeview
+        role: Shows what's happening and helps keep the voices in tune.
+      - slug: ironmix
+        role: Puts both voices in your headphones.
+  - name: A tidal drone
+    parts:
+      - slug: achene
+        role: Plays the chords from trellis and shapes the whole choir over MIDI.
+      - slug: alloyfathom
+        role: Twenty-one just-tuned voices, moving through three dimensions.
+      - slug: alloyexpander
+        role: Gives Fathom more jacks to steer it with.
+      - slug: chaosforge
+        role: Slowly bends the choir's position with two evolving attractors.
+      - slug: forgeview
+        role: Draws the voices' movement as an X-Y picture.
+      - slug: ironmix
+        role: Sends the stereo choir to your speakers or headphones.
+  - name: Clocks and drums
+    parts:
+      - slug: clockforge
+        role: Sets the pace for the whole patch and spins out Euclidean rhythms.
+      - slug: forgeexp1
+        role: Four more clock outputs, to reach the rest of the rack.
+      - slug: alloystrike
+        role: Six drum sounds, each on its own trigger.
+      - slug: weaveforge
+        role: Throws in fills and variations that never settle into the same loop.
+      - slug: alloyflux
+        role: Adds a bass line with its ensemble of voices under the rhythm.
+      - slug: ironmix
+        role: Blends the drums and bass into a finished mix.
 
 # Product lines, in the order the catalog shows them. `name` matches a
 # module's `series` in modules.yml; modules with no series come last, under
@@ -94,15 +140,19 @@ series:
     id: forge-series
     blurb: >-
       Compact digital modules on one shared platform: clocks, generative
-      sequencers, chaos, a quantizer visualization, all with OLED screen and easy to use controls and navigation. Open source, with matching VCV Rack modules.
+      sequencers, chaos, a quantizer and a scope. Each has an OLED screen
+      and controls that are easy to find your way around. Open source, with
+      matching VCV Rack modules.
   - name: Alloy Series
     id: alloy-series
     blurb: >-
-      Stereo voices and drums with MIDI input, highly configurable via USB and Bluetooth MIDI and assignable controls.
-      Load and save presets, control effects and parameters, all edited from the Alloy Controller in the browser, on a phone or in your DAW with a companion app or VST3 plugin.
+      Stereo voices and drums with MIDI in and assignable controls. Load and
+      save presets and shape effects and parameters over USB or Bluetooth
+      MIDI, from the Alloy Controller in the browser, on a phone, or in your
+      DAW with the companion app or VST3 plugin.
 other:
   name: Utility Modules
   id: more-modules
-  blurb: Utilities and analog circuits that provide essential functions and complement the rest of your Eurorack setup.
+  blurb: Utilities and analog circuits that do the essential jobs and round out your Eurorack setup.
 
 author: Carlos Eduardo de Paula

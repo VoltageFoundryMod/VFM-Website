@@ -7,11 +7,12 @@ sections:
     eyebrow: iii · monome serial · USB MIDI
     title: Make music right from your grid
     body: >-
-      parterre is a firmware that lets your grid run monome's **iii** with many additions. Your Lua scripts live on the
-      grid and can play your DAW or synths without a computer. Need norns or
-      serialosc? Switch to **monome-compatible grid** mode. At startup, the grid
-      shows which mode it's in: **waves** for iii or **particles** for monome
-      serial. Try them here, or press the keys yourself.
+      parterre is firmware that runs monome's **iii** on your grid, with
+      plenty of additions. Your Lua scripts live on the grid and play your
+      DAW or synths without a computer. Need norns or serialosc? Switch to
+      **monome-compatible grid** mode. At start-up the grid shows its mode:
+      **waves** for iii, **particles** for monome serial. Try them here, or
+      press the keys yourself.
     cols: 16
     rows: 8
     modes:
@@ -26,26 +27,33 @@ sections:
     items:
       - title: Lua scripts on the grid
         body: >-
-          Run monome's iii right on the grid. Grid can play from a power
-          bank and with TRS MIDI out mod, play your gear standalone. Scripts written for monome iii grids work as they are.
+          Run monome's iii right on the grid. With a power bank and the TRS
+          MIDI out mod, it plays your gear on its own. Scripts written for
+          monome's iii grids work as they are.
       - title: Two modes in one firmware
         body: >-
           Choose iii or monome serial for norns, Max, Pure Data, SuperCollider or
           VCV Rack. Switch modes on the grid, and it remembers your choice.
       - title: greenhouse in the browser
         body: >-
-          Powerful management for your grid right in the browser. Write and run scripts in the console and editor, handle a virtual view of the grid's lights, press its keys onscreen, and manage files, backups and firmware updates.
+          Manage your grid from the browser. Write and run scripts in the
+          console and editor, watch a virtual view of the grid's lights,
+          press its keys on screen, and handle files, backups and firmware
+          updates.
       - title: graft, control without code
         body: >-
-          Connect buttons, faders, a step sequencer, a keyboard or ripples into each other to send MIDI notes, CCs or clock, then play. All without writing code.
+          Connect buttons, faders, a step sequencer, a keyboard or ripples
+          to send MIDI notes, CCs or clock, then play. No code needed.
       - title: Faster Lua
         body: >-
-          Lua runs from RAM, making scripts about 1.8× faster and MIDI-heavy
-          scripts about 40% cheaper. Larger scripts can load from cached bytecode allowing for more complex setups.
+          Lua runs from RAM, so scripts run about 1.8× faster and MIDI-heavy
+          ones cost about 40% less. Bigger scripts can load from cached
+          bytecode, leaving room for more complex setups.
       - title: A watchdog
         body: >-
-          Protection for your grid. If a script hangs, it restarts after 8 seconds. If it keeps crashing,
-          parterre skips the start-up script so you can fix things in greenhouse.
+          If a script hangs, the grid restarts after 8 seconds. If it keeps
+          crashing, parterre skips the start-up script so you can fix things
+          in greenhouse.
 
   - kind: split
     eyebrow: greenhouse
@@ -54,7 +62,8 @@ sections:
       Open [greenhouse](https://greenhouse.vfmod.com/) in Chrome, Edge or Opera
       and connect your grid over USB. See its LEDs light up on screen and press
       its keys from your browser. You also get a live Lua console, an editor
-      with iii's functions and a MIDI monitor. Greenhouse also helps you manage files, backups and firmware updates, and lets you know when there's new firmware.
+      with iii's functions and a MIDI monitor. It also handles files, backups and
+      firmware updates, and tells you when new firmware is out.
 
 
       Want to play a hardware synth without a computer? MIDI from your script

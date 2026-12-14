@@ -500,6 +500,68 @@ img {
   filter: brightness(1.06) drop-shadow(0 18px 30px rgba(0, 0, 0, 0.7));
 }
 
+/* the pointed-at panel's description, under the rack (js/rack.js) */
+.rack-tip {
+  position: absolute;
+  top: calc(100% - 22px);
+  z-index: 6;
+  width: min(340px, calc(100% - 24px));
+  padding: 16px 18px 18px;
+  background: rgba(21, 21, 23, 0.97);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0s linear 0.18s;
+}
+.rack-tip.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+.rack-tip::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: var(--arrow, 50%);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: inherit;
+  border-top: 1px solid var(--line-2);
+  border-left: 1px solid var(--line-2);
+  transform: rotate(45deg);
+}
+.rack-tip p {
+  margin: 0;
+}
+.rack-tip-meta {
+  color: var(--molten);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px !important;
+}
+.rack-tip-name {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 4px !important;
+}
+.rack-tip-text {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 /* ── Home: one system, a second rack row and what each part does ─────────── */
 .system {
   padding: 120px 0 96px;
@@ -508,8 +570,79 @@ img {
 .system .band-head {
   margin-bottom: 48px;
 }
+/* panel against panel, as in a case: no gap, so the height fits the
+   panels alone */
 .rack-system {
   margin-top: 0;
+  --rack-gap: 0px;
+  --rack-h: clamp(260px, calc((100vw - 104px) / var(--rack-ar, 4)), 380px);
+}
+/* the setups' names: the shown one lit, its line filling until the next
+   (js/rack.js sets --rotate, the time each is shown) */
+.system-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: -16px 0 36px;
+}
+.system-tab {
+  position: relative;
+  padding: 10px 0 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.system-tab .mono {
+  margin-right: 10px;
+  font-size: 0.75rem;
+  color: var(--dim, var(--muted));
+}
+.system-tab:hover,
+.system-tab[aria-selected="true"] {
+  color: var(--text);
+}
+.system-tab[aria-selected="true"] .mono {
+  color: var(--molten);
+}
+.system-tab i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.system-tab i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--molten);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.system-tab[aria-selected="true"] i::after {
+  transform: scaleX(1);
+}
+.system.is-rotating .system-tab[aria-selected="true"] i::after {
+  animation: setup-fill var(--rotate, 9s) linear both;
+}
+.system.is-paused .system-tab[aria-selected="true"] i::after {
+  animation-play-state: paused;
+}
+@keyframes setup-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.system-set {
+  transition: opacity 0.3s ease;
+}
+.system-set.is-out {
+  opacity: 0;
 }
 .system-roles {
   list-style: none;

@@ -83,7 +83,7 @@
 
 - slug: chaosforge
   name: Chaos Forge
-  tagline: Dual chaotic-attractor modulation source
+  tagline: Dual chaotic-attractor modulation source.
   series: Forge Series
   hp: 6HP
   src: ForgeSeries/apps/att
@@ -97,7 +97,7 @@
 
 - slug: weaveforge
   name: Weave Forge
-  tagline: Two Turing Machines That Trade Bits
+  tagline: Two Turing Machines that trade bits.
   series: Forge Series
   hp: 6HP
   src: ForgeSeries/apps/wea
@@ -230,7 +230,7 @@
   name: Alloy Expander
   # No firmware or manual of its own: each voice module's manual has a chapter
   # on it, linked from its landing (data/landings/alloyexpander.yml).
-  tagline: 4HP expander — Add extra CV ins and outs, MIDI out, clock and front-panel USB for an Alloy voice modules.
+  tagline: 4HP expander — more CV ins and outs, MIDI out, clock and a front-panel USB for an Alloy voice.
   series: Alloy Series
   hp: 4HP
   status: Coming soon
@@ -248,7 +248,7 @@
 
 - slug: alloystrike
   name: Alloy Strike
-  tagline: Six-part drum voice — synthesized classic drum engines, assignable CV ins with matrix routing and 4 outputs with mix control.
+  tagline: Six-part drum voice — classic synthesized drum engines, assignable CV inputs with matrix routing, and four outputs with mix control.
   series: Alloy Series
   hp: 12HP
   status: In development
@@ -269,14 +269,13 @@
 
 - slug: ironmix
   name: IRONMix
-  tagline: Two stereo line-level inputs with mixer and headphone output stage in 4HP.
+  tagline: A 4HP mixer for two stereo line or Eurorack inputs, with a headphone output.
   series: ~
   hp: 4HP
-  vcv: false
   src: IRONMix
-  # This repo predates the convention: capitalised folder, prefixed panel name.
+  # This repo predates the convention: its images folder is capitalised.
   images: Images
-  panel: Images/IronMix_Front.png
+  panel: Images/Front.png
   modulargrid: https://modulargrid.net/e/voltage-foundry-modular-ironmix
   tags:
     - Mixer

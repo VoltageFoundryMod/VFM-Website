@@ -16,6 +16,8 @@
 #   logo      Its icon, under static/products/.
 #   image     A picture of it, under static/products/.
 #   width, height   The picture's size in pixels (no layout shift).
+#   rack      Optional. Its panel as it sits in a Eurorack row, under
+#             static/products/, for the home page's setups (company.yml).
 #   status    A chip such as "Coming soon"; ~ for none.
 #   size      A spec tag (size, format), first in the tags. Optional.
 #   tagline   One or two lines: what it is.
@@ -47,10 +49,14 @@
   image: achene.webp
   width: 720
   height: 449
+  rack: achene/rack.webp
   status: Coming soon
   size: 40HP · desk or rack
   tagline: >-
-    A fully programmable performance MIDI controller: 12 encoders, 16 RGB-lit mechanical keys and a big OLED screen, running your scripts on the device, with USB MIDI, MIDI In/Out and clock sync to integrate with your whole setup.
+    A programmable MIDI controller for performance: 12 encoders, 16 RGB-lit
+    mechanical keys and a big OLED screen, running your scripts on the
+    device. USB MIDI, TRS MIDI in and out, and clock sync fit it into your
+    whole setup.
   tags:
     - MIDI controller
     - Lua scripts (iii)
@@ -78,7 +84,9 @@
   status: Out now
   size: 16×8 · DIY
   tagline: >-
-    A firmware for grid controllers based on iii framework that runs Lua scripts on the device, or plays norns as a monome-compatible grid. Built on FREEPOET's Open Grid kit or compatible with monome hardware.
+    Firmware for grid controllers, built on monome's iii: it runs Lua
+    scripts on the grid, or plays norns as a monome-compatible grid. Made
+    for FREEPOET's Open Grid kit, and it runs on monome grids too.
   tags:
     - Grid controller
     - Lua scripts (iii)
