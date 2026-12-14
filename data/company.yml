@@ -51,6 +51,12 @@ sections:
     kicker: From the workbench
     title: Tools built along the way.
     body: "Free, and they run in your browser: nothing to install."
+  system:
+    kicker: One system
+    title: From the first note to the headphones.
+    body: >-
+      The controllers, the voices, the modulation and the outputs are made to
+      work together. Here's one small rack of them.
   docs:
     kicker: Documentation
     title: Every manual, guide and reference in one place.
@@ -58,6 +64,27 @@ sections:
       Read them online or download them as PDF: the modules' and controllers'
       manuals, the scripts' manuals, and the guides for writing your own
       scripts.
+
+# The home page's second rack row (under sections.system): a small system of
+# modules and a controller, left to right, each with its `role` in it. A
+# `slug` is a module from modules.yml, whose panel it shows, or a controller
+# from controllers.yml, which needs its own `image` (under static/products/)
+# and that picture's `ratio` (width / height; 3U is 128.5 mm tall).
+system:
+  - slug: achene
+    image: achene/rack.svg
+    ratio: 1.5785
+    role: Plays it all. trellis sequences the voices over MIDI and clocks the rack.
+  - slug: alloyflux
+    role: The lead, a stereo voice with its own effects.
+  - slug: alloystrike
+    role: The drums, six parts with four outputs.
+  - slug: clockforge
+    role: Follows achene's clock and divides it into rhythms and LFOs.
+  - slug: chaosforge
+    role: Slow chaotic modulation for the voices' timbre.
+  - slug: ironmix
+    role: Mixes the stereo voices to line out and headphones.
 
 # Product lines, in the order the catalog shows them. `name` matches a
 # module's `series` in modules.yml; modules with no series come last, under

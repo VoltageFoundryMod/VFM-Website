@@ -51,6 +51,59 @@
   </div>
 </section>
 
+{{/* a small system in a second rack row (data/company.yml's `system`):
+     each entry a module's panel, or a controller's own picture */}}
+{{ $sys := slice }}
+{{ $sysAR := 0.0 }}
+{{ range $co.system }}
+{{ $e := . }}
+{{ with index (where hugo.Data.modules "slug" $e.slug) 0 }}
+{{ $cfg := partial "module-panel-config.html" . }}
+{{ $sys = $sys | append (dict "name" .name "role" $e.role "url" (printf "modules/%s/" .slug)
+  "src" (partial "module-panel.html" .) "w" $cfg.Width "h" $cfg.Height) }}
+{{ $sysAR = add $sysAR (div (float $cfg.Width) $cfg.Height) }}
+{{ else }}
+{{ with index (where hugo.Data.controllers "slug" $e.slug) 0 }}
+{{ $h := 400 }}
+{{ $sys = $sys | append (dict "name" .name "role" $e.role "url" (printf "%s/" .slug)
+  "src" (printf "products/%s" $e.image | relURL) "w" (math.Round (mul $h $e.ratio)) "h" $h) }}
+{{ $sysAR = add $sysAR $e.ratio }}
+{{ end }}
+{{ end }}
+{{ end }}
+{{ with $sys }}
+<section class="system" aria-labelledby="system-title">
+  {{ with $co.sections.system }}
+  <div class="wrap">
+    <header class="band-head">
+      <p class="kicker">{{ .kicker }}</p>
+      <h2 id="system-title">{{ .title }}</h2>
+      {{ with .body }}<p>{{ . | markdownify }}</p>{{ end }}
+    </header>
+  </div>
+  {{ end }}
+  <div class="rack rack-system" data-rack
+    style="--rack-ar: {{ $sysAR | lang.FormatNumber 3 }}; --rack-n: {{ len $sys }};">
+    <button class="rack-more rack-more-left" type="button" aria-label="Scroll left" tabindex="-1"></button>
+    <button class="rack-more rack-more-right" type="button" aria-label="Scroll right" tabindex="-1"></button>
+    <div class="rack-row">
+      {{ range $sys }}
+      <a class="rack-panel" href="{{ .url | relURL }}" title="{{ .name }}" style="--ar: {{ .w }} / {{ .h }};">
+        <img src="{{ .src }}" alt="{{ .name }}" width="{{ .w }}" height="{{ .h }}" loading="lazy">
+      </a>
+      {{ end }}
+    </div>
+  </div>
+  <div class="wrap">
+    <ol class="system-roles" style="--n: {{ len $sys }};">
+      {{ range $i, $m := $sys }}
+      <li><a href="{{ $m.url | relURL }}"><span class="mono">0{{ add $i 1 }}</span><strong>{{ $m.name }}</strong>{{ $m.role }}</a></li>
+      {{ end }}
+    </ol>
+  </div>
+</section>
+{{ end }}
+
 {{ $controllers := where hugo.Data.controllers "draft" "ne" true }}
 {{ $software := where hugo.Data.software "draft" "ne" true }}
 <section id="controllers" class="band">
