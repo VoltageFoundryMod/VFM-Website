@@ -1191,6 +1191,14 @@ img {
 .product-scripts .band-head {
   margin-bottom: 40px;
 }
+/* greenhouse's page shows every device's, each under its title */
+.product-scripts .scripts-title {
+  font-size: 1.4rem;
+  margin: 48px 0 20px;
+}
+.product-scripts .band-head + .scripts-title {
+  margin-top: 0;
+}
 .product-scripts-more {
   display: flex;
   flex-wrap: wrap;

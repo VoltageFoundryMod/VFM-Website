@@ -10,6 +10,7 @@
   image: greenhouse.webp
   width: 1200
   height: 581
+  scripts: all
   status: ~
   size: In the browser
   tagline: >-

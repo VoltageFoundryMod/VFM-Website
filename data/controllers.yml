@@ -17,7 +17,7 @@
 #   image     A picture of it, under static/products/.
 #   width, height   The picture's size in pixels (no layout shift).
 #   scripts   Optional. The `device` its scripts have in scripts.yml (achene,
-#             grid): its page shows them, and links /scripts/.
+#             grid), or all: its page shows them, and links /scripts/.
 #   rack      Optional. Its panel as it sits in a Eurorack row, under
 #             static/products/, for the home page's setups (company.yml).
 #   status    A chip such as "Coming soon"; ~ for none.
